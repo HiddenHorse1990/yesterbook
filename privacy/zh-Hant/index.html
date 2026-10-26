@@ -1,0 +1,338 @@
+<!doctype html>
+<!--
+  昨日書 · 隱私政策（網頁版）· 繁體中文（臺灣用語）
+  本頁為 ../index.html（簡體中文）的翻譯，以簡體中文版為準；簡體版有任何改動，須同步更新本頁。
+  內容口徑 = doc/隱私與合規.md §二（承諾）/ §三（資料清單）/ §四（權限）/ §七（文案庫）與 App 內「我 › 關於 › 隱私政策」。
+  零外聯：不引用任何外部字型 / 指令碼 / 統計，整頁單檔。部署見 doc/維護/隱私政策網頁部署.md。
+-->
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>昨日書隱私政策</title>
+<meta name="description" content="昨日書隱私政策：你的記錄只存在你的裝置與你自己的 iCloud 裡，我們沒有伺服器，看不到你的任何內容。">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang TC", "PingFang SC", "Hiragino Sans GB", "Microsoft JhengHei", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="語言 / Language">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="./" lang="zh-Hant" hreflang="zh-Hant" aria-current="page">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">昨日書</p>
+  <h1>隱私政策</h1>
+  <p class="meta">生效日期：2026 年 10 月 26 日　·　最近更新：2026 年 10 月 26 日</p>
+</header>
+
+<div class="lead">
+  <p>你的所有記錄只存在你的裝置上，並預設加密備份到你自己的 iCloud——只有你能打開。</p>
+  <p>我們沒有伺服器，不需要你註冊帳號，看不到你的任何內容。</p>
+</div>
+
+<nav class="toc" aria-label="目錄">
+  <h2>目錄</h2>
+  <ol>
+    <li><a href="#about">適用範圍與我們是誰</a></li>
+    <li><a href="#promises">我們的承諾</a></li>
+    <li><a href="#local">你的記錄存在哪裡</a></li>
+    <li><a href="#leave">資料什麼時候會離開你的裝置</a></li>
+    <li><a href="#ai">AI 功能</a></li>
+    <li><a href="#permissions">系統權限</a></li>
+    <li><a href="#third">第三方服務一覽</a></li>
+    <li><a href="#security">加密與私密內容</a></li>
+    <li><a href="#rights">你的權利</a></li>
+    <li><a href="#minors">未成年人</a></li>
+    <li><a href="#changes">本政策的更新</a></li>
+    <li><a href="#contact">聯絡我們</a></li>
+  </ol>
+</nav>
+
+<section id="about">
+  <h2>一、適用範圍與我們是誰</h2>
+  <p>本政策適用於 iOS App「昨日書」（以下稱「本 App」）。本 App 由個人開發者 <b>孟超</b>（以下稱「我們」）開發和營運。</p>
+  <p>本 App 是一款記錄日記、心情、打卡與個人財務的生活記錄工具。它在設計上就是「本機優先」的：沒有我們自己的伺服器、沒有帳號體系、不包含任何第三方追蹤元件。因此，我們<b>不蒐集、不儲存、也無法查看</b>你在本 App 中記錄的任何內容。</p>
+  <p>本政策說明：你的資料存在哪裡、在哪些情況下會因為你使用的功能而離開裝置、傳給誰、以及你可以如何控制它。</p>
+</section>
+
+<section id="promises">
+  <h2>二、我們的承諾</h2>
+  <ul class="promises">
+    <li><b>零付費推銷彈出視窗</b><span>不會彈出視窗推銷付費功能。「請開發者喝杯咖啡」打賞只放在「我 › 關於」裡，不彈出視窗、不提醒、不解鎖任何功能。</span></li>
+    <li><b>你的資料永遠可帶走</b><span>隨時可匯出為 JSON / CSV / Markdown，不受付費狀態限制。</span></li>
+    <li><b>我們不拿你的內容訓練 AI</b><span>我們沒有伺服器，收不到你的內容，也就不會拿它訓練模型；私密內容永遠不會交給 AI。你自己設定的模型服務只收到每次功能需要的內容，按該服務商的隱私政策處理。</span></li>
+    <li><b>記錄存在你手裡，不在我們伺服器</b><span>不需要註冊帳號；同步走你自己的 iCloud，端對端加密。共享帳本只在你邀請的成員之間經 iCloud 同步，金額等帳目數字 Apple 能看到，備註等敏感內容另用每本共享帳本自己的金鑰加密。</span></li>
+    <li><b>到期不清資料</b><span>如未來提供訂閱或試用，到期後本機資料依然保留唯讀與匯出能力。</span></li>
+    <li><b>刪除即刪除</b><span>刪掉的記錄 30 天內可在「最近刪除」找回，之後徹底清除；解除安裝 App 即銷毀本機資料；雲端的加密備份由你自行管理或一鍵刪除。</span></li>
+  </ul>
+</section>
+
+<section id="local">
+  <h2>三、你的記錄存在哪裡</h2>
+  <p>你在本 App 中產生的內容——日記、隨記、心情、打卡、人物與地點、節日、標籤、財務記錄、照片與語音附件等——<b>只儲存在你的裝置上</b>：</p>
+  <ul>
+    <li>記錄在本機資料庫中逐筆加密儲存（加密恆開，無需設定），照片、語音等附件逐檔加密；</li>
+    <li>加密金鑰儲存在系統鑰匙圈（Keychain）中，不會以明文寫入儲存空間；</li>
+    <li>本 App 只在本機記錄少量不含任何記錄內容的使用狀態，例如：第一次使用日期與最近 30 天的使用日（用於決定何時請系統彈出評分請求）、「今天是否已顯示過關懷提示」的時間戳記。這些資訊不離開裝置；</li>
+    <li>iOS 系統送達的效能與當機報告（MetricKit，只含啟動耗時、卡頓、記憶體與當機呼叫堆疊，不含記錄內容）只儲存在本機，你可以在「我 › 資料 › 診斷資訊」查看或刪除，<b>不會上傳</b>。</li>
+  </ul>
+  <p class="note">我們目前<b>不蒐集任何診斷或使用統計資料</b>。如未來提供「匿名診斷」，它將預設關閉，只有你明確開啟後才會回報，且不含任何記錄內容；屆時我們會先更新本政策。</p>
+</section>
+
+<section id="leave">
+  <h2>四、資料什麼時候會離開你的裝置</h2>
+  <p>只有在你使用下列功能時，相關資料才會離開裝置；所有傳輸都直接發生在你的裝置與對應服務之間，<b>不經過我們的伺服器</b>。</p>
+
+  <h3>1. iCloud 備份與同步（預設開啟，可關閉）</h3>
+  <p>新安裝預設開啟 iCloud 備份，首次啟動時會告訴你。備份包在上傳前已在本機加密，存放在你自己的 iCloud 雲碟中本 App 的資料夾（「檔案」App › iCloud 雲碟 › 昨日書 › 備份），檔名只含備份時刻、裝置型號與安裝標記，不含任何記錄內容。</p>
+  <ul>
+    <li><b>iCloud 托管（預設）</b>：金鑰由你的 iCloud 鑰匙圈（Apple 端對端加密）保管，換新手機登入同一 Apple 帳號即可還原。我們和 Apple 都讀不到內容；</li>
+    <li><b>完全自控（可選）</b>：金鑰只存在你的裝置與你自己保存的「還原套件」上。遺失全部裝置與還原套件時，沒有任何人（包括我們）能幫你找回；</li>
+    <li>你可以隨時在「我 › 資料」關閉 iCloud 備份，並可一併刪除已有備份。</li>
+  </ul>
+
+  <h3>2. 共享帳本（僅在你建立或加入時）</h3>
+  <p>共享帳本經 Apple iCloud（CloudKit 共享）在你邀請的成員之間同步。為實現多人記帳，<b>金額、分類、日期、記帳人、對方 / 地點等名稱快照與成員公開金鑰等結構化資訊由 iCloud 加密保管、Apple 可讀</b>；備註等敏感內容用這本共享帳本專屬的金鑰端對端加密，Apple 也無法閱讀。你的日記、個人帳本與私密內容永遠不會進入共享帳本。</p>
+
+  <h3>3. 天氣與地點（可在「我 › 記錄偏好」關閉）</h3>
+  <ul>
+    <li><b>Apple 天氣（WeatherKit）</b>：每天打開或回到 App 時（同一地方最多約每 6 小時一次），以及寫隨記、記心情時，用約 1 公里精度的位置查詢目前天氣、逐小時與每日預報及當地天氣預警。記錄裡只儲存換算後的天氣類型與整數氣溫，<b>不儲存位置</b>。預報與約 1 公里的位置格點在本機暫存最多 24 小時，不進備份、不同步；</li>
+    <li><b>Apple 地圖</b>：記心情時用定位反查地點名，只儲存地點名、不儲存坐標；按目前位置打卡、在新地點打卡時才把約 11 公尺精度的位置存進該地點；地圖底圖只傳送視野範圍；只有你主動在地圖頁點搜尋時，才把搜尋框裡的文字傳給 Apple 地圖（不附帶你的位置）。私密地點不會出現在地圖上。</li>
+  </ul>
+
+  <h3>4. AI 功能（見下一節）</h3>
+  <p>只有使用你自己設定的雲端模型服務時，內容才會離開裝置，且只傳送該次功能所需的最少內容。</p>
+
+  <h3>5. 分享（僅在你點按時）</h3>
+  <p>分享文案與分享卡片只由未設為私密的內容產生，逐筆金額不會出現；只有在你點「拷貝 / 分享」時才經剪貼簿或系統分享面板交給你選擇的 App，本 App 不儲存分享記錄，也不接入任何社群平台 SDK。</p>
+
+  <h3>6. 評分與打賞（經 Apple）</h3>
+  <p>評分彈窗由 iOS 繪製與管理，我們拿不到你是否評分或評了幾分；「給昨日書評分」只在你點按時打開 App Store。打賞透過 Apple 的 App 內購買完成，付款資訊與交易記錄由 Apple 處理（適用 Apple 隱私政策），<b>本 App 不記錄你是否打賞、金額或次數</b>。</p>
+
+  <p class="note">打開蘋果「健康」App、主畫面 / 鎖定畫面小工具與控制中心按鈕均不產生網路請求，小工具不讀取你的記錄。</p>
+</section>
+
+<section id="ai">
+  <h2>五、AI 功能</h2>
+  <p>本 App 的 AI 功能（如整理日記、辨識帳單、週期總結、AI 助理等）均為建議型，可整體關閉，不做任何剖析推薦。</p>
+  <ul>
+    <li><b>裝置端模型優先</b>：在支援 Apple Intelligence 的裝置上，優先由裝置端模型完成，內容不離開你的手機；</li>
+    <li><b>你自己設定的模型服務</b>：只有當你在「我 › AI › 模型服務」填入自己的服務商 API Key 後，才會把該次功能需要的內容<b>直接傳給你選擇的服務商</b>，不經過我們的伺服器。該服務商是否儲存或用於訓練，以其隱私政策為準。你的 API Key 只儲存在本機鑰匙圈中，不會寫進日誌；</li>
+    <li><b>私密內容永遠不會傳給模型服務</b>；</li>
+    <li><b>預設不傳送、需要你單獨允許的內容</b>：健康摘要（睡眠、運動、步數）——需開啟「允許健康摘要參與雲端 AI」；小票 / 帳單照片——需逐項允許「傳送小票圖片」，且只傳送那一張圖片；匯入的帳單檔案——傳送前會在確認框裡徵得你同意，本 App 自己匯出的財務檔案永不傳往模型；</li>
+    <li>中國大陸地區只提供已完成生成式 AI 備案的服務商（DeepSeek、通義〔阿里雲百鍊〕、Kimi〔月之暗面〕、智譜、豆包〔火山方舟〕）；其他地區按各服務商官方支援地區提供；</li>
+    <li>「學習我的寫作習慣」只在本機提煉風格條目（不儲存原稿），可隨時關閉或清空。</li>
+  </ul>
+</section>
+
+<section id="permissions">
+  <h2>六、系統權限</h2>
+  <p>所有權限都在你第一次使用相關功能時才申請；拒絕任何權限都不會影響其他功能，並提供手動替代方式。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>權限</th><th>用途</th><th>資料去向</th></tr></thead>
+    <tbody>
+      <tr><td>麥克風、語音辨識</td><td>語音記帳、語音日誌</td><td>辨識在本機完成，不使用 Apple 伺服器辨識；音訊與文字只存本機</td></tr>
+      <tr><td>相機</td><td>拍攝帳單憑證與日記照片、掃描共享帳本邀請 QR Code</td><td>圖片只存本機；掃碼在本機辨識，取景畫面不儲存</td></tr>
+      <tr><td>照片（優先有限取用）</td><td>選擇要儲存到日記或憑證中的照片</td><td>只讀取你選中的照片</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>解鎖私密內容</td><td>由系統完成驗證，本 App 拿不到生物特徵</td></tr>
+      <tr><td>位置（僅使用 App 期間）</td><td>記錄時附上天氣與地點、顯示天氣、按目前位置打卡與尋找附近地點</td><td>見第四節第 3 條</td></tr>
+      <tr><td>健康（唯讀）</td><td>把睡眠、運動、步數（以及你單獨開啟的經期、心情）同步進日記</td><td>逐類授權；只存本機與你的加密備份；<b>永不向「健康」寫入</b>；預設不傳給雲端 AI</td></tr>
+      <tr><td>通知、鬧鐘</td><td>還款提醒、預算預警、隨記提醒、打卡提醒</td><td>本機排程；私密項目的提醒不顯示名稱</td></tr>
+      <tr><td>iCloud</td><td>加密備份與同步、共享帳本</td><td>見第四節第 1、2 條</td></tr>
+      <tr><td>檔案</td><td>匯入帳單（CSV / Excel）</td><td>只讀取你選中的那一個檔案，只在記憶體裡解析，不儲存原檔案</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="third">
+  <h2>七、第三方服務一覽</h2>
+  <p>本 App <b>不整合任何第三方 SDK</b>（無統計、追蹤、推播、登入、支付或社群元件）。下列服務只在你使用對應功能時由系統框架或你的裝置直接呼叫：</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>服務</th><th>何時使用</th><th>可能收到的資訊</th><th>隱私政策</th></tr></thead>
+    <tbody>
+      <tr><td>Apple iCloud（iCloud 雲碟、鑰匙圈、CloudKit）</td><td>iCloud 備份與同步、共享帳本</td><td>加密後的備份包；共享帳本的結構化欄位</td><td rowspan="4"><a href="https://www.apple.com/tw/legal/privacy/" rel="noopener">Apple 隱私政策</a></td></tr>
+      <tr><td>Apple 天氣（WeatherKit）</td><td>查詢天氣</td><td>約 1 公里精度的位置</td></tr>
+      <tr><td>Apple 地圖（MapKit）</td><td>地點反查、地圖顯示、地圖搜尋</td><td>位置、地圖視野範圍、你輸入的搜尋詞</td></tr>
+      <tr><td>App Store（StoreKit）</td><td>評分、打賞</td><td>由 Apple 處理的購買資訊</td></tr>
+      <tr><td>你自己設定的 AI 模型服務商</td><td>你填入 API Key 並使用 AI 功能時</td><td>該次功能所需的最少內容（不含私密內容）</td><td>以你所選服務商的隱私政策為準</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">我們不會向任何第三方出售、出租或共享你的個人資訊——事實上我們也不持有它。</p>
+</section>
+
+<section id="security">
+  <h2>八、加密與私密內容</h2>
+  <ul>
+    <li>本機記錄逐筆加密，備份與同步全程端對端加密；</li>
+    <li>你可以把任意記錄設為「私密」。私密記錄以單獨的金鑰整筆加密，鎖定時連記憶體裡都不存在；即使拿到資料庫檔案或 iCloud 裝置備份，也讀不出私密內容；</li>
+    <li>私密內容保護分兩檔：<b>僅 Face ID（預設）</b>；<b>Face ID + 隱私密碼</b>——即使手機資料被完整提取，沒有密碼也打不開私密內容。我們如實說明：「僅 Face ID」檔的金鑰與整庫金鑰同屬「首次解鎖後可讀」的鑰匙圈項目，能從已解鎖過的手機中完整提取鑰匙圈的鑑識手段可以讀出；</li>
+    <li>選擇自訂隱私密碼時，忘記密碼將<b>無法還原</b>私密內容，我們也無法幫你找回；</li>
+    <li>私密內容不會進入 AI 請求、分享卡片、鎖定畫面通知與小工具。</li>
+  </ul>
+</section>
+
+<section id="rights">
+  <h2>九、你的權利</h2>
+  <p>根據《中華人民共和國個人資訊保護法》等法律法規，你對自己的個人資訊享有以下權利。由於資料完全由你掌控，這些權利大多可以直接在 App 內行使：</p>
+  <ul>
+    <li><b>查閱與複製</b>：在「我 › 資料 › 匯出」隨時匯出為 JSON / CSV / Markdown；</li>
+    <li><b>更正</b>：在 App 內直接編輯任何記錄；</li>
+    <li><b>刪除</b>：刪除單筆記錄（30 天內可在「我 › 資料 › 最近刪除」找回，也可立即徹底刪除）；在「我 › 資料 › 清除資料」按時間或全部清除；關閉 iCloud 備份時一併刪除雲端備份，或在「檔案」App / iOS「設定 › Apple 帳號 › iCloud」中刪除；解除安裝 App 即銷毀本機資料；</li>
+    <li><b>撤回同意</b>：隨時在 iOS「設定」中關閉任何系統權限，或在 App 內關閉 iCloud 備份、天氣與位置、健康連接、AI 模型服務等開關；</li>
+    <li><b>註銷帳號</b>：本 App 沒有帳號，無需註銷；</li>
+    <li><b>投訴與諮詢</b>：可透過第十二節的方式聯絡我們。</li>
+  </ul>
+</section>
+
+<section id="minors">
+  <h2>十、未成年人</h2>
+  <p>本 App 面向成年人設計，<b>不面向 14 週歲以下的兒童</b>。本 App 沒有社群與留言，我們也不會蒐集任何人的個人資訊。如果你是未成年人，請在監護人的陪同和同意下使用。</p>
+</section>
+
+<section id="changes">
+  <h2>十一、本政策的更新</h2>
+  <p>當本 App 的資料處理方式發生變化時，我們會更新本政策並修改頁首的「最近更新」日期。涉及資料流向、新增權限或新增第三方服務的重大變更，我們會在 App 內以顯著方式提示，並在必要時重新徵得你的同意。</p>
+</section>
+
+<section id="contact">
+  <h2>十二、聯絡我們</h2>
+  <p>如果你對本政策或你的個人資訊有任何疑問、意見或投訴，請聯絡：</p>
+  <ul>
+    <li>開發者：孟超</li>
+    <li>信箱：<a href="mailto:yesterbook@163.com">yesterbook@163.com</a></li>
+  </ul>
+  <p>我們會在收到郵件後 15 個工作日內回覆。如果你對處理結果不滿意，可以向網信、工信等有關主管部門投訴或檢舉。</p>
+</section>
+
+<footer>
+  <p>© 2026 昨日書</p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号</a></p>
+</footer>
+
+</div>
+</body>
+</html>

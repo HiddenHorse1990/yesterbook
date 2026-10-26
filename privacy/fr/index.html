@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  Yesterbook · Politique de confidentialité (version web) — français
+  Traduction de ../index.html (zh-Hans) ; la version en chinois simplifié fait foi. À tenir synchronisée avec elle.
+  Contenu aligné sur doc/隐私与合规.md §二 (engagements) / §三 (inventaire des données) / §四 (autorisations) / §七 (textes) et sur « Moi › À propos › Politique de confidentialité » dans l'app.
+  Toute modification touchant les flux de données, les entrées de l'IA ou les autorisations doit être répercutée ici (doc/隐私与合规.md §八).
+  Zéro appel externe : aucune police, script ni statistique externe, page unique en un seul fichier. Déploiement : voir doc/维护/隐私政策网页部署.md.
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Politique de confidentialité de Yesterbook</title>
+<meta name="description" content="Politique de confidentialité de Yesterbook : vos entrées n'existent que sur votre appareil et dans votre propre iCloud ; nous n'avons aucun serveur et ne voyons aucun de vos contenus.">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  td, th, h1, h2 { hyphens: auto; }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="Langue / Language">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="./" lang="fr" hreflang="fr" aria-current="page">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Yesterbook</p>
+  <h1>Politique de confidentialité</h1>
+  <p class="meta">Date d'entrée en vigueur : 26 octobre 2026　·　Dernière mise à jour : 26 octobre 2026</p>
+</header>
+
+<div class="lead">
+  <p>Toutes vos entrées n'existent que sur votre appareil et sont, par défaut, sauvegardées de façon chiffrée dans votre propre iCloud — vous seul(e) pouvez les ouvrir.</p>
+  <p>Nous n'avons aucun serveur, ne vous demandons pas de créer de compte et ne voyons aucun de vos contenus.</p>
+</div>
+
+<nav class="toc" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#about">Champ d'application et qui nous sommes</a></li>
+    <li><a href="#promises">Nos engagements</a></li>
+    <li><a href="#local">Où sont stockées vos entrées</a></li>
+    <li><a href="#leave">Quand des données quittent votre appareil</a></li>
+    <li><a href="#ai">Fonctions d'IA</a></li>
+    <li><a href="#permissions">Autorisations système</a></li>
+    <li><a href="#third">Services tiers</a></li>
+    <li><a href="#security">Chiffrement et contenus privés</a></li>
+    <li><a href="#rights">Vos droits</a></li>
+    <li><a href="#minors">Mineurs</a></li>
+    <li><a href="#changes">Mises à jour de la présente politique</a></li>
+    <li><a href="#contact">Nous contacter</a></li>
+  </ol>
+</nav>
+
+<section id="about">
+  <h2>1. Champ d'application et qui nous sommes</h2>
+  <p>La présente politique s'applique à l'app iOS « Yesterbook » (ci-après « l'App »). L'App est développée et exploitée par le développeur indépendant <b>Chao Meng</b> (ci-après « nous »).</p>
+  <p>L'App est un outil de suivi de la vie quotidienne : journal, humeur, pointages et finances personnelles. Elle est conçue « local d'abord » : pas de serveur à nous, pas de système de comptes, aucun composant de suivi tiers. Nous <b>ne collectons pas, ne stockons pas et ne pouvons pas consulter</b> les contenus que vous saisissez dans l'App.</p>
+  <p>La présente politique explique où se trouvent vos données, dans quels cas elles quittent l'appareil du fait des fonctions que vous utilisez, à qui elles sont envoyées et comment vous pouvez les contrôler.</p>
+</section>
+
+<section id="promises">
+  <h2>2. Nos engagements</h2>
+  <ul class="promises">
+    <li><b>Zéro fenêtre de vente payante</b><span>Aucune fenêtre ne viendra vous vendre des fonctions payantes. Le pourboire « Offrir un café au développeur » se trouve uniquement dans « Moi › À propos » : sans fenêtre, sans rappel, et il ne débloque aucune fonction.</span></li>
+    <li><b>Vos données restent toujours emportables</b><span>Exportez-les à tout moment en JSON / CSV / Markdown, quel que soit votre statut de paiement.</span></li>
+    <li><b>Nous n'utilisons pas votre contenu pour entraîner l'IA</b><span>Nous n'avons pas de serveur et ne recevons pas votre contenu, donc nous ne l'utilisons pas pour entraîner des modèles ; le contenu privé n'est jamais confié à l'IA. Le fournisseur de modèle que vous configurez ne reçoit que ce dont chaque fonction a besoin, traité selon sa propre politique de confidentialité.</span></li>
+    <li><b>Vos entrées sont chez vous, pas sur nos serveurs</b><span>Aucun compte à créer ; la synchronisation passe par votre propre iCloud, avec chiffrement de bout en bout. Les registres partagés se synchronisent via iCloud uniquement entre les membres que vous invitez ; Apple peut voir les montants et autres chiffres comptables, tandis que les notes et autres contenus sensibles sont chiffrés avec la clé propre à chaque registre partagé.</span></li>
+    <li><b>Pas d'effacement des données à l'échéance</b><span>Si un abonnement ou un essai est proposé à l'avenir, à son terme les données locales restent conservées, en lecture seule et exportables.</span></li>
+    <li><b>Supprimer, c'est supprimer</b><span>Les entrées supprimées peuvent être récupérées pendant 30 jours dans « Récemment supprimés », puis sont effacées définitivement ; désinstaller l'App détruit les données locales ; les sauvegardes chiffrées dans le cloud sont gérées par vous, ou supprimables en un geste.</span></li>
+  </ul>
+</section>
+
+<section id="local">
+  <h2>3. Où sont stockées vos entrées</h2>
+  <p>Les contenus que vous produisez dans l'App — journal, notes, humeurs, pointages, personnes et lieux, occasions, étiquettes, enregistrements financiers, pièces jointes photo et vocales, etc. — <b>ne sont conservés que sur votre appareil</b> :</p>
+  <ul>
+    <li>les entrées sont chiffrées une par une dans la base de données locale (chiffrement toujours actif, sans réglage), et les pièces jointes telles que photos et enregistrements vocaux sont chiffrées fichier par fichier ;</li>
+    <li>la clé de chiffrement est conservée dans le trousseau du système (Keychain) et n'est jamais écrite en clair sur le disque ;</li>
+    <li>l'App ne consigne localement qu'un petit nombre d'informations d'usage ne contenant aucun contenu d'entrée, par exemple : la date de première utilisation et les jours d'utilisation des 30 derniers jours (pour décider quand demander au système d'afficher la demande de notation), ainsi que l'horodatage de « le message de bienveillance a-t-il déjà été affiché aujourd'hui ». Ces informations ne quittent pas l'appareil ;</li>
+    <li>les rapports de performance et de plantage transmis par iOS (MetricKit ; uniquement durées de lancement, blocages, mémoire et piles d'appels de plantage, sans aucun contenu d'entrée) ne sont conservés que sur l'appareil ; vous pouvez les consulter ou les supprimer dans « Moi › Données › Informations de diagnostic », et ils <b>ne sont pas envoyés</b>.</li>
+  </ul>
+  <p class="note">Nous <b>ne collectons actuellement aucune donnée de diagnostic ou de statistiques d'usage</b>. Si des « diagnostics anonymes » sont proposés à l'avenir, ils seront désactivés par défaut, ne seront envoyés qu'après que vous les aurez explicitement activés et ne contiendront aucun contenu d'entrée ; nous mettrons alors d'abord à jour la présente politique.</p>
+</section>
+
+<section id="leave">
+  <h2>4. Quand des données quittent votre appareil</h2>
+  <p>Des données ne quittent l'appareil que lorsque vous utilisez les fonctions ci-dessous ; toutes les transmissions ont lieu directement entre votre appareil et le service concerné, <b>sans passer par nos serveurs</b>.</p>
+
+  <h3>1. Sauvegarde et synchronisation iCloud (activées par défaut, désactivables)</h3>
+  <p>Sur une nouvelle installation, la sauvegarde iCloud est activée par défaut, et vous en êtes informé(e) au premier lancement. Le paquet de sauvegarde est chiffré sur l'appareil avant l'envoi et placé dans le dossier de l'App sur votre propre iCloud Drive (app Fichiers › iCloud Drive › Yesterbook › Sauvegarde) ; le nom du fichier ne contient que l'heure de la sauvegarde, le modèle de l'appareil et un identifiant d'installation, aucun contenu d'entrée.</p>
+  <ul>
+    <li><b>Hébergé sur iCloud (par défaut)</b> : la clé est conservée par votre trousseau iCloud (chiffrement de bout en bout d'Apple) ; sur un nouvel iPhone, il suffit de vous connecter avec le même compte Apple pour restaurer. Ni nous ni Apple ne pouvons lire le contenu ;</li>
+    <li><b>Maîtrise totale (en option)</b> : la clé n'existe que sur votre appareil et sur le « kit de récupération » que vous conservez vous-même. Si vous perdez tous vos appareils et le kit de récupération, personne (nous compris) ne pourra vous aider à récupérer vos données ;</li>
+    <li>vous pouvez à tout moment désactiver la sauvegarde iCloud dans « Moi › Données », et supprimer en même temps les sauvegardes existantes.</li>
+  </ul>
+
+  <h3>2. Registres partagés (uniquement quand vous en créez ou en rejoignez un)</h3>
+  <p>Les registres partagés se synchronisent via Apple iCloud (partage CloudKit) entre les membres que vous invitez. Pour permettre la comptabilité à plusieurs, <b>les informations structurées telles que montants, catégories, dates, auteur de la saisie, instantanés des noms (contrepartie / lieu) et clés publiques des membres sont conservées chiffrées par iCloud et lisibles par Apple</b> ; les notes et autres contenus sensibles sont chiffrés de bout en bout avec la clé propre à ce registre partagé, qu'Apple ne peut pas lire non plus. Votre journal, vos registres personnels et vos contenus privés n'entrent jamais dans un registre partagé.</p>
+
+  <h3>3. Météo et lieux (désactivables dans « Moi › Préférences de saisie »)</h3>
+  <ul>
+    <li><b>Météo Apple (WeatherKit)</b> : à chaque ouverture ou retour dans l'App (au plus environ toutes les 6 heures pour un même lieu), et quand vous écrivez une note ou notez une humeur, la météo actuelle, les prévisions horaires et quotidiennes et les alertes météo locales sont demandées avec une position à environ 1 km de précision. L'entrée ne conserve que le type de temps et la température entière converties, <b>pas la position</b>. Les prévisions et la case de position à environ 1 km sont gardées sur l'appareil au plus 24 heures, hors sauvegardes et sans synchronisation ;</li>
+    <li><b>Plans (Apple)</b> : en notant une humeur, la position sert à retrouver le nom du lieu ; seul le nom du lieu est conservé, pas les coordonnées ; une position à environ 11 m de précision n'est enregistrée dans un lieu que lorsque vous pointez à la position actuelle ou dans un nouveau lieu ; le fond de carte n'envoie que la zone visible ; ce n'est que lorsque vous lancez vous-même une recherche sur la page Carte que le texte saisi est envoyé à Plans (sans votre position). Les lieux privés n'apparaissent jamais sur la carte.</li>
+  </ul>
+
+  <h3>4. Fonctions d'IA (voir la section suivante)</h3>
+  <p>Le contenu ne quitte l'appareil que si vous utilisez un service de modèle cloud que vous avez vous-même configuré, et seul le strict minimum nécessaire à la fonction concernée est envoyé.</p>
+
+  <h3>5. Partage (uniquement quand vous le demandez)</h3>
+  <p>Les textes et cartes de partage sont générés uniquement à partir de contenus non marqués comme privés, et les montants détaillés n'y figurent jamais ; ce n'est que lorsque vous touchez « Copier / Partager » qu'ils sont transmis, via le presse-papiers ou la feuille de partage du système, à l'app que vous choisissez. L'App ne conserve aucun historique de partage et n'intègre aucun SDK de réseau social.</p>
+
+  <h3>6. Notation et pourboire (via Apple)</h3>
+  <p>La fenêtre de notation est dessinée et gérée par iOS ; nous ne savons pas si vous avez noté ni quelle note vous avez donnée ; « Noter Yesterbook » n'ouvre l'App Store que lorsque vous le touchez. Le pourboire passe par l'achat intégré d'Apple ; les informations de paiement et l'historique des transactions sont traités par Apple (la politique de confidentialité d'Apple s'applique), et <b>l'App n'enregistre ni si vous avez donné un pourboire, ni le montant, ni le nombre de fois</b>.</p>
+
+  <p class="note">Ouvrir l'app Santé d'Apple, les widgets de l'écran d'accueil / de l'écran verrouillé et les boutons du centre de contrôle ne génèrent aucune requête réseau, et les widgets ne lisent pas vos entrées.</p>
+</section>
+
+<section id="ai">
+  <h2>5. Fonctions d'IA</h2>
+  <p>Les fonctions d'IA de l'App (organiser le journal, reconnaître une facture, bilans de période, assistant IA, etc.) sont toutes de simples suggestions, peuvent être désactivées globalement et ne font aucune recommandation par profilage.</p>
+  <ul>
+    <li><b>Modèle sur l'appareil en priorité</b> : sur les appareils compatibles avec Apple Intelligence, le traitement est fait en priorité par le modèle sur l'appareil, et le contenu ne quitte pas votre iPhone ;</li>
+    <li><b>Le service de modèle que vous configurez</b> : ce n'est que lorsque vous saisissez votre propre clé API de fournisseur dans « Moi › IA › Fournisseur de modèle » que le contenu nécessaire à la fonction concernée est <b>envoyé directement au fournisseur que vous avez choisi</b>, sans passer par nos serveurs. La conservation éventuelle ou l'usage à des fins d'entraînement par ce fournisseur relèvent de sa politique de confidentialité. Votre clé API n'est conservée que dans le trousseau de l'appareil et n'est jamais écrite dans les journaux ;</li>
+    <li><b>Le contenu privé n'est jamais envoyé à un service de modèle</b> ;</li>
+    <li><b>Contenus non envoyés par défaut et nécessitant votre autorisation distincte</b> : le résumé santé (sommeil, entraînement, pas) — nécessite d'activer « Autoriser le résumé santé dans l'IA cloud » ; les photos de tickets / factures — nécessitent d'autoriser au cas par cas « Envoyer l'image du ticket », et seule cette image est envoyée ; les fichiers de factures importés — votre accord est demandé dans une boîte de confirmation avant l'envoi ; les fichiers financiers exportés par l'App elle-même ne sont jamais envoyés à un modèle ;</li>
+    <li>en Chine continentale, seuls sont proposés les fournisseurs ayant effectué l'enregistrement réglementaire de l'IA générative (DeepSeek, Tongyi [Alibaba Cloud Bailian], Kimi [Moonshot AI], Zhipu, Doubao [Volcano Ark]) ; dans les autres régions, les fournisseurs sont proposés selon les régions officiellement prises en charge par chacun d'eux ;</li>
+    <li>« Apprendre mes habitudes d'écriture » ne dégage des éléments de style que sur l'appareil (sans conserver les textes d'origine), et peut être désactivé ou vidé à tout moment.</li>
+  </ul>
+</section>
+
+<section id="permissions">
+  <h2>6. Autorisations système</h2>
+  <p>Toutes les autorisations ne sont demandées que la première fois que vous utilisez la fonction concernée ; en refuser une n'affecte pas les autres fonctions, et une alternative manuelle est proposée.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Autorisation</th><th>Usage</th><th>Destination des données</th></tr></thead>
+    <tbody>
+      <tr><td>Micro, reconnaissance vocale</td><td>Saisie des dépenses à la voix, journal vocal</td><td>La reconnaissance se fait sur l'appareil, sans recourir aux serveurs d'Apple ; l'audio et le texte ne sont conservés que sur l'appareil</td></tr>
+      <tr><td>Appareil photo</td><td>Photographier les justificatifs de factures et les photos de journal, scanner le QR code d'invitation à un registre partagé</td><td>Les images ne sont conservées que sur l'appareil ; le scan est reconnu sur l'appareil et l'image du viseur n'est pas conservée</td></tr>
+      <tr><td>Photos (accès limité de préférence)</td><td>Choisir les photos à enregistrer dans le journal ou les justificatifs</td><td>Seules les photos que vous sélectionnez sont lues</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>Déverrouiller les contenus privés</td><td>La vérification est faite par le système ; l'App n'a pas accès aux données biométriques</td></tr>
+      <tr><td>Position (pendant l'utilisation de l'App)</td><td>Joindre la météo et le lieu à l'entrée, afficher la météo, pointer à la position actuelle et trouver des lieux à proximité</td><td>Voir la section 4, point 3</td></tr>
+      <tr><td>Santé (lecture seule)</td><td>Synchroniser dans le journal le sommeil, l'entraînement, les pas (ainsi que les règles et l'humeur, si vous les activez séparément)</td><td>Autorisation catégorie par catégorie ; conservé uniquement sur l'appareil et dans votre sauvegarde chiffrée ; <b>aucune écriture dans Santé</b> ; non envoyé à l'IA cloud par défaut</td></tr>
+      <tr><td>Notifications, alarmes</td><td>Rappels de remboursement, alertes de budget, rappels de notes, rappels de pointage</td><td>Planifiés sur l'appareil ; les rappels d'éléments privés n'affichent pas le nom</td></tr>
+      <tr><td>iCloud</td><td>Sauvegarde et synchronisation chiffrées, registres partagés</td><td>Voir la section 4, points 1 et 2</td></tr>
+      <tr><td>Fichiers</td><td>Importer des factures (CSV / Excel)</td><td>Seul le fichier que vous sélectionnez est lu, analysé uniquement en mémoire, et le fichier d'origine n'est pas conservé</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="third">
+  <h2>7. Services tiers</h2>
+  <p>L'App <b>n'intègre aucun SDK tiers</b> (ni statistiques, ni suivi, ni notifications push, ni connexion, ni paiement, ni composant social). Les services ci-dessous ne sont appelés, directement par les frameworks du système ou par votre appareil, que lorsque vous utilisez la fonction correspondante :</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Service</th><th>Quand il est utilisé</th><th>Informations pouvant être reçues</th><th>Politique de confidentialité</th></tr></thead>
+    <tbody>
+      <tr><td>Apple iCloud (iCloud Drive, trousseau, CloudKit)</td><td>Sauvegarde et synchronisation iCloud, registres partagés</td><td>Paquet de sauvegarde chiffré ; champs structurés des registres partagés</td><td rowspan="4"><a href="https://www.apple.com/fr/legal/privacy/" rel="noopener">Politique de confidentialité d'Apple</a></td></tr>
+      <tr><td>Météo Apple (WeatherKit)</td><td>Consultation de la météo</td><td>Position à environ 1 km de précision</td></tr>
+      <tr><td>Plans (Apple) (MapKit)</td><td>Recherche du nom d'un lieu, affichage de la carte, recherche sur la carte</td><td>Position, zone visible de la carte, termes de recherche que vous saisissez</td></tr>
+      <tr><td>App Store (StoreKit)</td><td>Notation, pourboire</td><td>Informations d'achat traitées par Apple</td></tr>
+      <tr><td>Le fournisseur de modèle d'IA que vous configurez</td><td>Quand vous saisissez une clé API et utilisez une fonction d'IA</td><td>Le strict minimum nécessaire à la fonction concernée (hors contenu privé)</td><td>Selon la politique de confidentialité du fournisseur que vous avez choisi</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Nous ne vendons, ne louons ni ne partageons vos informations personnelles avec aucun tiers — en réalité, nous ne les détenons même pas.</p>
+</section>
+
+<section id="security">
+  <h2>8. Chiffrement et contenus privés</h2>
+  <ul>
+    <li>Les entrées locales sont chiffrées une par une ; la sauvegarde et la synchronisation sont chiffrées de bout en bout ;</li>
+    <li>vous pouvez marquer n'importe quelle entrée comme « privée ». Une entrée privée est chiffrée en entier avec une clé distincte et n'existe même pas en mémoire lorsqu'elle est verrouillée ; même avec le fichier de base de données ou une sauvegarde d'appareil iCloud, le contenu privé reste illisible ;</li>
+    <li>la protection des contenus privés comporte deux niveaux : <b>Face ID seul (par défaut)</b> ; <b>Face ID + code de confidentialité</b> — même si les données du téléphone sont intégralement extraites, sans le code les contenus privés restent inaccessibles. Nous le disons en toute transparence : la clé du niveau « Face ID seul » est, comme la clé de toute la base, un élément du trousseau lisible « après le premier déverrouillage », et des moyens d'investigation permettant d'extraire l'intégralité du trousseau d'un téléphone déjà déverrouillé une fois peuvent la lire ;</li>
+    <li>si vous choisissez un code de confidentialité personnalisé, en cas d'oubli les contenus privés <b>ne pourront pas être récupérés</b>, et nous ne pourrons pas vous aider non plus ;</li>
+    <li>les contenus privés n'entrent ni dans les requêtes d'IA, ni dans les cartes de partage, ni dans les notifications de l'écran verrouillé, ni dans les widgets.</li>
+  </ul>
+</section>
+
+<section id="rights">
+  <h2>9. Vos droits</h2>
+  <p>En vertu de la loi de la République populaire de Chine sur la protection des informations personnelles (PIPL) et d'autres lois et règlements, vous disposez des droits suivants sur vos informations personnelles. Vos données étant entièrement sous votre contrôle, la plupart de ces droits peuvent s'exercer directement dans l'App :</p>
+  <ul>
+    <li><b>Consultation et copie</b> : exportez à tout moment en JSON / CSV / Markdown via « Moi › Données › Exporter » ;</li>
+    <li><b>Rectification</b> : modifiez directement n'importe quelle entrée dans l'App ;</li>
+    <li><b>Suppression</b> : supprimez une entrée (récupérable pendant 30 jours dans « Moi › Données › Récemment supprimés », ou suppression définitive immédiate) ; effacez par période ou en totalité via « Moi › Données › Effacer les données » ; en désactivant la sauvegarde iCloud, supprimez en même temps la sauvegarde dans le cloud, ou supprimez-la dans l'app Fichiers / dans iOS « Réglages › Compte Apple › iCloud » ; désinstaller l'App détruit les données locales ;</li>
+    <li><b>Retrait du consentement</b> : désactivez à tout moment n'importe quelle autorisation système dans les Réglages d'iOS, ou, dans l'App, les options telles que la sauvegarde iCloud, la météo et la position, la connexion à Santé ou le fournisseur de modèle d'IA ;</li>
+    <li><b>Résiliation de compte</b> : l'App n'a pas de compte, il n'y a donc rien à résilier ;</li>
+    <li><b>Réclamations et demandes de renseignements</b> : contactez-nous selon les modalités de la section 12.</li>
+  </ul>
+</section>
+
+<section id="minors">
+  <h2>10. Mineurs</h2>
+  <p>L'App est conçue pour les adultes et <b>ne s'adresse pas aux enfants de moins de 14 ans</b>. L'App n'a ni communauté ni commentaires, et nous ne collectons les informations personnelles de personne. Si vous êtes mineur(e), veuillez l'utiliser avec l'accompagnement et le consentement de votre tuteur légal.</p>
+</section>
+
+<section id="changes">
+  <h2>11. Mises à jour de la présente politique</h2>
+  <p>Lorsque la manière dont l'App traite les données change, nous mettons à jour la présente politique et modifions la date de « Dernière mise à jour » en tête de page. Pour les changements importants touchant les flux de données, de nouvelles autorisations ou de nouveaux services tiers, nous vous en informerons de façon visible dans l'App et, si nécessaire, solliciterons de nouveau votre consentement.</p>
+</section>
+
+<section id="contact">
+  <h2>12. Nous contacter</h2>
+  <p>Pour toute question, remarque ou réclamation concernant la présente politique ou vos informations personnelles, veuillez contacter :</p>
+  <ul>
+    <li>Développeur : Chao Meng</li>
+    <li>E-mail : <a href="mailto:mengchao0532@gmail.com">mengchao0532@gmail.com</a></li>
+  </ul>
+  <p>Nous répondrons dans un délai de 15 jours ouvrés après réception de l'e-mail. Si le traitement de votre demande ne vous satisfait pas, vous pouvez déposer une plainte ou un signalement auprès des autorités compétentes, telles que l'administration du cyberespace et celle de l'industrie et des technologies de l'information.</p>
+</section>
+
+<footer>
+  <p>© 2026 Yesterbook</p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号</a></p>
+</footer>
+
+</div>
+</body>
+</html>

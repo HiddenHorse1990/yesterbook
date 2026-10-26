@@ -1,0 +1,340 @@
+<!doctype html>
+<!--
+  Yesterbook · Datenschutzerklärung (Webversion) – deutsche Übersetzung
+  Dies ist eine Übersetzung von ../index.html (Vereinfachtes Chinesisch, zh-Hans); maßgeblich ist die zh-Hans-Fassung. Beide Fassungen sind synchron zu halten.
+  Inhaltlicher Maßstab = doc/隐私与合规.md §二 (Versprechen) / §三 (Datenübersicht) / §四 (Berechtigungen) / §七 (Textbausteine) sowie die In-App-Seite „Ich › Info › Datenschutzerklärung“.
+  Jede Änderung an Datenflüssen, KI-Eingaben oder Berechtigungen muss in dieser Seite nachgezogen werden (doc/隐私与合规.md §八 „Datenschutzerklärung (In-App + Webversion) wird mit dieser Datei gemeinsam aktualisiert“).
+  Keine externen Aufrufe: keine externen Schriften / Skripte / Statistiken, die ganze Seite ist eine einzelne Datei. Bereitstellung siehe doc/维护/隐私政策网页部署.md.
+-->
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Datenschutzerklärung von Yesterbook</title>
+<meta name="description" content="Datenschutzerklärung von Yesterbook: Deine Einträge liegen nur auf deinem Gerät und in deinem eigenen iCloud. Wir haben keine Server und sehen keinen deiner Inhalte.">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  td, th, h1, h2 { hyphens: auto; }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="Sprache / Language">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="./" lang="de" hreflang="de" aria-current="page">Deutsch</a>
+  <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Yesterbook</p>
+  <h1>Datenschutzerklärung</h1>
+  <p class="meta">Gültig ab: 26. Oktober 2026　·　Zuletzt aktualisiert: 26. Oktober 2026</p>
+</header>
+
+<div class="lead">
+  <p>Alle deine Einträge liegen nur auf deinem Gerät und werden standardmäßig verschlüsselt in deinem eigenen iCloud gesichert – nur du kannst sie öffnen.</p>
+  <p>Wir haben keine Server, du musst kein Konto anlegen, und wir sehen keinen deiner Inhalte.</p>
+</div>
+
+<nav class="toc" aria-label="Inhaltsverzeichnis">
+  <h2>Inhaltsverzeichnis</h2>
+  <ol>
+    <li><a href="#about">Geltungsbereich und wer wir sind</a></li>
+    <li><a href="#promises">Unser Versprechen</a></li>
+    <li><a href="#local">Wo deine Einträge liegen</a></li>
+    <li><a href="#leave">Wann Daten dein Gerät verlassen</a></li>
+    <li><a href="#ai">KI-Funktionen</a></li>
+    <li><a href="#permissions">Systemberechtigungen</a></li>
+    <li><a href="#third">Übersicht der Dienste Dritter</a></li>
+    <li><a href="#security">Verschlüsselung und private Inhalte</a></li>
+    <li><a href="#rights">Deine Rechte</a></li>
+    <li><a href="#minors">Minderjährige</a></li>
+    <li><a href="#changes">Aktualisierung dieser Erklärung</a></li>
+    <li><a href="#contact">Kontakt</a></li>
+  </ol>
+</nav>
+
+<section id="about">
+  <h2>1. Geltungsbereich und wer wir sind</h2>
+  <p>Diese Erklärung gilt für die iOS-App „Yesterbook“ (im Folgenden „diese App“). Diese App wird vom Einzelentwickler <b>Chao Meng</b> (im Folgenden „wir“) entwickelt und betrieben.</p>
+  <p>Diese App ist ein Werkzeug zum Festhalten von Tagebuch, Stimmung, Check-ins und persönlichen Finanzen. Sie ist von Grund auf „lokal zuerst“ gestaltet: Wir haben keine eigenen Server, kein Kontosystem und keine Tracking-Komponenten von Drittanbietern. Deshalb <b>erfassen und speichern wir keine Inhalte, die du in dieser App festhältst, und können sie auch nicht einsehen</b>.</p>
+  <p>Diese Erklärung beschreibt: wo deine Daten liegen, in welchen Fällen sie durch von dir genutzte Funktionen dein Gerät verlassen, an wen sie gehen und wie du sie kontrollieren kannst.</p>
+</section>
+
+<section id="promises">
+  <h2>2. Unser Versprechen</h2>
+  <ul class="promises">
+    <li><b>Keine Pop-ups für Bezahlfunktionen</b><span>Es erscheinen keine Pop-ups, die kostenpflichtige Funktionen bewerben. Die Spende „Dem Entwickler einen Kaffee spendieren“ findet sich nur unter „Ich › Info“ – ohne Pop-up, ohne Erinnerung, und sie schaltet keine Funktion frei.</span></li>
+    <li><b>Deine Daten kannst du jederzeit mitnehmen</b><span>Du kannst sie jederzeit als JSON / CSV / Markdown exportieren, unabhängig vom Bezahlstatus.</span></li>
+    <li><b>Wir trainieren die KI nicht mit deinen Inhalten</b><span>Wir haben keine Server und erhalten deine Inhalte nicht, also trainieren wir auch keine Modelle damit; private Inhalte gehen nie an die KI. Dein selbst eingerichteter Modellanbieter erhält nur die für die jeweilige Funktion nötigen Inhalte und verarbeitet sie nach seiner Datenschutzerklärung.</span></li>
+    <li><b>Deine Einträge liegen bei dir, nicht auf unseren Servern</b><span>Du brauchst kein Konto; die Synchronisierung läuft über dein eigenes iCloud, Ende-zu-Ende-verschlüsselt. Geteilte Kassenbücher werden nur zwischen den von dir eingeladenen Mitgliedern über iCloud synchronisiert; Apple kann Beträge und andere Zahlen sehen, sensible Inhalte wie Notizen werden zusätzlich mit dem eigenen Schlüssel jedes geteilten Kassenbuchs verschlüsselt.</span></li>
+    <li><b>Daten werden bei Ablauf nicht gelöscht</b><span>Falls künftig ein Abo oder ein Testzeitraum angeboten wird, bleiben die lokalen Daten nach Ablauf weiterhin schreibgeschützt und exportierbar.</span></li>
+    <li><b>Löschen heißt löschen</b><span>Gelöschte Einträge kannst du 30 Tage lang unter „Zuletzt gelöscht“ wiederherstellen, danach werden sie endgültig entfernt; beim Deinstallieren der App werden die lokalen Daten gelöscht; verschlüsselte Backups in der Cloud verwaltest du selbst oder löschst sie mit einem Tipp.</span></li>
+  </ul>
+</section>
+
+<section id="local">
+  <h2>3. Wo deine Einträge liegen</h2>
+  <p>Die Inhalte, die du in dieser App erzeugst – Tagebuch, Notizen, Stimmungen, Check-ins, Personen und Orte, Anlässe, Tags, Finanzeinträge, Foto- und Sprachanhänge usw. – werden <b>nur auf deinem Gerät gespeichert</b>:</p>
+  <ul>
+    <li>Einträge werden in der lokalen Datenbank einzeln verschlüsselt gespeichert (Verschlüsselung ist immer aktiv, keine Einstellung nötig); Anhänge wie Fotos und Sprachaufnahmen werden Datei für Datei verschlüsselt;</li>
+    <li>Der Schlüssel liegt im System-Schlüsselbund (Keychain) und wird nie im Klartext auf den Datenträger geschrieben;</li>
+    <li>Diese App erfasst lokal nur wenige Nutzungsstatus-Angaben ohne jeden Eintragsinhalt, zum Beispiel: das Datum der ersten Nutzung und die Nutzungstage der letzten 30 Tage (um zu entscheiden, wann das System die Bewertungsanfrage anzeigen darf) sowie den Zeitstempel „Wurde der Fürsorgehinweis heute schon angezeigt?“. Diese Angaben verlassen das Gerät nicht;</li>
+    <li>Von iOS zugestellte Leistungs- und Absturzberichte (MetricKit; sie enthalten nur Startzeiten, Hänger, Speichernutzung und Absturz-Aufrufstapel, keine Eintragsinhalte) werden nur auf dem Gerät gespeichert; du kannst sie unter „Ich › Daten › Diagnoseinformationen“ ansehen oder löschen, sie werden <b>nicht hochgeladen</b>.</li>
+  </ul>
+  <p class="note">Wir erfassen derzeit <b>keinerlei Diagnose- oder Nutzungsstatistiken</b>. Sollte künftig eine „anonyme Diagnose“ angeboten werden, ist sie standardmäßig ausgeschaltet, wird nur nach deiner ausdrücklichen Aktivierung übermittelt und enthält keinerlei Eintragsinhalte; wir aktualisieren dann zuerst diese Erklärung.</p>
+</section>
+
+<section id="leave">
+  <h2>4. Wann Daten dein Gerät verlassen</h2>
+  <p>Nur wenn du die folgenden Funktionen nutzt, verlassen die jeweiligen Daten dein Gerät; alle Übertragungen finden direkt zwischen deinem Gerät und dem jeweiligen Dienst statt, <b>ohne Umweg über unsere Server</b>.</p>
+
+  <h3>1. iCloud-Backup und -Synchronisierung (standardmäßig an, abschaltbar)</h3>
+  <p>Bei einer Neuinstallation ist das iCloud-Backup standardmäßig eingeschaltet; beim ersten Start wird dir das mitgeteilt. Das Backup-Paket wird vor dem Hochladen auf dem Gerät verschlüsselt und im Ordner dieser App in deinem eigenen iCloud Drive abgelegt (App „Dateien“ › iCloud Drive › Yesterbook › Backup). Der Dateiname enthält nur den Zeitpunkt der Sicherung, das Gerätemodell und eine Installationskennung, keinerlei Eintragsinhalte.</p>
+  <ul>
+    <li><b>In iCloud verwaltet (Standard)</b>: Der Schlüssel wird vom iCloud-Schlüsselbund (von Apple Ende-zu-Ende-verschlüsselt) verwahrt; mit demselben Apple Account kannst du auf einem neuen iPhone wiederherstellen. Weder wir noch Apple können die Inhalte lesen;</li>
+    <li><b>Volle Selbstkontrolle (optional)</b>: Der Schlüssel liegt nur auf deinen Geräten und auf dem „Wiederherstellungspaket“, das du selbst aufbewahrst. Gehen alle Geräte und das Wiederherstellungspaket verloren, kann dir niemand (auch wir nicht) beim Wiederfinden helfen;</li>
+    <li>Du kannst das iCloud-Backup jederzeit unter „Ich › Daten“ ausschalten und dabei auch vorhandene Backups löschen.</li>
+  </ul>
+
+  <h3>2. Geteilte Kassenbücher (nur wenn du eines erstellst oder beitrittst)</h3>
+  <p>Geteilte Kassenbücher werden über Apple iCloud (CloudKit-Freigabe) zwischen den von dir eingeladenen Mitgliedern synchronisiert. Damit mehrere Personen gemeinsam buchen können, werden <b>Beträge, Kategorien, Datum, Buchende, Namensabzüge von Gegenpartei / Ort sowie strukturierte Angaben wie die öffentlichen Schlüssel der Mitglieder von iCloud verschlüsselt verwahrt und sind für Apple lesbar</b>; sensible Inhalte wie Notizen werden mit dem eigenen Schlüssel dieses geteilten Kassenbuchs Ende-zu-Ende-verschlüsselt, auch Apple kann sie nicht lesen. Dein Tagebuch, deine persönlichen Kassenbücher und privaten Inhalte gelangen nie in ein geteiltes Kassenbuch.</p>
+
+  <h3>3. Wetter und Standort (unter „Ich › Erfassungseinstellungen“ abschaltbar)</h3>
+  <ul>
+    <li><b>Apple Wetter (WeatherKit)</b>: Beim täglichen Öffnen oder Zurückkehren in die App (am selben Ort höchstens etwa alle 6 Stunden) sowie beim Schreiben einer Notiz oder Erfassen einer Stimmung wird mit einem auf etwa 1 km genauen Standort das aktuelle Wetter, die stündliche und tägliche Vorhersage sowie lokale Wetterwarnungen abgefragt. In den Einträgen werden nur die umgerechnete Wetterart und die ganzzahlige Temperatur gespeichert, <b>der Standort wird nicht gespeichert</b>. Die Vorhersage und das etwa 1 km große Standortraster werden bis zu 24 Stunden lokal zwischengespeichert, nicht ins Backup aufgenommen und nicht synchronisiert;</li>
+    <li><b>Apple Karten</b>: Beim Erfassen der Stimmung wird der Ortsname über den Standort ermittelt; gespeichert wird nur der Ortsname, keine Koordinaten. Nur beim Einchecken am aktuellen Standort und an einem neuen Ort wird die auf etwa 11 m genaue Position in diesem Ort gespeichert; für die Kartengrundlage wird nur der Kartenausschnitt gesendet; nur wenn du auf der Kartenseite aktiv auf die Suche tippst, wird der Text im Suchfeld an Apple Karten gesendet (ohne deinen Standort). Private Orte erscheinen nicht auf der Karte.</li>
+  </ul>
+
+  <h3>4. KI-Funktionen (siehe nächster Abschnitt)</h3>
+  <p>Nur wenn du einen von dir selbst eingerichteten Cloud-Modellanbieter nutzt, verlassen Inhalte das Gerät, und es wird nur das für die jeweilige Funktion mindestens Nötige gesendet.</p>
+
+  <h3>5. Teilen (nur wenn du tippst)</h3>
+  <p>Freigabetexte und Freigabekarten werden nur aus Inhalten erzeugt, die nicht als privat festgelegt sind; einzelne Beträge erscheinen darin nicht. Nur wenn du auf „Kopieren / Teilen“ tippst, werden sie über die Zwischenablage oder das System-Freigabeblatt an eine von dir gewählte App übergeben; diese App speichert keine Freigabeprotokolle und bindet keine SDKs sozialer Plattformen ein.</p>
+
+  <h3>6. Bewertung und Spende (über Apple)</h3>
+  <p>Die Bewertungsabfrage wird von iOS dargestellt und verwaltet; wir erfahren nicht, ob oder wie du bewertest. „Yesterbook bewerten“ öffnet den App Store nur, wenn du tippst. Spenden werden über Apples In-App-Kauf abgewickelt; Zahlungsdaten und Transaktionen verarbeitet Apple (es gilt die Datenschutzerklärung von Apple), <b>diese App erfasst nicht, ob, in welcher Höhe oder wie oft du spendest</b>.</p>
+
+  <p class="note">Das Öffnen der Apple-App „Health“, Widgets auf dem Home- und Sperrbildschirm sowie Tasten im Kontrollzentrum lösen keine Netzwerkanfragen aus; Widgets lesen deine Einträge nicht.</p>
+</section>
+
+<section id="ai">
+  <h2>5. KI-Funktionen</h2>
+  <p>Die KI-Funktionen dieser App (z. B. Tagebuch ordnen, Rechnungen erkennen, Zeitraum-Zusammenfassungen, KI-Assistent) sind rein vorschlagend, lassen sich insgesamt ausschalten und erstellen keinerlei Profile oder Empfehlungen.</p>
+  <ul>
+    <li><b>Modelle auf dem Gerät haben Vorrang</b>: Auf Geräten mit Apple Intelligence übernimmt vorrangig das Modell auf dem Gerät; die Inhalte verlassen dein iPhone nicht;</li>
+    <li><b>Dein selbst eingerichteter Modellanbieter</b>: Nur wenn du unter „Ich › KI › Modellanbieter“ den API-Schlüssel deines eigenen Anbieters einträgst, werden die für die jeweilige Funktion nötigen Inhalte <b>direkt an den von dir gewählten Anbieter</b> gesendet, nicht über unsere Server. Ob dieser Anbieter sie speichert oder zum Training verwendet, richtet sich nach dessen Datenschutzerklärung. Dein API-Schlüssel wird nur im Schlüsselbund auf dem Gerät gespeichert und nie in Protokolle geschrieben;</li>
+    <li><b>Private Inhalte werden nie an Modellanbieter gesendet</b>;</li>
+    <li><b>Standardmäßig nicht gesendet, nur mit deiner gesonderten Erlaubnis</b>: Health-Zusammenfassungen (Schlaf, Training, Schritte) – dafür muss „Health-Zusammenfassungen für Cloud-KI erlauben“ eingeschaltet sein; Fotos von Belegen / Rechnungen – dafür muss „Belegbilder senden“ je Einzelfall erlaubt werden, und es wird nur dieses eine Bild gesendet; importierte Rechnungsdateien – vor dem Senden holt ein Bestätigungsdialog deine Zustimmung ein; von dieser App selbst exportierte Finanzdateien werden nie an ein Modell gesendet;</li>
+    <li>In der Volksrepublik China werden nur Anbieter angeboten, die die Registrierung für generative KI abgeschlossen haben (DeepSeek, Tongyi [Alibaba Cloud Bailian], Kimi [Moonshot AI], Zhipu, Doubao [Volcano Ark]); in anderen Regionen richtet sich das Angebot nach den offiziell unterstützten Regionen des jeweiligen Anbieters;</li>
+    <li>„Meine Schreibgewohnheiten lernen“ destilliert Stilmerkmale nur auf dem Gerät (Originaltexte werden nicht gespeichert) und lässt sich jederzeit ausschalten oder leeren.</li>
+  </ul>
+</section>
+
+<section id="permissions">
+  <h2>6. Systemberechtigungen</h2>
+  <p>Alle Berechtigungen werden erst angefragt, wenn du die jeweilige Funktion zum ersten Mal nutzt; das Ablehnen einer Berechtigung beeinträchtigt andere Funktionen nicht, und es gibt manuelle Alternativen.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Berechtigung</th><th>Zweck</th><th>Verbleib der Daten</th></tr></thead>
+    <tbody>
+      <tr><td>Mikrofon, Spracherkennung</td><td>Ausgaben per Sprache buchen, Sprachtagebuch</td><td>Die Erkennung erfolgt auf dem Gerät, ohne Apple-Server; Audio und Text liegen nur auf dem Gerät</td></tr>
+      <tr><td>Kamera</td><td>Belege und Tagebuchfotos aufnehmen, QR-Code zur Einladung in ein geteiltes Kassenbuch scannen</td><td>Bilder liegen nur auf dem Gerät; das Scannen erfolgt auf dem Gerät, das Sucherbild wird nicht gespeichert</td></tr>
+      <tr><td>Fotos (vorzugsweise eingeschränkter Zugriff)</td><td>Fotos auswählen, die im Tagebuch oder bei Belegen gespeichert werden sollen</td><td>Es werden nur die von dir ausgewählten Fotos gelesen</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>Private Inhalte entsperren</td><td>Die Prüfung erfolgt durch das System, diese App erhält keine biometrischen Daten</td></tr>
+      <tr><td>Standort (nur während der Nutzung der App)</td><td>Beim Erfassen Wetter und Ort anhängen, Wetter anzeigen, am aktuellen Standort einchecken und Orte in der Nähe finden</td><td>Siehe Abschnitt 4, Punkt 3</td></tr>
+      <tr><td>Health (nur Lesen)</td><td>Schlaf, Training, Schritte (sowie Zyklus und Stimmung, die du gesondert einschaltest) ins Tagebuch übernehmen</td><td>Kategorieweise erlaubt; nur auf dem Gerät und in deinem verschlüsselten Backup; <b>es wird nie in „Health“ geschrieben</b>; standardmäßig nicht an Cloud-KI gesendet</td></tr>
+      <tr><td>Mitteilungen, Wecker</td><td>Rückzahlungserinnerungen, Budgetwarnungen, Notiz-Erinnerungen, Check-in-Erinnerungen</td><td>Auf dem Gerät geplant; Erinnerungen zu privaten Elementen zeigen keinen Namen an</td></tr>
+      <tr><td>iCloud</td><td>Verschlüsselte Sicherung und Synchronisierung, geteilte Kassenbücher</td><td>Siehe Abschnitt 4, Punkte 1 und 2</td></tr>
+      <tr><td>Dateien</td><td>Rechnungen importieren (CSV / Excel)</td><td>Es wird nur die eine von dir ausgewählte Datei gelesen und nur im Arbeitsspeicher verarbeitet; die Originaldatei wird nicht gespeichert</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="third">
+  <h2>7. Übersicht der Dienste Dritter</h2>
+  <p>Diese App <b>bindet keine SDKs von Drittanbietern ein</b> (keine Statistik-, Tracking-, Push-, Anmelde-, Zahlungs- oder Social-Komponenten). Die folgenden Dienste werden nur dann direkt von System-Frameworks oder deinem Gerät aufgerufen, wenn du die entsprechende Funktion nutzt:</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Dienst</th><th>Wann genutzt</th><th>Möglicherweise empfangene Informationen</th><th>Datenschutzerklärung</th></tr></thead>
+    <tbody>
+      <tr><td>Apple iCloud (iCloud Drive, Schlüsselbund, CloudKit)</td><td>iCloud-Backup und -Synchronisierung, geteilte Kassenbücher</td><td>Verschlüsselte Backup-Pakete; strukturierte Felder geteilter Kassenbücher</td><td rowspan="4"><a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a></td></tr>
+      <tr><td>Apple Wetter (WeatherKit)</td><td>Wetterabfrage</td><td>Auf etwa 1 km genauer Standort</td></tr>
+      <tr><td>Apple Karten (MapKit)</td><td>Ortsabfrage, Kartenanzeige, Kartensuche</td><td>Standort, Kartenausschnitt, von dir eingegebene Suchbegriffe</td></tr>
+      <tr><td>App Store (StoreKit)</td><td>Bewertung, Spende</td><td>Von Apple verarbeitete Kaufinformationen</td></tr>
+      <tr><td>Dein selbst eingerichteter KI-Modellanbieter</td><td>Wenn du einen API-Schlüssel einträgst und KI-Funktionen nutzt</td><td>Das für die jeweilige Funktion mindestens Nötige (ohne private Inhalte)</td><td>Es gilt die Datenschutzerklärung des von dir gewählten Anbieters</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">Wir verkaufen, vermieten oder teilen deine personenbezogenen Daten nicht mit Dritten – tatsächlich besitzen wir sie auch gar nicht.</p>
+</section>
+
+<section id="security">
+  <h2>8. Verschlüsselung und private Inhalte</h2>
+  <ul>
+    <li>Einträge auf dem Gerät werden einzeln verschlüsselt, Backup und Synchronisierung sind durchgehend Ende-zu-Ende-verschlüsselt;</li>
+    <li>Du kannst jeden Eintrag als „Privat“ festlegen. Private Einträge werden mit einem eigenen Schlüssel als Ganzes verschlüsselt und existieren im gesperrten Zustand nicht einmal im Arbeitsspeicher; selbst mit der Datenbankdatei oder einem iCloud-Gerätebackup lassen sich private Inhalte nicht lesen;</li>
+    <li>Der Schutz privater Inhalte hat zwei Stufen: <b>Nur Face ID (Standard)</b>; <b>Face ID + Privatsphäre-Code</b> – selbst wenn die Daten des Telefons vollständig ausgelesen werden, lassen sich private Inhalte ohne den Code nicht öffnen. Wir sagen es ehrlich: Der Schlüssel der Stufe „Nur Face ID“ ist wie der Schlüssel der gesamten Datenbank ein Schlüsselbundeintrag, der „nach der ersten Entsperrung lesbar“ ist; forensische Methoden, die den Schlüsselbund eines bereits entsperrten Telefons vollständig auslesen können, können ihn lesen;</li>
+    <li>Wenn du einen eigenen Privatsphäre-Code wählst, lassen sich private Inhalte bei vergessenem Code <b>nicht wiederherstellen</b>, und wir können sie dir auch nicht zurückholen;</li>
+    <li>Private Inhalte gelangen weder in KI-Anfragen noch in Freigabekarten, Sperrbildschirm-Mitteilungen oder Widgets.</li>
+  </ul>
+</section>
+
+<section id="rights">
+  <h2>9. Deine Rechte</h2>
+  <p>Nach dem Gesetz der Volksrepublik China zum Schutz personenbezogener Daten (PIPL) und weiteren Rechtsvorschriften hast du an deinen personenbezogenen Daten die folgenden Rechte. Da die Daten vollständig unter deiner Kontrolle stehen, kannst du die meisten dieser Rechte direkt in der App ausüben:</p>
+  <ul>
+    <li><b>Einsicht und Kopie</b>: Unter „Ich › Daten › Exportieren“ jederzeit als JSON / CSV / Markdown exportieren;</li>
+    <li><b>Berichtigung</b>: Jeden Eintrag direkt in der App bearbeiten;</li>
+    <li><b>Löschung</b>: Einzelne Einträge löschen (30 Tage lang unter „Ich › Daten › Zuletzt gelöscht“ wiederherstellbar, oder sofort endgültig löschen); unter „Ich › Daten › Daten löschen“ nach Zeitraum oder vollständig löschen; beim Ausschalten des iCloud-Backups auch das Cloud-Backup löschen, oder es in der App „Dateien“ bzw. unter iOS „Einstellungen › Apple Account › iCloud“ löschen; beim Deinstallieren der App werden die lokalen Daten gelöscht;</li>
+    <li><b>Widerruf der Einwilligung</b>: Jederzeit in den iOS-„Einstellungen“ beliebige Systemberechtigungen ausschalten oder in der App Schalter wie iCloud-Backup, Wetter und Standort, Health-Anbindung, KI-Modellanbieter ausschalten;</li>
+    <li><b>Konto kündigen</b>: Diese App hat kein Konto, eine Kündigung ist nicht nötig;</li>
+    <li><b>Beschwerden und Anfragen</b>: Du kannst uns auf dem in Abschnitt 12 genannten Weg kontaktieren.</li>
+  </ul>
+</section>
+
+<section id="minors">
+  <h2>10. Minderjährige</h2>
+  <p>Diese App ist für Erwachsene gedacht und <b>richtet sich nicht an Kinder unter 14 Jahren</b>. Diese App hat keine Community und keine Kommentare, und wir erfassen keinerlei personenbezogene Daten von irgendjemandem. Bist du minderjährig, nutze sie bitte nur in Begleitung und mit Zustimmung deiner Erziehungsberechtigten.</p>
+</section>
+
+<section id="changes">
+  <h2>11. Aktualisierung dieser Erklärung</h2>
+  <p>Ändert sich die Datenverarbeitung dieser App, aktualisieren wir diese Erklärung und ändern das Datum „Zuletzt aktualisiert“ am Seitenanfang. Bei wesentlichen Änderungen, die Datenflüsse, neue Berechtigungen oder neue Dienste Dritter betreffen, weisen wir in der App deutlich darauf hin und holen bei Bedarf erneut deine Einwilligung ein.</p>
+</section>
+
+<section id="contact">
+  <h2>12. Kontakt</h2>
+  <p>Wenn du Fragen, Anmerkungen oder Beschwerden zu dieser Erklärung oder zu deinen personenbezogenen Daten hast, wende dich bitte an:</p>
+  <ul>
+    <li>Entwickler: Chao Meng</li>
+    <li>E-Mail: <a href="mailto:mengchao0532@gmail.com">mengchao0532@gmail.com</a></li>
+  </ul>
+  <p>Wir antworten innerhalb von 15 Werktagen nach Eingang der E-Mail. Bist du mit dem Ergebnis nicht zufrieden, kannst du dich bei den zuständigen Behörden wie der Cyberspace-Verwaltung oder dem Ministerium für Industrie und Informationstechnologie beschweren oder Meldung erstatten.</p>
+</section>
+
+<footer>
+  <p>© 2026 Yesterbook</p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号</a></p>
+</footer>
+
+</div>
+</body>
+</html>

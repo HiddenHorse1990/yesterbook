@@ -1,0 +1,339 @@
+<!doctype html>
+<!--
+  昨日の書 · プライバシーポリシー（Web 版・日本語訳）
+  本ページは ../index.html（簡体字中国語版）の日本語訳です。内容は簡体字中国語版が正本であり、正本の更新に合わせて本ページも同期して更新すること。
+  内容の基準 = doc/隐私与合规.md §二（約束）/ §三（データ一覧）/ §四（権限）/ §七（文言ライブラリ）および App 内「わたし › 情報 › プライバシーポリシー」。
+  データの流れ・AI への入力・権限に関わる変更は、本ページにも同期すること（doc/隐私与合规.md §八「プライバシーポリシー（App 内 + Web 版）を本ファイルと同期して更新」）。
+  外部通信ゼロ：外部フォント・スクリプト・統計は一切参照せず、1 ページ 1 ファイル。デプロイは doc/维护/隐私政策网页部署.md を参照。
+-->
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>昨日の書 プライバシーポリシー</title>
+<meta name="description" content="昨日の書 プライバシーポリシー：あなたの記録は、あなたのデバイスとご自身の iCloud にのみ保存されます。当社にはサーバーがなく、あなたの内容を一切見ることはできません。">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Hiragino Kaku Gothic ProN", "Yu Gothic", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="言語 / Language">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="./" lang="ja" hreflang="ja" aria-current="page">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">昨日の書</p>
+  <h1>プライバシーポリシー</h1>
+  <p class="meta">施行日：2026年10月26日　·　最終更新日：2026年10月26日</p>
+</header>
+
+<div class="lead">
+  <p>あなたの記録はすべてあなたのデバイスにのみ保存され、デフォルトで暗号化されたうえで、ご自身の iCloud にバックアップされます。開けるのはあなただけです。</p>
+  <p>当社にはサーバーがなく、アカウント登録も不要で、あなたの内容を一切見ることはできません。</p>
+</div>
+
+<nav class="toc" aria-label="目次">
+  <h2>目次</h2>
+  <ol>
+    <li><a href="#about">適用範囲と当社について</a></li>
+    <li><a href="#promises">当社の約束</a></li>
+    <li><a href="#local">記録の保存場所</a></li>
+    <li><a href="#leave">データがデバイスの外に出るとき</a></li>
+    <li><a href="#ai">AI 機能</a></li>
+    <li><a href="#permissions">システム権限</a></li>
+    <li><a href="#third">第三者サービス一覧</a></li>
+    <li><a href="#security">暗号化とプライベートな内容</a></li>
+    <li><a href="#rights">あなたの権利</a></li>
+    <li><a href="#minors">未成年者</a></li>
+    <li><a href="#changes">本ポリシーの更新</a></li>
+    <li><a href="#contact">お問い合わせ</a></li>
+  </ol>
+</nav>
+
+<section id="about">
+  <h2>1. 適用範囲と当社について</h2>
+  <p>本ポリシーは、iOS アプリ「昨日の書」（以下「本 App」）に適用されます。本 App は、個人開発者 <b>Chao Meng</b>（以下「当社」）が開発・運営しています。</p>
+  <p>本 App は、日記、気分、チェックイン、個人の家計を記録するライフログツールです。設計の段階から「ローカルファースト」で、当社独自のサーバーも、アカウントの仕組みも、第三者のトラッキング用コンポーネントもありません。したがって、当社は、あなたが本 App に記録した内容を<b>収集せず、保存せず、見ることもできません</b>。</p>
+  <p>本ポリシーでは、あなたのデータがどこに保存されるか、どのような場合に、ご利用の機能によってデータがデバイスの外に出るか、誰に送られるか、そしてあなたがそれをどのように管理できるかを説明します。</p>
+</section>
+
+<section id="promises">
+  <h2>2. 当社の約束</h2>
+  <ul class="promises">
+    <li><b>課金を促すポップアップはゼロ</b><span>有料機能をポップアップで勧めることはありません。「開発者にコーヒーをごちそうする」の投げ銭は「わたし › 情報」にだけ置かれ、ポップアップも通知もなく、どの機能のロックも解除しません。</span></li>
+    <li><b>データはいつでも持ち出せます</b><span>いつでも JSON / CSV / Markdown で書き出せます。有料状態による制限はありません。</span></li>
+    <li><b>当社はあなたの内容で AI を学習させません</b><span>当社にはサーバーがなく、あなたの内容を受け取らないため、モデルの学習に使うこともありません。プライベートな内容が AI に渡ることもありません。ご自身で設定したモデルプロバイダには、各機能に必要な内容だけが送られ、そのプロバイダのプライバシーポリシーに従って扱われます。</span></li>
+    <li><b>記録はあなたの手元にあり、当社のサーバーにはありません</b><span>アカウント登録は不要です。同期はご自身の iCloud で行われ、エンドツーエンドで暗号化されます。共有帳簿は、招待したメンバー間でのみ iCloud 経由で同期されます。金額などの帳簿の数字は Apple から見えますが、メモなどの機密性の高い内容は、共有帳簿ごとの専用の鍵で別途暗号化されます。</span></li>
+    <li><b>期限が来てもデータは消えません</b><span>将来、サブスクリプションや試用を提供する場合も、期限後も端末内のデータは閲覧と書き出しのみ可能な状態で残ります。</span></li>
+    <li><b>削除は削除</b><span>削除した記録は 30 日以内なら「最近削除した項目」から復元でき、その後は完全に消去されます。App をアンインストールすると、端末内のデータは破棄されます。クラウド上の暗号化バックアップは、ご自身で管理するか、ワンタップで削除できます。</span></li>
+  </ul>
+</section>
+
+<section id="local">
+  <h2>3. 記録の保存場所</h2>
+  <p>あなたが本 App で作成した内容（日記、メモ、気分、チェックイン、人物と場所、記念日・祝日、タグ、家計の記録、写真や音声の添付ファイルなど）は、<b>あなたのデバイスにのみ保存されます</b>。</p>
+  <ul>
+    <li>記録は、端末内のデータベースに 1 件ずつ暗号化して保存されます（暗号化は常にオンで、設定は不要です）。写真や音声などの添付ファイルも、ファイルごとに暗号化されます。</li>
+    <li>暗号鍵はシステムのキーチェーン（Keychain）に保存され、平文でディスクに書き込まれることはありません。</li>
+    <li>本 App は、記録の内容をまったく含まない少量の利用状況のみを端末内に記録します。たとえば、初回利用日と直近 30 日間の利用日（システムの評価リクエストをいつ表示するかを決めるため）、「今日すでにいたわりのメッセージを表示したか」のタイムスタンプなどです。これらの情報がデバイスの外に出ることはありません。</li>
+    <li>iOS が届けるパフォーマンスとクラッシュのレポート（MetricKit。起動時間、ハング、メモリ、クラッシュ時のコールスタックのみで、記録の内容は含みません）は端末内にのみ保存され、「わたし › データ › 診断情報」で確認または削除できます。<b>アップロードされることはありません</b>。</li>
+  </ul>
+  <p class="note">当社は現在、<b>診断データや利用統計をいっさい収集していません</b>。将来「匿名診断」を提供する場合は、デフォルトでオフとし、あなたが明示的にオンにした場合にのみ送信します。記録の内容は含まれません。その際は、事前に本ポリシーを更新します。</p>
+</section>
+
+<section id="leave">
+  <h2>4. データがデバイスの外に出るとき</h2>
+  <p>以下の機能をご利用になった場合にのみ、関連するデータがデバイスの外に出ます。すべての通信は、あなたのデバイスと該当するサービスとの間で直接行われ、<b>当社のサーバーを経由しません</b>。</p>
+
+  <h3>1. iCloud バックアップと同期（デフォルトでオン、オフにできます）</h3>
+  <p>新規インストールでは iCloud バックアップがデフォルトでオンになり、初回起動時にお知らせします。バックアップパッケージは、アップロードの前に端末内で暗号化され、ご自身の iCloud Drive にある本 App のフォルダ（「ファイル」App › iCloud Drive › 昨日の書 › バックアップ）に保存されます。ファイル名には、バックアップの日時、デバイスの機種、インストールの識別子のみが含まれ、記録の内容は含まれません。</p>
+  <ul>
+    <li><b>iCloud で管理（デフォルト）</b>：鍵はご自身の iCloud キーチェーン（Apple のエンドツーエンド暗号化）で保管され、新しい iPhone で同じ Apple アカウントにサインインすれば復元できます。当社も Apple も内容を読むことはできません。</li>
+    <li><b>完全に自分で管理（オプション）</b>：鍵は、あなたのデバイスと、ご自身で保管する「復元キット」にのみ存在します。すべてのデバイスと復元キットを失った場合、当社を含め誰もデータを取り戻すことはできません。</li>
+    <li>いつでも「わたし › データ」で iCloud バックアップをオフにでき、既存のバックアップをあわせて削除することもできます。</li>
+  </ul>
+
+  <h3>2. 共有帳簿（作成または参加したときのみ）</h3>
+  <p>共有帳簿は、Apple iCloud（CloudKit 共有）を通じて、あなたが招待したメンバー間で同期されます。複数人での記帳を実現するため、<b>金額、カテゴリ、日付、記帳者、相手 / 場所などの名称のスナップショット、メンバーの公開鍵といった構造化情報は、iCloud によって暗号化して保管され、Apple が読み取ることができます</b>。メモなどの機密性の高い内容は、その共有帳簿専用の鍵でエンドツーエンド暗号化されており、Apple も読むことはできません。あなたの日記、個人用の帳簿、プライベートな内容が共有帳簿に入ることは決してありません。</p>
+
+  <h3>3. 天気と場所（「わたし › 記録の設定」でオフにできます）</h3>
+  <ul>
+    <li><b>Apple 天気（WeatherKit）</b>：毎日 App を開いたとき、または戻ったとき（同じ場所では約 6 時間に 1 回まで）と、メモを書いたり気分を記録したりするときに、約 1 km の精度の位置で、現在の天気、時間ごとおよび日ごとの予報、現地の気象警報を調べます。記録に保存されるのは換算後の天気の種類と整数の気温のみで、<b>位置は保存しません</b>。予報と約 1 km の位置グリッドは端末内に最大 24 時間だけ一時保存され、バックアップには含まれず、同期もされません。</li>
+    <li><b>Apple マップ</b>：気分の記録時に、位置情報から場所名を調べます。保存するのは場所名のみで、座標は保存しません。現在地でチェックインするときや新しい場所でチェックインするときに限り、約 11 m の精度の位置がその場所に保存されます。背景地図には、地図の表示範囲だけが送信されます。地図ページで検索をタップしたときだけ、検索欄の文字が Apple マップに送られます（現在地は含まれません）。プライベートな場所は地図に表示されません。</li>
+  </ul>
+
+  <h3>4. AI 機能（次節を参照）</h3>
+  <p>ご自身で設定したクラウドのモデルプロバイダを使う場合にのみ、内容がデバイスの外に出ます。送信されるのは、その機能に必要な最小限の内容だけです。</p>
+
+  <h3>5. 共有（あなたがタップしたときのみ）</h3>
+  <p>共有用の文面と共有カードは、プライベートに設定されていない内容からのみ生成され、個々の金額は表示されません。「コピー / 共有」をタップしたときにのみ、クリップボードまたはシステムの共有シートを通じて、あなたが選んだ App に渡されます。本 App は共有の履歴を保存せず、いかなる SNS の SDK も組み込んでいません。</p>
+
+  <h3>6. 評価と投げ銭（Apple 経由）</h3>
+  <p>評価のポップアップは iOS が表示・管理するため、当社はあなたが評価したかどうか、何点を付けたかを知ることができません。「昨日の書を評価」は、あなたがタップしたときにのみ App Store を開きます。投げ銭は Apple の App 内課金で行われ、支払い情報と取引履歴は Apple が処理します（<a href="https://www.apple.com/jp/legal/privacy/" rel="noopener">Apple のプライバシーポリシー</a>が適用されます）。<b>本 App は、あなたが投げ銭をしたかどうか、その金額や回数を記録しません</b>。</p>
+
+  <p class="note">Apple の「ヘルスケア」App を開くこと、ホーム画面 / ロック画面のウィジェット、コントロールセンターのボタンは、いずれもネットワークリクエストを発生させません。ウィジェットがあなたの記録を読み取ることもありません。</p>
+</section>
+
+<section id="ai">
+  <h2>5. AI 機能</h2>
+  <p>本 App の AI 機能（日記の整理、請求書・明細の認識、期間のふりかえり、AI アシスタントなど）はいずれも提案型で、まとめてオフにでき、プロファイリングに基づくおすすめは行いません。</p>
+  <ul>
+    <li><b>デバイス上のモデルを優先</b>：Apple Intelligence に対応したデバイスでは、デバイス上のモデルを優先して処理を行い、内容があなたの iPhone の外に出ることはありません。</li>
+    <li><b>ご自身で設定したモデルプロバイダ</b>：「わたし › AI › モデルプロバイダ」にご自身のプロバイダの API Key を入力した場合にのみ、その機能に必要な内容を<b>あなたが選んだプロバイダに直接</b>送信します。当社のサーバーは経由しません。そのプロバイダが内容を保存するか、学習に利用するかは、そのプロバイダのプライバシーポリシーに従います。API Key は端末内のキーチェーンにのみ保存され、ログに書き込まれることはありません。</li>
+    <li><b>プライベートな内容がモデルプロバイダに送られることは決してありません</b>。</li>
+    <li><b>デフォルトでは送信されず、個別の許可が必要な内容</b>：ヘルスケアの概要（睡眠、ワークアウト、歩数）は、「ヘルスケア概要をクラウド AI に利用することを許可」をオンにする必要があります。レシート / 請求書の写真は、「レシート画像を送信」を項目ごとに許可する必要があり、送信されるのはその 1 枚の画像のみです。取り込んだ請求書・明細ファイルは、送信前に確認ダイアログであなたの同意を得ます。本 App 自身が書き出した家計ファイルがモデルに送られることは決してありません。</li>
+    <li>中国本土では、生成 AI の届出を完了したプロバイダ（DeepSeek、通義〔アリババクラウド百煉〕、Kimi〔月之暗面〕、智譜、豆包〔火山方舟〕）のみを提供します。その他の地域では、各プロバイダが公式にサポートする地域に応じて提供します。</li>
+    <li>「自分の書き方を学習する」は、端末内でのみ文体の特徴を抽出します（原稿は保存しません）。いつでもオフにしたり、消去したりできます。</li>
+  </ul>
+</section>
+
+<section id="permissions">
+  <h2>6. システム権限</h2>
+  <p>すべての権限は、関連する機能を初めて使うときにはじめて許可を求めます。どの権限を拒否しても、他の機能には影響せず、手動での代替手段が用意されています。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>権限</th><th>用途</th><th>データの行き先</th></tr></thead>
+    <tbody>
+      <tr><td>マイク、音声認識</td><td>音声での記帳、音声ログ</td><td>認識は端末内で完了し、Apple のサーバーによる認識は使用しません。音声とテキストは端末内にのみ保存されます</td></tr>
+      <tr><td>カメラ</td><td>請求書の証憑と日記の写真の撮影、共有帳簿の招待 QR コードのスキャン</td><td>画像は端末内にのみ保存されます。スキャンは端末内で認識され、ファインダーの映像は保存されません</td></tr>
+      <tr><td>写真（限定アクセスを優先）</td><td>日記や証憑に保存する写真の選択</td><td>あなたが選んだ写真のみを読み取ります</td></tr>
+      <tr><td>Face ID / Touch ID</td><td>プライベートな内容のロック解除</td><td>認証はシステムが行い、本 App が生体情報を取得することはありません</td></tr>
+      <tr><td>位置情報（App の使用中のみ）</td><td>記録時の天気と場所の付与、天気の表示、現在地でのチェックインと近くの場所の検索</td><td>第4節の 3 を参照</td></tr>
+      <tr><td>ヘルスケア（読み取りのみ）</td><td>睡眠、ワークアウト、歩数（および、あなたが個別にオンにした月経、気分）を日記に同期</td><td>種類ごとに許可します。保存先は端末内とあなたの暗号化バックアップのみです。<b>「ヘルスケア」に書き込むことは決してありません</b>。デフォルトではクラウド AI に送信されません</td></tr>
+      <tr><td>通知、アラーム</td><td>返済のリマインダー、予算アラート、メモのリマインダー、チェックインのリマインダー</td><td>端末内でスケジュールされます。プライベートな項目のリマインダーには名前が表示されません</td></tr>
+      <tr><td>iCloud</td><td>暗号化バックアップと同期、共有帳簿</td><td>第4節の 1、2 を参照</td></tr>
+      <tr><td>ファイル</td><td>請求書・明細（CSV / Excel）の取り込み</td><td>あなたが選んだその 1 つのファイルのみを読み取り、メモリ上でのみ解析します。元のファイルは保存しません</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<section id="third">
+  <h2>7. 第三者サービス一覧</h2>
+  <p>本 App は<b>第三者の SDK を一切組み込んでいません</b>（統計、トラッキング、プッシュ通知、ログイン、決済、SNS 関連のコンポーネントはありません）。以下のサービスは、あなたが対応する機能を使うときにのみ、システムフレームワークまたはあなたのデバイスから直接呼び出されます。</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>サービス</th><th>利用するとき</th><th>受け取る可能性のある情報</th><th>プライバシーポリシー</th></tr></thead>
+    <tbody>
+      <tr><td>Apple iCloud（iCloud Drive、キーチェーン、CloudKit）</td><td>iCloud バックアップと同期、共有帳簿</td><td>暗号化されたバックアップパッケージ、共有帳簿の構造化フィールド</td><td rowspan="4"><a href="https://www.apple.com/jp/legal/privacy/" rel="noopener">Apple のプライバシーポリシー</a></td></tr>
+      <tr><td>Apple 天気（WeatherKit）</td><td>天気の取得</td><td>約 1 km の精度の位置</td></tr>
+      <tr><td>Apple マップ（MapKit）</td><td>場所名の逆引き、地図の表示、地図の検索</td><td>位置、地図の表示範囲、入力した検索語</td></tr>
+      <tr><td>App Store（StoreKit）</td><td>評価、投げ銭</td><td>Apple が処理する購入情報</td></tr>
+      <tr><td>ご自身で設定した AI モデルプロバイダ</td><td>API Key を入力して AI 機能を使うとき</td><td>その機能に必要な最小限の内容（プライベートな内容は含みません）</td><td>選択したプロバイダのプライバシーポリシーに従います</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <p class="note">当社は、あなたの個人情報を第三者に販売、貸与、共有することはありません。実際、当社はそれを保有していません。</p>
+</section>
+
+<section id="security">
+  <h2>8. 暗号化とプライベートな内容</h2>
+  <ul>
+    <li>端末内の記録は 1 件ずつ暗号化され、バックアップと同期は終始エンドツーエンドで暗号化されます。</li>
+    <li>任意の記録を「プライベート」に設定できます。プライベートな記録は専用の鍵で 1 件まるごと暗号化され、ロック中はメモリ上にも存在しません。データベースファイルや iCloud のデバイスバックアップを入手されても、プライベートな内容は読み取れません。</li>
+    <li>プライベートな内容の保護には 2 つのレベルがあります。<b>Face ID のみ（デフォルト）</b>、<b>Face ID + プライバシーパスコード</b>です。後者では、スマートフォンのデータがすべて抽出されても、パスコードがなければプライベートな内容を開けません。正直にお伝えします。「Face ID のみ」のレベルの鍵は、データベース全体の鍵と同じく「初回ロック解除後に読み取り可能」なキーチェーンの項目であるため、一度ロックを解除したことのあるスマートフォンからキーチェーンを丸ごと抽出できるフォレンジックの手段があれば、読み取られる可能性があります。</li>
+    <li>カスタムのプライバシーパスコードを選んだ場合、パスコードを忘れるとプライベートな内容は<b>復元できません</b>。当社が取り戻すこともできません。</li>
+    <li>プライベートな内容が、AI のリクエスト、共有カード、ロック画面の通知、ウィジェットに入ることはありません。</li>
+  </ul>
+</section>
+
+<section id="rights">
+  <h2>9. あなたの権利</h2>
+  <p>中華人民共和国個人情報保護法（PIPL）などの法令に基づき、あなたはご自身の個人情報について以下の権利を有します。データは完全にあなたの管理下にあるため、これらの権利の多くは App 内で直接行使できます。</p>
+  <ul>
+    <li><b>閲覧と複製</b>：「わたし › データ › 書き出し」から、いつでも JSON / CSV / Markdown で書き出せます。</li>
+    <li><b>訂正</b>：App 内で、あらゆる記録を直接編集できます。</li>
+    <li><b>削除</b>：記録を 1 件ずつ削除できます（30 日以内なら「わたし › データ › 最近削除した項目」から復元でき、すぐに完全に削除することもできます）。「わたし › データ › データを消去」から、期間を指定して、またはすべてを消去できます。iCloud バックアップをオフにするときにクラウド上のバックアップをあわせて削除するか、「ファイル」App または iOS の「設定 › Apple アカウント › iCloud」で削除できます。App をアンインストールすると、端末内のデータは破棄されます。</li>
+    <li><b>同意の撤回</b>：いつでも iOS の「設定」で任意のシステム権限をオフにするか、App 内で iCloud バックアップ、天気と位置、ヘルスケア連携、AI モデルプロバイダなどのスイッチをオフにできます。</li>
+    <li><b>アカウントの削除</b>：本 App にはアカウントがないため、手続きは不要です。</li>
+    <li><b>苦情・ご相談</b>：第12節の方法で当社にご連絡ください。</li>
+  </ul>
+</section>
+
+<section id="minors">
+  <h2>10. 未成年者</h2>
+  <p>本 App は成人向けに設計されており、<b>14 歳未満のお子様を対象としていません</b>。本 App にはコミュニティもコメント機能もなく、当社は誰の個人情報も収集しません。未成年の方は、保護者の同伴と同意のもとでご利用ください。</p>
+</section>
+
+<section id="changes">
+  <h2>11. 本ポリシーの更新</h2>
+  <p>本 App のデータの取り扱い方法が変わる場合、当社は本ポリシーを更新し、ページ冒頭の「最終更新日」を変更します。データの流れ、新たな権限、新たな第三者サービスに関わる重大な変更については、App 内で目立つ形でお知らせし、必要に応じて改めてあなたの同意を得ます。</p>
+</section>
+
+<section id="contact">
+  <h2>12. お問い合わせ</h2>
+  <p>本ポリシーまたはあなたの個人情報についてご質問、ご意見、苦情がある場合は、以下までご連絡ください。</p>
+  <ul>
+    <li>開発者：Chao Meng</li>
+    <li>メール：<a href="mailto:mengchao0532@gmail.com">mengchao0532@gmail.com</a></li>
+  </ul>
+  <p>メールを受け取ってから 15 営業日以内に返信します。対応結果にご納得いただけない場合は、サイバーセキュリティ・情報化を所管する当局（網信）や工業・情報化を所管する当局（工信）などの関係主管部門に、苦情を申し立てたり通報したりすることができます。</p>
+</section>
+
+<footer>
+  <p>© 2026 昨日の書</p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号</a></p>
+</footer>
+
+</div>
+</body>
+</html>
