@@ -144,7 +144,7 @@
 <header class="top">
   <p class="eyebrow">Yesterbook</p>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: October 26, 2026　·　Last updated: October 31, 2026</p>
+  <p class="meta">Effective date: October 26, 2026　·　Last updated: November 3, 2026</p>
 </header>
 
 <div class="lead">
@@ -183,7 +183,7 @@
     <li><b>Zero upsell pop-ups</b><span>No pop-ups pushing paid features. The “Buy the developer a coffee” tip appears only in Me › About; it never pops up, never reminds you, and never unlocks any feature.</span></li>
     <li><b>Your data is always yours to take</b><span>Export to JSON / CSV / Markdown at any time, regardless of payment status.</span></li>
     <li><b>We don’t use your content to train AI</b><span>We have no servers, so we never receive your content and can’t use it to train models; private content is never given to AI. A model provider you set up yourself receives only what each feature needs, handled under that provider’s privacy policy.</span></li>
-    <li><b>Your records stay with you, not on our servers</b><span>No account sign-up needed; syncing goes through your own iCloud, end-to-end encrypted. A shared ledger syncs only between members you invite, via iCloud; Apple can see the amounts and other numeric figures, while notes and other sensitive content are encrypted separately with each shared ledger’s own key.</span></li>
+    <li><b>Your records stay with you, not on our servers</b><span>No account sign-up needed; syncing goes through your own iCloud, end-to-end encrypted. Shared ledgers sync through iCloud only among the members you invite, also end-to-end encrypted so Apple can’t read them.</span></li>
     <li><b>Keep data at expiry</b><span>If we offer a subscription or trial in the future, your local data stays available to view and export after it ends.</span></li>
     <li><b>Deleted means deleted</b><span>Deleted records can be recovered from Recently Deleted for 30 days, then are erased for good; deleting the app destroys local data; encrypted backups in the cloud are yours to manage or delete in one tap.</span></li>
   </ul>
@@ -213,8 +213,17 @@
     <li>You can turn off iCloud backup at any time in Me › Data, and can delete existing backups at the same time.</li>
   </ul>
 
+  <p><b>Multi-device sync (on by default from first launch, can be turned off)</b>: your iPhone, iPad and Mac signed in to the same Apple Account see the same notes, bills and journal.</p>
+  <ul>
+    <li>Each record is encrypted on your device with a sync key before it is stored in your own iCloud (CloudKit private database). We have no servers and Apple cannot read the content; all that is visible is the number of records, their size and when they changed;</li>
+    <li>The sync key is kept in your iCloud Keychain. Once you turn sync on on one device, your other devices on the same Apple Account join automatically when you open Yesterbook; if you turn sync off on a device yourself, that device will not rejoin automatically;</li>
+    <li>Private content stays encrypted throughout sync. With “Face ID only” protection, the private-space key is encrypted with the sync key and synced too, so your other devices can unlock it; with “Face ID + privacy passcode”, that key is not synced and you enter the privacy passcode on the other device;</li>
+    <li>Attachments such as photos and voice notes sync encrypted; multi-device sync is not available with “Full self-custody”;</li>
+    <li>You can turn off sync for this device at any time in Me › Data › Multi-device sync, or delete all data in iCloud in Me › Data.</li>
+  </ul>
+
   <h3>2. Shared ledgers (only when you create or join one)</h3>
-  <p>A shared ledger syncs between the members you invite through Apple iCloud (CloudKit sharing). To make multi-person bookkeeping work, <b>structured information such as amounts, categories, dates, who recorded the entry, name snapshots of counterparties / places, and members’ public keys is stored encrypted by iCloud and can be read by Apple</b>; notes and other sensitive content are end-to-end encrypted with a key specific to that shared ledger, and Apple cannot read them either. Your journal, personal ledgers and private content never enter a shared ledger.</p>
+  <p>A shared ledger syncs between the members you invite through Apple iCloud (CloudKit sharing). Every record—bills, settlements, shared savings jars and checklists—is stored whole in CloudKit encrypted fields, <b>end-to-end encrypted so Apple cannot read it</b>; the key is distributed to members by the system along with the share. Bill photos, voice receipts and savings-jar photos also sync encrypted. Only the record type and a randomly generated record ID are in plain text. Your journal, personal ledgers and private content never enter a shared ledger.</p>
 
   <h3>3. Weather and places (can be turned off in Me › Logging Preferences)</h3>
   <ul>
@@ -276,7 +285,7 @@
   <table>
     <thead><tr><th>Service</th><th>When used</th><th>Information it may receive</th><th>Privacy policy</th></tr></thead>
     <tbody>
-      <tr><td>Apple iCloud (iCloud Drive, Keychain, CloudKit)</td><td>iCloud backup and sync, shared ledgers</td><td>Encrypted backup packages; structured fields of shared ledgers</td><td rowspan="4"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
+      <tr><td>Apple iCloud (iCloud Drive, Keychain, CloudKit)</td><td>iCloud backup and sync, shared ledgers</td><td>Encrypted backup packages and sync records; encrypted shared-ledger records</td><td rowspan="4"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
       <tr><td>Apple Weather (WeatherKit)</td><td>Looking up weather</td><td>Location at about 1 km precision</td></tr>
       <tr><td>Apple Maps (MapKit)</td><td>Place lookup, map display, map search</td><td>Location, visible map area, the search text you enter</td></tr>
       <tr><td>App Store (StoreKit)</td><td>Ratings, tips, membership</td><td>Purchase information handled by Apple</td></tr>

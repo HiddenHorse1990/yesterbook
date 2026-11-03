@@ -144,7 +144,7 @@
 <header class="top">
   <p class="eyebrow">Yesterbook</p>
   <h1>Datenschutzerklärung</h1>
-  <p class="meta">Gültig ab: 26. Oktober 2026　·　Zuletzt aktualisiert: 31. Oktober 2026</p>
+  <p class="meta">Gültig ab: 26. Oktober 2026　·　Zuletzt aktualisiert: 3. November 2026</p>
 </header>
 
 <div class="lead">
@@ -183,7 +183,7 @@
     <li><b>Keine Pop-ups für Bezahlfunktionen</b><span>Es erscheinen keine Pop-ups, die kostenpflichtige Funktionen bewerben. Die Spende „Dem Entwickler einen Kaffee spendieren“ findet sich nur unter „Ich › Info“ – ohne Pop-up, ohne Erinnerung, und sie schaltet keine Funktion frei.</span></li>
     <li><b>Deine Daten kannst du jederzeit mitnehmen</b><span>Du kannst sie jederzeit als JSON / CSV / Markdown exportieren, unabhängig vom Bezahlstatus.</span></li>
     <li><b>Wir trainieren die KI nicht mit deinen Inhalten</b><span>Wir haben keine Server und erhalten deine Inhalte nicht, also trainieren wir auch keine Modelle damit; private Inhalte gehen nie an die KI. Dein selbst eingerichteter Modellanbieter erhält nur die für die jeweilige Funktion nötigen Inhalte und verarbeitet sie nach seiner Datenschutzerklärung.</span></li>
-    <li><b>Deine Einträge liegen bei dir, nicht auf unseren Servern</b><span>Du brauchst kein Konto; die Synchronisierung läuft über dein eigenes iCloud, Ende-zu-Ende-verschlüsselt. Geteilte Kassenbücher werden nur zwischen den von dir eingeladenen Mitgliedern über iCloud synchronisiert; Apple kann Beträge und andere Zahlen sehen, sensible Inhalte wie Notizen werden zusätzlich mit dem eigenen Schlüssel jedes geteilten Kassenbuchs verschlüsselt.</span></li>
+    <li><b>Deine Einträge liegen bei dir, nicht auf unseren Servern</b><span>Kein Konto nötig; die Synchronisierung läuft über deine eigene iCloud, Ende-zu-Ende-verschlüsselt. Gemeinsame Haushaltsbücher werden nur zwischen den eingeladenen Mitgliedern über iCloud synchronisiert, ebenfalls Ende-zu-Ende-verschlüsselt, sodass Apple sie nicht lesen kann.</span></li>
     <li><b>Daten werden bei Ablauf nicht gelöscht</b><span>Falls künftig ein Abo oder ein Testzeitraum angeboten wird, bleiben die lokalen Daten nach Ablauf weiterhin schreibgeschützt und exportierbar.</span></li>
     <li><b>Löschen heißt löschen</b><span>Gelöschte Einträge kannst du 30 Tage lang unter „Zuletzt gelöscht“ wiederherstellen, danach werden sie endgültig entfernt; beim Deinstallieren der App werden die lokalen Daten gelöscht; verschlüsselte Backups in der Cloud verwaltest du selbst oder löschst sie mit einem Tipp.</span></li>
   </ul>
@@ -213,8 +213,17 @@
     <li>Du kannst das iCloud-Backup jederzeit unter „Ich › Daten“ ausschalten und dabei auch vorhandene Backups löschen.</li>
   </ul>
 
+  <p><b>Synchronisierung zwischen Geräten (ab dem ersten Start standardmäßig an, abschaltbar)</b>: Dein iPhone, iPad und Mac mit demselben Apple Account zeigen dieselben Notizen, Buchungen und Tagebucheinträge.</p>
+  <ul>
+    <li>Jeder Eintrag wird auf deinem Gerät mit einem Sync-Schlüssel verschlüsselt, bevor er in deiner eigenen iCloud (private CloudKit-Datenbank) gespeichert wird. Wir haben keine Server und auch Apple kann den Inhalt nicht lesen; sichtbar sind nur Anzahl, Größe und Änderungszeit der Einträge;</li>
+    <li>Der Sync-Schlüssel liegt in deinem iCloud-Schlüsselbund. Schaltest du die Synchronisierung auf einem Gerät ein, treten deine anderen Geräte mit demselben Apple Account beim Öffnen von Yesterbook automatisch bei; schaltest du sie auf einem Gerät selbst aus, tritt dieses Gerät nicht mehr automatisch bei;</li>
+    <li>Private Inhalte bleiben bei der Synchronisierung stets verschlüsselt. Bei „Nur Face ID“ wird der Schlüssel des privaten Bereichs mit dem Sync-Schlüssel verschlüsselt mitsynchronisiert, sodass deine anderen Geräte ihn entsperren können; bei „Face ID + Privatsphäre-Code“ wird dieser Schlüssel nicht synchronisiert und du gibst auf dem anderen Gerät den Privatsphäre-Code ein;</li>
+    <li>Anhänge wie Fotos und Sprachnotizen werden verschlüsselt synchronisiert; mit „Volle Selbstverwahrung“ ist die Synchronisierung zwischen Geräten nicht verfügbar;</li>
+    <li>Du kannst die Synchronisierung für dieses Gerät jederzeit unter „Ich › Daten › Synchronisierung zwischen Geräten“ ausschalten oder unter „Ich › Daten“ alle Daten in iCloud löschen.</li>
+  </ul>
+
   <h3>2. Geteilte Kassenbücher (nur wenn du eines erstellst oder beitrittst)</h3>
-  <p>Geteilte Kassenbücher werden über Apple iCloud (CloudKit-Freigabe) zwischen den von dir eingeladenen Mitgliedern synchronisiert. Damit mehrere Personen gemeinsam buchen können, werden <b>Beträge, Kategorien, Datum, Buchende, Namensabzüge von Gegenpartei / Ort sowie strukturierte Angaben wie die öffentlichen Schlüssel der Mitglieder von iCloud verschlüsselt verwahrt und sind für Apple lesbar</b>; sensible Inhalte wie Notizen werden mit dem eigenen Schlüssel dieses geteilten Kassenbuchs Ende-zu-Ende-verschlüsselt, auch Apple kann sie nicht lesen. Dein Tagebuch, deine persönlichen Kassenbücher und privaten Inhalte gelangen nie in ein geteiltes Kassenbuch.</p>
+  <p>Ein gemeinsames Haushaltsbuch wird über Apple iCloud (CloudKit-Freigabe) zwischen den Mitgliedern synchronisiert, die du einlädst. Jeder Eintrag – Buchungen, Abrechnungen, gemeinsame Sparschweine und Checklisten – liegt vollständig in verschlüsselten CloudKit-Feldern, <b>Ende-zu-Ende-verschlüsselt, sodass Apple ihn nicht lesen kann</b>; den Schlüssel verteilt das System zusammen mit der Freigabe an die Mitglieder. Belegfotos, Sprachbelege und Sparschwein-Fotos werden ebenfalls verschlüsselt synchronisiert. Im Klartext stehen nur der Eintragstyp und eine zufällig erzeugte Eintrags-ID. Dein Tagebuch, deine persönlichen Haushaltsbücher und private Inhalte gelangen nie in ein gemeinsames Haushaltsbuch.</p>
 
   <h3>3. Wetter und Standort (unter „Ich › Erfassungseinstellungen“ abschaltbar)</h3>
   <ul>
@@ -276,7 +285,7 @@
   <table>
     <thead><tr><th>Dienst</th><th>Wann genutzt</th><th>Möglicherweise empfangene Informationen</th><th>Datenschutzerklärung</th></tr></thead>
     <tbody>
-      <tr><td>Apple iCloud (iCloud Drive, Schlüsselbund, CloudKit)</td><td>iCloud-Backup und -Synchronisierung, geteilte Kassenbücher</td><td>Verschlüsselte Backup-Pakete; strukturierte Felder geteilter Kassenbücher</td><td rowspan="4"><a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a></td></tr>
+      <tr><td>Apple iCloud (iCloud Drive, Schlüsselbund, CloudKit)</td><td>iCloud-Backup und -Synchronisierung, geteilte Kassenbücher</td><td>Verschlüsselte Backup-Pakete und Sync-Einträge; verschlüsselte Einträge gemeinsamer Haushaltsbücher</td><td rowspan="4"><a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a></td></tr>
       <tr><td>Apple Wetter (WeatherKit)</td><td>Wetterabfrage</td><td>Auf etwa 1 km genauer Standort</td></tr>
       <tr><td>Apple Karten (MapKit)</td><td>Ortsabfrage, Kartenanzeige, Kartensuche</td><td>Standort, Kartenausschnitt, von dir eingegebene Suchbegriffe</td></tr>
       <tr><td>App Store (StoreKit)</td><td>Bewertung, Spende, Mitgliedschaft</td><td>Von Apple verarbeitete Kaufinformationen</td></tr>
