@@ -195,6 +195,7 @@
   <ul>
     <li>Records are encrypted one by one in the on-device database (encryption is always on, no setup needed), and attachments such as photos and voice recordings are encrypted file by file;</li>
     <li>The encryption keys are kept in the system Keychain and are never written to disk in plain text;</li>
+    <li>When the app runs on a Mac, iOS file protection does not apply there: the local database, attachments and backups then also rely on FileVault disk encryption and your login password, so please turn on FileVault on your Mac;</li>
     <li>The App records on the device only a small amount of usage state that contains no record content, for example: the date of first use and the days of use in the last 30 days (used to decide when to ask the system to show a rating request), and the timestamp of “whether today’s care message has already been shown”. This information does not leave your device;</li>
     <li>Performance and crash reports delivered by iOS (MetricKit; containing only launch times, hangs, memory and crash call stacks, no record content) are kept only on the device. You can view or delete them in Me &amp; Settings › Data › Diagnostics, and they are <b>never uploaded</b>; they leave the device only if you choose to attach them to an email you send yourself under “Report a Problem” (see Section 4, item 7).</li>
   </ul>

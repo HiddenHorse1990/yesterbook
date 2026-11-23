@@ -196,6 +196,7 @@
   <ul>
     <li>Einträge werden in der lokalen Datenbank einzeln verschlüsselt gespeichert (Verschlüsselung ist immer aktiv, keine Einstellung nötig); Anhänge wie Fotos und Sprachaufnahmen werden Datei für Datei verschlüsselt;</li>
     <li>Der Schlüssel liegt im System-Schlüsselbund (Keychain) und wird nie im Klartext auf den Datenträger geschrieben;</li>
+    <li>Läuft die App auf einem Mac, greift der Dateischutz von iOS dort nicht: Datenbank, Anhänge und Backups sind dann zusätzlich durch die FileVault-Verschlüsselung und dein Anmeldepasswort geschützt – schalte FileVault auf deinem Mac bitte ein;</li>
     <li>Diese App erfasst lokal nur wenige Nutzungsstatus-Angaben ohne jeden Eintragsinhalt, zum Beispiel: das Datum der ersten Nutzung und die Nutzungstage der letzten 30 Tage (um zu entscheiden, wann das System die Bewertungsanfrage anzeigen darf) sowie den Zeitstempel „Wurde der Fürsorgehinweis heute schon angezeigt?“. Diese Angaben verlassen das Gerät nicht;</li>
     <li>Von iOS zugestellte Leistungs- und Absturzberichte (MetricKit; sie enthalten nur Startzeiten, Hänger, Speichernutzung und Absturz-Aufrufstapel, keine Eintragsinhalte) werden nur auf dem Gerät gespeichert; du kannst sie unter „Ich &amp; Einstellungen › Daten › Diagnoseinformationen“ ansehen oder löschen, sie werden <b>nicht hochgeladen</b> – außer du hängst sie unter „Problem melden“ selbst an eine E-Mail an, die du sendest (siehe Abschnitt 4, Punkt 7).</li>
   </ul>
