@@ -1,0 +1,186 @@
+<!doctype html>
+<!--
+  昨日书 · 使用条款（地区选择页）
+  本页由 tools/build_terms.py 生成，请勿手改；版本矩阵见主仓库 doc/功能/使用条款/index.md §二。
+  零外联：不引用任何外部字体 / 脚本 / 统计。
+-->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>昨日书 · Yesterbook · 使用条款 / Terms of Use</title>
+<meta name="description" content="昨日书使用条款与免责声明：请选择你的 App Store 地区。Yesterbook Terms of Use: choose your App Store region.">
+<style>
+  :root {
+    --accent: #3D52C4; --on-accent: #FFFFFF; --brand-soft: #E9ECFB; --canvas: #F2F3F7;
+    --surface: #FFFFFF; --sunken: #E9EBF1; --text: #15171F; --text-2: #555A6B; --line: #DCDFE8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF; --on-accent: #0E1233; --brand-soft: #1E2340; --canvas: #0C0D11;
+      --surface: #16181E; --sunken: #20232B; --text: #ECEDF2; --text-2: #A3A7B5; --line: #2A2D36;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF; --on-accent: #0E1233; --brand-soft: #1E2340; --canvas: #0C0D11;
+    --surface: #16181E; --sunken: #20232B; --text: #ECEDF2; --text-2: #A3A7B5; --line: #2A2D36;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "PingFang TC", "Hiragino Sans", "Apple SD Gothic Neo", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif; overflow-wrap: anywhere; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 20px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  dl.facts { background: var(--brand-soft); border-radius: 16px; padding: 16px 22px; margin: 0 0 24px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 15px; }
+  dl.facts dt { color: var(--text-2); }
+  dl.facts dd { margin: 0; }
+  .lead { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 0 0 24px; }
+  .lead p:last-child { margin-bottom: 0; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; margin-bottom: 24px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; margin: 0; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 12px; margin-bottom: 16px; scroll-margin-top: 16px; }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 26px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc, dl.facts { padding-left: 16px; padding-right: 16px; }
+    dl.facts { grid-template-columns: 1fr; gap: 0; }
+    dl.facts dd { margin-bottom: 8px; }
+  }
+  @media print { body { background: #fff; color: #000; } section, nav.toc, .lead, dl.facts { border: none; background: none; } }
+
+  h1 { font-size: 28px; }
+  .titles { margin: 0 0 10px; padding: 0; list-style: none; color: var(--text-2); font-size: 15px; display: flex; flex-wrap: wrap; gap: 2px 14px; }
+  .intro { margin: 0 0 20px; }
+  .intro p { margin: 0 0 8px; }
+  ul.regions { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  ul.regions > li { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 14px 18px; margin: 0; }
+  .rname { font-weight: 600; margin: 0 0 8px; }
+  .rname small { color: var(--text-2); font-weight: 400; margin-left: 8px; font-size: 14px; }
+  .langs { display: flex; flex-wrap: wrap; gap: 8px; }
+  .langs a { display: inline-flex; flex-direction: column; padding: 8px 14px; border-radius: 12px; background: var(--sunken); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 44px; justify-content: center; }
+  .langs a .tag { font-size: 12px; color: var(--text-2); }
+  .langs a.pref { background: var(--brand-soft); border-color: var(--accent); }
+  .langs a.pref .tag { color: var(--accent); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="top">
+  <p class="eyebrow">昨日书 · Yesterbook</p>
+  <h1>使用条款</h1>
+  <ul class="titles">
+    <li lang="en">Terms of Use</li>
+    <li lang="zh-Hant">使用條款</li>
+    <li lang="ja">利用規約</li>
+    <li lang="ko">이용약관</li>
+    <li lang="fr">Conditions d’utilisation</li>
+  </ul>
+  <p class="meta" style="color:var(--text-2);font-size:14px;margin:0">版本 / Version 1.0 · 生效日期 / Effective 2026-12-15</p>
+</header>
+
+<div class="intro">
+  <p lang="zh-Hans">请选择你的 App Store 所在国家或地区对应的版本。每个地区的版本不同；标明「有约束力」的是适用于该地区的正式文本，「参考译文」仅为阅读方便，内容不一致时以有约束力的版本为准。</p>
+  <p lang="en">Please choose the version for your App Store country or region. The versions differ by region. A version marked “Binding” is the authoritative text for that region; a “Reference” translation is provided for convenience only, and if there is any inconsistency the binding version prevails.</p>
+</div>
+
+<ul class="regions">
+  <li data-region="CN">
+    <p class="rname">中国大陆<small lang="en">Mainland China</small></p>
+    <div class="langs"><a href="cn/zh-Hans/" lang="zh-Hans" hreflang="zh-Hans" data-lang="zh-Hans"><span>简体中文</span><span class="tag">有约束力 · Binding</span></a><a href="cn/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="HK">
+    <p class="rname">香港<small lang="en">Hong Kong</small></p>
+    <div class="langs"><a href="hk/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a><a href="hk/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant"><span>繁體中文</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="MO">
+    <p class="rname">澳门<small lang="en">Macao</small></p>
+    <div class="langs"><a href="mo/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant"><span>繁體中文</span><span class="tag">有约束力 · Binding</span></a><a href="mo/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="TW">
+    <p class="rname">台湾<small lang="en">Taiwan</small></p>
+    <div class="langs"><a href="tw/zh-Hant/" lang="zh-Hant" hreflang="zh-Hant" data-lang="zh-Hant"><span>繁體中文</span><span class="tag">有约束力 · Binding</span></a><a href="tw/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="JP">
+    <p class="rname">日本<small lang="en">Japan</small></p>
+    <div class="langs"><a href="jp/ja/" lang="ja" hreflang="ja" data-lang="ja"><span>日本語</span><span class="tag">有约束力 · Binding</span></a><a href="jp/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="KR">
+    <p class="rname">韩国<small lang="en">South Korea</small></p>
+    <div class="langs"><a href="kr/ko/" lang="ko" hreflang="ko" data-lang="ko"><span>한국어</span><span class="tag">有约束力 · Binding</span></a><a href="kr/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">参考译文 · Reference</span></a></div>
+  </li>
+  <li data-region="US">
+    <p class="rname">美国<small lang="en">United States</small></p>
+    <div class="langs"><a href="us/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a></div>
+  </li>
+  <li data-region="GB">
+    <p class="rname">英国<small lang="en">United Kingdom</small></p>
+    <div class="langs"><a href="gb/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a></div>
+  </li>
+  <li data-region="CA">
+    <p class="rname">加拿大<small lang="en">Canada</small></p>
+    <div class="langs"><a href="ca/fr/" lang="fr" hreflang="fr" data-lang="fr"><span>Français</span><span class="tag">同等有约束力 · Equally binding</span></a><a href="ca/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">同等有约束力 · Equally binding</span></a></div>
+  </li>
+  <li data-region="AU">
+    <p class="rname">澳大利亚<small lang="en">Australia</small></p>
+    <div class="langs"><a href="au/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a></div>
+  </li>
+  <li data-region="SG">
+    <p class="rname">新加坡<small lang="en">Singapore</small></p>
+    <div class="langs"><a href="sg/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a></div>
+  </li>
+  <li data-region="INTL">
+    <p class="rname">国际通用<small lang="en">International</small></p>
+    <div class="langs"><a href="intl/en/" lang="en" hreflang="en" data-lang="en"><span>English</span><span class="tag">有约束力 · Binding</span></a></div>
+  </li>
+</ul>
+
+<footer>
+  <p><a href="../privacy/">隐私政策 / Privacy Policy</a></p>
+  <p>© 2026 昨日书 Yesterbook</p>
+</footer>
+
+</div>
+<script>
+  // 只按浏览器语言给每个地区里「最合适的语言」加高亮；不跳转、不猜地区（地区无法从浏览器可靠得知）。
+  (function () {
+    var langs = (navigator.languages && navigator.languages.length) ? navigator.languages : [navigator.language || "en"];
+    function norm(l) {
+      l = String(l).toLowerCase();
+      if (/^zh-(hant|tw|hk|mo)/.test(l)) return "zh-Hant";
+      if (l.indexOf("zh") === 0) return "zh-Hans";
+      return l.split("-")[0];
+    }
+    var wanted = [];
+    for (var i = 0; i < langs.length; i++) wanted.push(norm(langs[i]));
+    var rows = document.querySelectorAll("[data-region]");
+    for (var r = 0; r < rows.length; r++) {
+      var links = rows[r].querySelectorAll("a[data-lang]");
+      var pick = null;
+      for (var w = 0; w < wanted.length && !pick; w++) {
+        for (var k = 0; k < links.length; k++) if (links[k].getAttribute("data-lang") === wanted[w]) { pick = links[k]; break; }
+      }
+      if (pick) pick.classList.add("pref");
+    }
+  })();
+</script>
+</body>
+</html>

@@ -224,6 +224,8 @@
     <li>Vous pouvez à tout moment désactiver la synchronisation de cet appareil dans « Moi et réglages › Données › Synchronisation entre appareils », ou supprimer toutes les données dans iCloud depuis « Moi et réglages › Données ».</li>
   </ul>
 
+  <p><b>Les entrées issues de Santé ne sont ni sauvegardées ni synchronisées</b> : le sommeil, les entraînements, les instantanés santé quotidiens, les règles et l'humeur importés depuis Santé, ainsi que les pointages que les entraînements enregistrent automatiquement, restent uniquement sur cet appareil tant que vous ne les avez pas modifiés dans l'App — ils ne sont inclus ni dans les sauvegardes iCloud, ni dans la synchronisation multi-appareil, ni dans le fichier créé par « enregistrer une sauvegarde ». Après un changement d'appareil ou une restauration, ils sont relus depuis Santé. Les entrées que vous avez modifiées dans l'App et celles ajoutées à la main sont sauvegardées et synchronisées comme d'habitude ; les exports JSON / CSV / Markdown les incluent toujours. Vos décisions sur une telle entrée (la rendre privée, la supprimer) sont sauvegardées et synchronisées comme d'habitude, sous forme de petits enregistrements sans aucune valeur de santé.</p>
+
   <h3>2. Registres partagés (uniquement quand vous en créez ou en rejoignez un)</h3>
   <p>Un registre partagé se synchronise via Apple iCloud (partage CloudKit) entre les membres que vous invitez. Chaque enregistrement — dépenses, règlements, tirelires et listes partagées, biens communs, ainsi que le nom et l’avatar de chaque membre dans ce registre — est stocké en entier dans des champs chiffrés de CloudKit, <b>chiffré de bout en bout, donc illisible pour Apple</b> ; la clé est distribuée aux membres par le système avec le partage. Les photos de dépenses, justificatifs vocaux et photos de tirelire sont aussi synchronisés chiffrés. Seuls le type d’enregistrement et un identifiant généré aléatoirement sont en clair. Votre journal, vos registres personnels et votre contenu privé n’entrent jamais dans un registre partagé.</p>
   <p>Les biens communs (comptes communs et leurs opérations, prêts communs, etc.) sont placés dans une zone chiffrée distincte et ne sont envoyés qu’aux membres que vous autorisez à les voir. Lorsqu’un membre utilise une photo comme avatar, elle est d’abord réduite sur l’appareil et débarrassée de la localisation et de toutes les autres métadonnées. Après le départ ou le retrait d’un membre, les données déjà téléchargées sur son appareil ne peuvent pas être récupérées.</p>
@@ -280,7 +282,7 @@
       <tr><td>Photos (accès limité de préférence)</td><td>Choisir les photos à enregistrer dans le journal ou les justificatifs</td><td>Seules les photos que vous sélectionnez sont lues</td></tr>
       <tr><td>Face ID / Touch ID</td><td>Déverrouiller les contenus privés</td><td>La vérification est faite par le système ; l'App n'a pas accès aux données biométriques</td></tr>
       <tr><td>Position (pendant l'utilisation de l'App)</td><td>Joindre la météo et le lieu à l'entrée, afficher la météo, pointer à la position actuelle et trouver des lieux à proximité</td><td>Voir la section 4, point 3</td></tr>
-      <tr><td>Santé (lecture seule)</td><td>Synchroniser dans le journal le sommeil, l'entraînement, les pas (ainsi que les règles et l'humeur, si vous les activez séparément)</td><td>Autorisation catégorie par catégorie ; conservé uniquement sur l'appareil et dans votre sauvegarde chiffrée ; <b>aucune écriture dans Santé</b> ; non envoyé à l'IA cloud par défaut</td></tr>
+      <tr><td>Santé (lecture seule)</td><td>Synchroniser dans le journal le sommeil, l'entraînement, les pas (ainsi que les règles et l'humeur, si vous les activez séparément)</td><td>Autorisation catégorie par catégorie ; les entrées importées depuis Santé que vous n'avez pas modifiées restent uniquement sur l'appareil — ni dans les sauvegardes iCloud, ni dans la synchronisation multi-appareil, ni dans les fichiers de sauvegarde — et sont relues depuis Santé après un changement d'appareil ou une restauration (voir la section 4, point 1) ; <b>aucune écriture dans Santé</b> ; non envoyé à l'IA cloud par défaut</td></tr>
       <tr><td>Notifications, alarmes</td><td>Rappels de remboursement, alertes de budget, rappels de notes, rappels de pointage</td><td>Planifiés sur l'appareil ; les rappels d'éléments privés n'affichent pas le nom</td></tr>
       <tr><td>iCloud</td><td>Sauvegarde et synchronisation chiffrées, registres partagés</td><td>Voir la section 4, points 1 et 2</td></tr>
       <tr><td>Fichiers</td><td>Importer des factures (CSV / Excel)</td><td>Seul le fichier que vous sélectionnez est lu, analysé uniquement en mémoire, et le fichier d'origine n'est pas conservé</td></tr>
@@ -354,6 +356,7 @@
 
 <footer>
   <p>© 2026 Yesterbook</p>
+  <p><a href="../../terms/">Conditions d’utilisation</a></p>
   <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
 </footer>
 

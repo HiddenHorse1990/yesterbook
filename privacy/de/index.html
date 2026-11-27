@@ -224,6 +224,8 @@
     <li>Du kannst die Synchronisierung für dieses Gerät jederzeit unter „Ich &amp; Einstellungen › Daten › Synchronisierung zwischen Geräten“ ausschalten oder unter „Ich &amp; Einstellungen › Daten“ alle Daten in iCloud löschen.</li>
   </ul>
 
+  <p><b>Einträge aus Health kommen weder ins Backup noch in die Synchronisierung</b>: Aus Health importierter Schlaf, Training, tägliche Health-Schnappschüsse, Zyklus und Stimmung sowie Check-ins, die ein Training automatisch anlegt, bleiben nur auf diesem Gerät, solange du sie in der App nicht geändert hast – sie sind weder in iCloud-Backups noch in der Synchronisierung über mehrere Geräte noch in der Backup-Datei enthalten, die du über „Backup-Datei sichern“ erstellst. Nach einem Gerätewechsel oder einer Wiederherstellung werden sie neu aus Health gelesen. In der App geänderte Einträge und von Hand nachgetragene Einträge werden wie gewohnt gesichert und synchronisiert; Exporte nach JSON / CSV / Markdown enthalten sie weiterhin alle. Entscheidungen zu einem solchen Eintrag (privat stellen, löschen) werden als kleine Datensätze ohne Gesundheitswerte wie gewohnt gesichert und synchronisiert.</p>
+
   <h3>2. Geteilte Kassenbücher (nur wenn du eines erstellst oder beitrittst)</h3>
   <p>Ein geteiltes Kassenbuch wird über Apple iCloud (CloudKit-Freigabe) zwischen den Mitgliedern synchronisiert, die du einlädst. Jeder Eintrag – Buchungen, Abrechnungen, gemeinsame Sparschweine und Checklisten, gemeinsames Vermögen sowie Name und Profilbild der Mitglieder in diesem Kassenbuch – liegt vollständig in verschlüsselten CloudKit-Feldern, <b>Ende-zu-Ende-verschlüsselt, sodass Apple ihn nicht lesen kann</b>; den Schlüssel verteilt das System zusammen mit der Freigabe an die Mitglieder. Belegfotos, Sprachbelege und Sparschwein-Fotos werden ebenfalls verschlüsselt synchronisiert. Im Klartext stehen nur der Eintragstyp und eine zufällig erzeugte Eintrags-ID. Dein Tagebuch, deine persönlichen Kassenbücher und private Inhalte gelangen nie in ein geteiltes Kassenbuch.</p>
   <p>Gemeinsames Vermögen (gemeinsame Konten mit ihren Buchungen, gemeinsame Darlehen usw.) liegt in einem eigenen verschlüsselten Bereich und geht nur an die Mitglieder, denen du das Ansehen erlaubst. Nutzt ein Mitglied ein Foto als Profilbild, wird es zuerst auf dem Gerät verkleinert und von Standort- und allen anderen Metadaten befreit. Verlässt ein Mitglied das Kassenbuch oder wird es entfernt, lassen sich Daten, die bereits auf sein Gerät geladen wurden, nicht zurückholen.</p>
@@ -280,7 +282,7 @@
       <tr><td>Fotos (vorzugsweise eingeschränkter Zugriff)</td><td>Fotos auswählen, die im Tagebuch oder bei Belegen gespeichert werden sollen</td><td>Es werden nur die von dir ausgewählten Fotos gelesen</td></tr>
       <tr><td>Face ID / Touch ID</td><td>Private Inhalte entsperren</td><td>Die Prüfung erfolgt durch das System, diese App erhält keine biometrischen Daten</td></tr>
       <tr><td>Standort (nur während der Nutzung der App)</td><td>Beim Erfassen Wetter und Ort anhängen, Wetter anzeigen, am aktuellen Standort einchecken und Orte in der Nähe finden</td><td>Siehe Abschnitt 4, Punkt 3</td></tr>
-      <tr><td>Health (nur Lesen)</td><td>Schlaf, Training, Schritte (sowie Zyklus und Stimmung, die du gesondert einschaltest) ins Tagebuch übernehmen</td><td>Kategorieweise erlaubt; nur auf dem Gerät und in deinem verschlüsselten Backup; <b>es wird nie in „Health“ geschrieben</b>; standardmäßig nicht an Cloud-KI gesendet</td></tr>
+      <tr><td>Health (nur Lesen)</td><td>Schlaf, Training, Schritte (sowie Zyklus und Stimmung, die du gesondert einschaltest) ins Tagebuch übernehmen</td><td>Kategorieweise erlaubt; aus Health importierte Einträge, die du nicht geändert hast, bleiben nur auf dem Gerät – nicht in iCloud-Backups, nicht in der Synchronisierung über mehrere Geräte und nicht in Backup-Dateien – und werden nach einem Gerätewechsel oder einer Wiederherstellung neu aus Health gelesen (siehe Abschnitt 4, Punkt 1); <b>es wird nie in „Health“ geschrieben</b>; standardmäßig nicht an Cloud-KI gesendet</td></tr>
       <tr><td>Mitteilungen, Wecker</td><td>Rückzahlungserinnerungen, Budgetwarnungen, Notiz-Erinnerungen, Check-in-Erinnerungen</td><td>Auf dem Gerät geplant; Erinnerungen zu privaten Elementen zeigen keinen Namen an</td></tr>
       <tr><td>iCloud</td><td>Verschlüsselte Sicherung und Synchronisierung, geteilte Kassenbücher</td><td>Siehe Abschnitt 4, Punkte 1 und 2</td></tr>
       <tr><td>Dateien</td><td>Rechnungen importieren (CSV / Excel)</td><td>Es wird nur die eine von dir ausgewählte Datei gelesen und nur im Arbeitsspeicher verarbeitet; die Originaldatei wird nicht gespeichert</td></tr>
@@ -354,6 +356,7 @@
 
 <footer>
   <p>© 2026 Yesterbook</p>
+  <p><a href="../../terms/">Nutzungsbedingungen</a></p>
   <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
 </footer>
 

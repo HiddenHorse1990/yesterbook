@@ -1,0 +1,387 @@
+<!doctype html>
+<!--
+  Yesterbook · Conditions d’utilisation（加拿大 / fr）
+  本页由 tools/build_terms.py 从条款 Markdown 原文生成，请勿手改。
+  条款原文的唯一事实源在主仓库 doc/功能/使用条款/条款原文/CA.fr.md；改条款先改那里，再重新生成。
+  零外联：不引用任何外部字体 / 脚本 / 统计，整页单文件。
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Yesterbook · Conditions d’utilisation · Canada</title>
+<meta name="description" content="Conditions d’utilisation et avis de non-responsabilité de Yesterbook (Canada)">
+<style>
+  :root {
+    --accent: #3D52C4; --on-accent: #FFFFFF; --brand-soft: #E9ECFB; --canvas: #F2F3F7;
+    --surface: #FFFFFF; --sunken: #E9EBF1; --text: #15171F; --text-2: #555A6B; --line: #DCDFE8;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF; --on-accent: #0E1233; --brand-soft: #1E2340; --canvas: #0C0D11;
+      --surface: #16181E; --sunken: #20232B; --text: #ECEDF2; --text-2: #A3A7B5; --line: #2A2D36;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF; --on-accent: #0E1233; --brand-soft: #1E2340; --canvas: #0C0D11;
+    --surface: #16181E; --sunken: #20232B; --text: #ECEDF2; --text-2: #A3A7B5; --line: #2A2D36;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body { margin: 0; background: var(--canvas); color: var(--text); font: 16px/1.75 -apple-system, BlinkMacSystemFont, sans-serif; overflow-wrap: anywhere; }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 20px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 30px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  dl.facts { background: var(--brand-soft); border-radius: 16px; padding: 16px 22px; margin: 0 0 24px; display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; font-size: 15px; }
+  dl.facts dt { color: var(--text-2); }
+  dl.facts dd { margin: 0; }
+  .lead { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 22px; margin: 0 0 24px; }
+  .lead p:last-child { margin-bottom: 0; }
+  nav.toc { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 16px 22px; margin-bottom: 24px; }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding: 0; list-style: none; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; margin: 0; }
+  section { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 22px 12px; margin-bottom: 16px; scroll-margin-top: 16px; }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 26px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc, dl.facts { padding-left: 16px; padding-right: 16px; }
+    dl.facts { grid-template-columns: 1fr; gap: 0; }
+    dl.facts dd { margin-bottom: 8px; }
+  }
+  @media print { body { background: #fff; color: #000; } section, nav.toc, .lead, dl.facts { border: none; background: none; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="Langue / Language">
+  <a href="./" lang="fr" hreflang="fr" aria-current="page">Français</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../../" lang="fr">Toutes les versions régionales</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Yesterbook</p>
+  <h1>Conditions d’utilisation et avis de non-responsabilité de Yesterbook</h1>
+</header>
+
+<dl class="facts">
+  <dt>Région</dt><dd>Canada</dd>
+  <dt>Version</dt><dd>1.0</dd>
+  <dt>Date d’entrée en vigueur</dt><dd>15 décembre 2026</dd>
+  <dt>Portée de cette page</dt><dd>La présente version et la version <a href="../en/" lang="en" hreflang="en">English</a> <strong>font également foi</strong>.</dd>
+</dl>
+
+<div class="lead">
+  <p>La présente version française vous est présentée en premier si vous résidez au Québec. Une version anglaise des présentes conditions est également offerte dans l’Application; les deux versions font également foi (article 16). An English version of these Terms is also available in the App (Section 16).</p>
+  <p>Merci d’utiliser Yesterbook. Veuillez lire les présentes conditions en entier avant de cocher la case pour les accepter.</p>
+  <p><strong>Les passages en gras excluent ou limitent notre responsabilité, décrivent ce dont vous êtes responsable, ou portent sur le renouvellement automatique, la loi applicable et les différends. Ils sont importants pour vous; veuillez les lire avec une attention particulière.</strong> Si quelque chose n’est pas clair, écrivez-nous par courriel (article 17) et nous vous l’expliquerons.</p>
+</div>
+
+<nav class="toc" aria-label="Sommaire">
+  <h2>Sommaire</h2>
+  <ol>
+    <li><a href="#s1">1. À propos des présentes conditions</a></li>
+    <li><a href="#s2">2. Ce qu’est l’Application</a></li>
+    <li><a href="#s3">3. Licence et règles d’utilisation</a></li>
+    <li><a href="#s4">4. Abonnement Yesterbook, achats et pourboires</a></li>
+    <li><a href="#s5">5. Vos données et vos sauvegardes</a></li>
+    <li><a href="#s6">6. Confidentialité</a></li>
+    <li><a href="#s7">7. Pas un service professionnel</a></li>
+    <li><a href="#s8">8. Registres partagés</a></li>
+    <li><a href="#s9">9. Services tiers</a></li>
+    <li><a href="#s10">10. À propos de la qualité (« telle quelle »)</a></li>
+    <li><a href="#s11">11. Limites de notre responsabilité</a></li>
+    <li><a href="#s12">12. Modifications de l’Application et des présentes conditions</a></li>
+    <li><a href="#s13">13. Durée et fin</a></li>
+    <li><a href="#s14">14. Apple</a></li>
+    <li><a href="#s15">15. Loi applicable et différends</a></li>
+    <li><a href="#s16">16. Dispositions générales</a></li>
+    <li><a href="#s17">17. Nous joindre</a></li>
+    <li><a href="#s18">18. Version</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2>1. À propos des présentes conditions</h2>
+  <h3>1.1 Entre qui les présentes conditions sont conclues</h3>
+  <p>Les présentes conditions constituent un contrat entre vous et le développeur de Yesterbook, le développeur individuel Chao Meng (« nous », « notre », « nos »). Elles s’appliquent à l’application Yesterbook fonctionnant sur iPhone, iPad, Mac et Apple Watch, ainsi qu’à ses widgets, raccourcis et autres extensions (l’« Application »). Apple n’est pas partie aux présentes conditions.</p>
+  <h3>1.2 Lien entre les présentes conditions et les conditions d’Apple</h3>
+  <p>Lorsque vous obtenez l’Application dans l’App Store, achetez l’Abonnement Yesterbook ou donnez un pourboire, deux documents d’Apple s’appliquent également : les Conditions générales des services multimédias Apple (entre vous et Apple; les « Conditions des services multimédias Apple ») et le Contrat de licence pour l’utilisateur final relatif à l’app sous licence d’Apple (le « CLUF standard d’Apple », à l’adresse <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/" rel="noopener">https://www.apple.com/legal/internet-services/itunes/dev/stdeula/</a>).</p>
+  <p>Les présentes conditions complètent le CLUF standard d’Apple; elles ne le remplacent pas. Lorsque les deux traitent d’une même question de façon différente, les présentes conditions prévalent entre vous et nous; sur toute question que les présentes conditions ne règlent pas, le CLUF standard d’Apple s’applique. Les présentes conditions ne réduisent pas les droits que ces documents confèrent à Apple et ne modifient pas les règles d’utilisation établies par Apple.</p>
+  <p>Nous n’exerçons pas la disposition du CLUF standard d’Apple qui permettrait au concédant de licence de recueillir des données techniques. La façon dont nous traitons vos données est régie par notre politique de confidentialité (article 6).</p>
+  <h3>1.3 Acceptation des présentes conditions</h3>
+  <p>À la première ouverture de l’Application, les présentes conditions prennent effet dès que vous cochez la case pour les accepter et poursuivez. Avant de cocher la case, vous pouvez ouvrir et lire le texte intégral aussi longtemps que vous le souhaitez. Si vous n’acceptez pas les présentes conditions, vous ne pouvez pas utiliser l’Application.</p>
+  <h3>1.4 Qui peut utiliser l’Application</h3>
+  <p>Vous devez avoir la capacité de conclure un contrat qui vous lie. Si vous n’avez pas atteint l’âge de la majorité dans votre province ou territoire (18 ou 19 ans), vous ne pouvez utiliser l’Application et effectuer des achats qu’avec le consentement de votre parent ou tuteur, qui devrait lire les présentes conditions avec vous. L’Application est conçue pour les adultes et ne s’adresse pas aux enfants de moins de 14 ans. Les parents et tuteurs peuvent utiliser la fonctionnalité « Demander l’autorisation d’achat » du Partage familial d’Apple pour gérer les achats d’un enfant.</p>
+  <h3>1.5 Versions régionales</h3>
+  <p>Les présentes conditions sont offertes en différentes versions selon le pays ou la région de votre App Store. La version applicable est déterminée par la région de votre App Store; tant que l’Application ne peut pas confirmer celle-ci, par la région de votre appareil; et si ni l’une ni l’autre ne peut être confirmée, la version pour la Chine continentale s’applique. La présente version s’applique lorsque cette région est le Canada.</p>
+  <p>La version que vous avez acceptée est celle que l’Application affichait lorsque vous avez coché la case. Si la région déterminée de la façon décrite ci-dessus change par la suite, l’Application vous présentera la version de la nouvelle région et vous demandera de l’accepter; tant que vous ne l’avez pas acceptée, la version que vous aviez acceptée auparavant continue de s’appliquer.</p>
+</section>
+<section id="s2">
+  <h2>2. Ce qu’est l’Application</h2>
+  <h3>2.1 Priorité au stockage local, aucun compte, aucun serveur</h3>
+  <p>L’Application est un outil qui permet de tenir un journal, des notes, un suivi de l’humeur, des pointages, des rappels et vos finances personnelles. Vos entrées sont conservées sur vos propres appareils. Avec l’Abonnement Yesterbook, la sauvegarde chiffrée et la synchronisation multi-appareil passent par votre propre compte iCloud, et vous pouvez les désactiver.</p>
+  <p><strong>Nous n’exploitons aucun serveur qui nous soit propre et n’avons aucun système de comptes. Nous ne recueillons, ne conservons ni ne voyons aucune de vos entrées. Cela signifie aussi que nous ne pouvons conserver, transférer, retrouver ni restaurer aucune donnée pour vous (article 5).</strong></p>
+  <h3>2.2 Les fonctions varient et peuvent changer</h3>
+  <p>Les fonctions dont vous disposez sont celles qu’offre réellement la version que vous avez installée. Certaines fonctions dépendent du modèle de votre appareil, de la version de son système, des autorisations système, des services fournis par Apple (comme iCloud, Météo, Plans et Santé) et de votre région; elles peuvent être indisponibles ou changer. Nous améliorons continuellement l’Application et pouvons ajouter, modifier ou cesser d’offrir des fonctions (article 12).</p>
+  <h3>2.3 Lorsque l’IA générative n’est pas offerte</h3>
+  <p>Les fonctions d’IA générative ne sont pas offertes lorsque la région de votre App Store ou la région de votre appareil est la Chine continentale, ni tant que l’Application ne peut pas confirmer la région de votre App Store. Dans ces cas, l’Application ne fait appel à aucun grand modèle de langage; des fonctions comme la mise en forme des entrées de journal et la reconnaissance des opérations sont alors réalisées au moyen de règles et de gabarits exécutés sur l’appareil. Les fonctions système exécutées sur l’appareil, comme la reconnaissance de texte et la transcription de la parole, ne sont pas de l’IA générative et ne sont pas touchées.</p>
+  <p>Ailleurs, les fonctions d’IA sont facultatives. Elles utilisent Apple Intelligence sur l’appareil lorsque votre appareil la prend en charge, ou un fournisseur de modèle que vous configurez vous-même avec votre propre clé d’API (articles 7.4 et 9).</p>
+</section>
+<section id="s3">
+  <h2>3. Licence et règles d’utilisation</h2>
+  <h3>3.1 Licence</h3>
+  <p>Tant que vous respectez les présentes conditions, nous vous accordons une licence personnelle, non exclusive, incessible et ne pouvant faire l’objet d’une sous-licence, vous permettant d’installer et d’utiliser l’Application, à des fins personnelles et non commerciales, sur des appareils Apple dont vous êtes propriétaire ou que vous contrôlez, conformément aux règles d’utilisation établies par Apple.</p>
+  <p>Les droits de propriété intellectuelle sur l’Application, y compris son interface, ses icônes, sa documentation et son code, nous appartiennent ou appartiennent aux titulaires de droits concernés, et les présentes conditions ne vous cèdent aucun de ces droits. Ce que vous consignez dans l’Application vous appartient; nous n’y revendiquons aucun droit.</p>
+  <h3>3.2 Ce que vous ne devez pas faire</h3>
+  <ul>
+    <li>utiliser l’Application en contravention de la loi, ou pour porter atteinte aux droits légitimes d’autrui;</li>
+    <li>faire de l’ingénierie inverse, décompiler ou désassembler l’Application, ou contourner ou perturber son chiffrement, sa protection de la confidentialité, la vérification de l’Abonnement Yesterbook, ses restrictions régionales ou ses autres mesures techniques, sauf dans la mesure où la loi le permet expressément;</li>
+    <li>louer, vendre ou sous-licencier l’Application, ou l’utiliser pour fournir un service commercial à des tiers;</li>
+    <li>utiliser des moyens automatisés ou un client modifié pour faire un usage abusif des fonctions d’invitation et de partage des registres partagés, ou pour harceler autrui ou usurper son identité;</li>
+    <li>retirer ou modifier les mentions de droit d’auteur, de marque de commerce ou d’autres droits de propriété figurant dans l’Application.</li>
+  </ul>
+  <h3>3.3 Votre contenu relève de votre responsabilité</h3>
+  <p>Vous êtes responsable de la véracité et de la légalité de ce que vous consignez, importez, partagez, et partagez avec les membres d’un registre partagé. Nous ne pouvons pas voir ce contenu et ne l’examinons pas.</p>
+  <h3>3.4 Commentaires</h3>
+  <p>Si vous choisissez de nous transmettre des commentaires ou des suggestions, nous pouvons les utiliser pour améliorer l’Application sans vous verser de rémunération.</p>
+</section>
+<section id="s4">
+  <h2>4. Abonnement Yesterbook, achats et pourboires</h2>
+  <h3>4.1 La version gratuite et l’Abonnement Yesterbook</h3>
+  <p>La version gratuite n’a pas de limite de durée. Les fonctions qui relèvent de l’Abonnement Yesterbook sont indiquées sur la page de l’Abonnement Yesterbook dans l’Application.</p>
+  <p>L’Abonnement Yesterbook existe sous trois formes : l’abonnement annuel individuel, l’abonnement annuel familial et l’achat unique. Elles donnent accès aux mêmes fonctions de l’Abonnement Yesterbook et ne diffèrent que par les personnes qui peuvent les utiliser et par le mode de paiement :</p>
+  <ul>
+    <li>l’abonnement annuel individuel et l’achat unique ne peuvent être utilisés que par la personne dont le compte Apple a effectué l’achat;</li>
+    <li>l’abonnement annuel familial peut être utilisé par les membres d’un même groupe de Partage familial d’Apple, dans les limites de nombre et aux conditions fixées par Apple;</li>
+    <li><strong>chaque membre d’un registre partagé doit disposer de son propre Abonnement Yesterbook (un Abonnement Yesterbook partagé avec lui au moyen d’un abonnement annuel familial compte). Un registre partagé sert à tenir des comptes en commun; il ne sert pas à partager un seul Abonnement Yesterbook.</strong></li>
+  </ul>
+  <p>L’achat unique se paie en une seule fois. Toutes les fonctions de l’Abonnement Yesterbook de la version majeure en cours (1.x) vous restent accessibles de façon permanente et sont conservées dans les versions majeures ultérieures; les fonctions ajoutées dans une nouvelle version majeure pourraient devoir être achetées séparément, et nous vous en informerons à l’avance. <strong>« De façon permanente » signifie qu’il n’y a pas de date d’expiration. Ce n’est pas une promesse que nous maintiendrons ou mettrons à jour l’Application indéfiniment; la possibilité de continuer à l’utiliser dépend aussi des systèmes, des appareils et des services d’Apple (article 12).</strong></p>
+  <h3>4.2 Prix et paiement</h3>
+  <p>Les prix, la devise et les taxes sont ceux qu’affiche l’App Store au moment de l’achat; tout prix de lancement ou à durée limitée et sa date de fin sont ceux qu’affiche l’écran d’achat. Les achats sont effectués au moyen des achats intégrés d’Apple et payés à Apple. Nous n’avons jamais accès à vos renseignements de paiement.</p>
+  <p>Si le prix de renouvellement d’un abonnement change, vous en serez avisé à l’avance conformément aux règles d’Apple, et votre consentement vous sera demandé lorsque cela est requis. Si vous n’êtes pas d’accord, vous pouvez annuler l’abonnement.</p>
+  <h3>4.3 Renouvellement automatique</h3>
+  <p><strong>L’abonnement annuel individuel et l’abonnement annuel familial se renouvellent automatiquement. Chaque période d’abonnement dure un an. À moins que vous ne l’annuliez au moins 24 heures avant la fin de la période en cours, l’abonnement est renouvelé pour une autre année, et Apple débite votre compte Apple, dans les 24 heures précédant la fin de la période, au prix alors en vigueur.</strong></p>
+  <p><strong>Pour annuler : ouvrez Réglages › Compte Apple › Abonnements sur votre appareil, ou utilisez l’option « Gérer l’abonnement » sur la page de l’Abonnement Yesterbook dans l’Application. Après l’annulation, l’Abonnement Yesterbook reste actif jusqu’à la fin de la période que vous avez payée, et aucun autre montant ne vous est facturé. La suppression de l’Application n’annule pas votre abonnement.</strong></p>
+  <p><strong>Si vous effectuez l’achat unique alors qu’un abonnement est en cours, l’abonnement ne prend pas fin de lui-même. Vous devez l’annuler vous-même; sinon, il sera renouvelé à la fin de la période.</strong></p>
+  <p>Avant qu’un essai gratuit ne devienne un abonnement payant, et avant chaque renouvellement d’un abonnement que vous payez, nous vous enverrons un rappel, actuellement à partir de 5 jours avant le débit : par notification si vous avez autorisé les notifications, et dans l’Application lorsque vous l’ouvrez pendant cette période. Le rappel indique la date du débit, le montant et la façon d’annuler. Les rappels sont générés sur votre appareil et pourraient ne pas vous parvenir, par exemple en raison de vos réglages de notifications ou de limites du système, ou parce que vous n’ouvrez pas l’Application; pour connaître l’état de votre abonnement et la date du débit, fiez-vous aux renseignements sur l’abonnement figurant dans votre compte Apple.</p>
+  <p>Le passage à une formule supérieure ou inférieure et les autres changements de formule prennent effet et sont réglés selon les règles d’Apple.</p>
+  <h3>4.4 Essai gratuit</h3>
+  <p>Aucun essai gratuit n’est actuellement offert au Canada. Si un essai gratuit est offert ici à l’avenir, son existence et sa durée seront indiquées sur l’écran d’achat avant que vous ne le commenciez, et le reste du présent article s’y appliquera. Un même compte Apple ne peut bénéficier qu’une seule fois d’un essai gratuit des abonnements de l’Application.</p>
+  <p><strong>Si vous n’annulez pas au moins 24 heures avant la fin de l’essai, l’essai devient un abonnement payant à son terme et la première année vous est facturée.</strong> Si vous annulez pendant l’essai, vous pouvez utiliser l’Abonnement Yesterbook jusqu’à la fin de l’essai, puis vous revenez à la version gratuite.</p>
+  <h3>4.5 Après l’expiration</h3>
+  <p>Après la fin d’un abonnement ou d’un essai, ou après le remboursement d’un achat :</p>
+  <ul>
+    <li>vos données ne sont pas supprimées;</li>
+    <li>vous pouvez choisir 1 registre personnel dans lequel continuer à saisir des entrées, et les autres registres restent accessibles pour la consultation, la recherche et l’exportation;</li>
+    <li>la sauvegarde iCloud automatique et la synchronisation multi-appareil s’arrêtent; les sauvegardes existantes sont conservées et la restauration demeure possible;</li>
+    <li>le contenu privé reste privé;</li>
+    <li>les registres partagés passent en lecture seule de votre côté et cessent d’envoyer et de recevoir des mises à jour; les autres membres qui disposent encore de l’Abonnement Yesterbook ne sont pas touchés.</li>
+  </ul>
+  <p>Les règles détaillées sont celles qu’explique l’Application à ce moment-là.</p>
+  <h3>4.6 Remboursements</h3>
+  <p>Les remboursements de tous les achats sont traités par Apple conformément à ses politiques. Vous pouvez en demander un à reportaproblem.apple.com ou auprès de l’assistance Apple. Nous ne voyons pas vos transactions et ne pouvons pas effectuer de remboursement nous-mêmes, mais nous vous aiderons à expliquer la situation lorsque nous le pouvons.</p>
+  <p>Les lois sur la protection du consommateur de votre province ou territoire peuvent, dans certaines circonstances, vous conférer le droit d’annuler un contrat et d’obtenir un remboursement (par exemple, les règles sur les contrats conclus à distance au Québec et sur les conventions sur Internet en Ontario). Ces droits ne sont pas touchés par les présentes conditions.</p>
+  <h3>4.7 Pourboires</h3>
+  <p>Un pourboire est un don volontaire et ponctuel. <strong>Un pourboire ne débloque aucune fonction, ne permet d’acheter aucun bien, service ou avantage, et ne se renouvelle pas.</strong> Les pourboires ne sont pas remboursables, sauf si la loi en dispose autrement ou si Apple accepte de les rembourser.</p>
+  <h3>4.8 Restauration des achats</h3>
+  <p>L’Abonnement Yesterbook est vérifié sur votre appareil par les systèmes d’Apple. Après un changement d’appareil ou une réinstallation, utilisez l’option « Restaurer les achats » de la page de l’Abonnement Yesterbook dans l’Application, avec le même compte Apple. Si votre Abonnement Yesterbook n’est pas reconnu en raison de votre compte Apple, de vos réglages de Partage familial ou d’un service d’Apple, veuillez d’abord communiquer avec Apple; nous vous aiderons à en chercher la cause.</p>
+</section>
+<section id="s5">
+  <h2>5. Vos données et vos sauvegardes</h2>
+  <h3>5.1 Vous détenez vos données</h3>
+  <p><strong>Vos entrées sont conservées sur vos appareils; lorsque vous utilisez la sauvegarde et la synchronisation de l’Abonnement Yesterbook, également sous forme chiffrée dans votre propre compte iCloud; et partout où vous enregistrez vous-même des fichiers de sauvegarde ou des exportations. Nous n’exploitons aucun serveur et ne détenons aucune de vos données ni aucune de vos clés; il nous est donc techniquement impossible de retrouver, de restaurer ou de déchiffrer quoi que ce soit pour vous. Cela découle de la façon dont l’Application est conçue pour protéger votre vie privée; ce n’est pas un prétexte.</strong></p>
+  <h3>5.2 La sauvegarde relève de votre responsabilité</h3>
+  <p><strong>Veuillez faire vous-même des sauvegardes régulièrement.</strong> L’Application vous offre les moyens suivants :</p>
+  <ul>
+    <li>« Enregistrer une sauvegarde » : dans Moi et réglages › Données, vous pouvez enregistrer vos entrées dans un fichier de sauvegarde, à l’emplacement de votre choix. Cette fonction est gratuite pour toujours, tout comme la restauration à partir d’un fichier de sauvegarde;</li>
+    <li>Exportation : vous pouvez exporter vos entrées aux formats JSON, CSV ou Markdown en tout temps, gratuitement pour toujours;</li>
+    <li>Sauvegarde iCloud automatique : une fonction de l’Abonnement Yesterbook; la sauvegarde est chiffrée sur votre appareil et stockée dans votre propre compte iCloud. La restauration à partir d’iCloud est gratuite pour toujours.</li>
+  </ul>
+  <p><strong>Il vous appartient de décider si vous faites des sauvegardes, à quelle fréquence, où vous les conservez, et de vous assurer qu’elles sont intactes et utilisables; cela relève de votre responsabilité. Nous vous recommandons de faire une sauvegarde avant de changer d’appareil, de réinstaller l’Application, de mettre à jour le système ou d’effacer des données, et de conserver une copie du fichier de sauvegarde ailleurs que sur cet appareil.</strong></p>
+  <h3>5.3 La synchronisation n’est pas une sauvegarde</h3>
+  <p><strong>La synchronisation multi-appareil reproduit sur vos autres appareils les ajouts, modifications et suppressions effectués sur un appareil. Ce qui est supprimé ou modifié par erreur sur un appareil est aussi supprimé ou modifié sur les autres. La synchronisation ne remplace pas une sauvegarde.</strong></p>
+  <h3>5.4 Entrées provenant de Santé</h3>
+  <p>Les entrées importées de l’app Santé d’Apple que vous n’avez pas modifiées dans l’Application (par exemple le sommeil, les entraînements, les résumés quotidiens de santé, le suivi du cycle et l’état d’esprit) <strong>ne sont pas incluses dans la sauvegarde iCloud ni dans la synchronisation multi-appareil, et ne sont pas incluses dans les fichiers de sauvegarde</strong>. Après un changement d’appareil ou une restauration, l’Application les relit dans Santé une fois que vous en donnez l’autorisation; leur récupération dépend donc de l’existence de vos données dans Santé et de votre autorisation d’y accéder. Les exportations aux formats JSON, CSV et Markdown les incluent. L’app Santé n’existe pas sur Mac; ces entrées n’y sont donc pas affichées.</p>
+  <h3>5.5 Situations où les données ne peuvent pas être récupérées</h3>
+  <p>Dans les situations suivantes, les données concernées ne peuvent pas être récupérées, et nous ne pouvons rien y faire :</p>
+  <ul>
+    <li><strong>vous oubliez votre code de confidentialité : si le mode de déverrouillage du contenu privé utilise un code de confidentialité (comme « Face ID + code de confidentialité »), le contenu privé ne peut plus être ouvert une fois le code oublié;</strong></li>
+    <li><strong>vous avez choisi l’option de clé « Maîtrise totale » et perdez tous vos appareils ainsi que votre kit de récupération; ou la clé nécessaire pour ouvrir vos sauvegardes ne vous est plus accessible (par exemple, vous ne pouvez plus utiliser le compte Apple dont le trousseau iCloud la contient) et vous n’avez pas de kit de récupération;</strong></li>
+    <li>votre appareil est perdu, endommagé ou effacé, ou vous supprimez l’Application, et vous n’avez aucune sauvegarde utilisable;</li>
+    <li>vous utilisez « Supprimer définitivement », ou une entrée se trouve dans « Récemment supprimés » depuis plus de 30 jours; ou vous utilisez « Effacer les données » et il ne reste ni instantané pris avant l’effacement ni sauvegarde;</li>
+    <li>des données sont supprimées ou écrasées, ou une sauvegarde plus ancienne est restaurée, par vous ou par toute autre personne pouvant utiliser votre appareil ou votre compte Apple;</li>
+    <li>d’autres membres d’un registre partagé modifient ou suppriment du contenu dans les limites de leurs autorisations, ou le créateur cesse le partage.</li>
+  </ul>
+  <h3>5.6 Qui assume quoi</h3>
+  <p><strong>a) Ce qui relève de votre contrôle ou est causé par des tiers. Nous ne sommes pas responsables de la perte ou de l’altération de données qui résulte des situations énumérées à l’article 5.5, de l’absence de sauvegarde ou du caractère inutilisable de votre sauvegarde, de problèmes de sécurité touchant votre appareil ou votre compte Apple, ou de défaillances d’Apple ou d’autres services tiers. Si un défaut de l’Application elle-même a causé la perte ou y a contribué, le paragraphe b) s’applique dans cette mesure.</strong></p>
+  <p><strong>b) Les problèmes de l’Application elle-même. Si un défaut de l’Application elle-même (par exemple, une base de données endommagée par une mise à jour) entraîne la perte ou l’altération de vos données, nous ferons de notre mieux pour le corriger et nous en sommes responsables dans les limites prévues à l’article 11. Si vous disposiez d’une sauvegarde utilisable mais ne l’avez pas restaurée, ou si vous n’avez pas fait de sauvegardes comme le prévoit l’article 5.2, vous assumez la part de la perte que cette omission a aggravée.</strong></p>
+  <p>Si vous résidez au Québec, le présent article 5.6 ne s’applique que dans la mesure permise par la Loi sur la protection du consommateur et le Code civil du Québec (article 11.6).</p>
+  <h3>5.7 Protégez vos appareils et votre compte</h3>
+  <p>Veuillez protéger vos appareils, le code d’accès de votre appareil et votre compte Apple. Si vous utilisez l’Application sur un Mac, veuillez activer FileVault. Toute personne capable de déverrouiller votre appareil pourrait voir les entrées qui ne sont pas marquées comme privées.</p>
+  <h3>5.8 Expiration et suppression</h3>
+  <p>La fin de votre Abonnement Yesterbook n’entraîne pas la suppression de vos données. La suppression de l’Application détruit les données qui se trouvent sur cet appareil; les données de sauvegarde et de synchronisation stockées dans votre compte iCloud vous appartiennent, il vous revient de les gérer, et elles peuvent être supprimées dans l’Application ou dans les réglages du système.</p>
+</section>
+<section id="s6">
+  <h2>6. Confidentialité</h2>
+  <p>La façon dont nous traitons vos données est expliquée dans la politique de confidentialité de Yesterbook (Moi et réglages › À propos › Politique de confidentialité). Les présentes conditions ne modifient pas la politique de confidentialité; pour les questions relatives au traitement des renseignements personnels, la politique de confidentialité prévaut si elle diffère des présentes conditions.</p>
+  <p>L’acceptation des présentes conditions ne constitue pas un consentement à un quelconque traitement de renseignements personnels. Lorsque votre consentement est nécessaire (par exemple pour les autorisations système, la sauvegarde et la synchronisation iCloud, ou l’envoi de contenu à un fournisseur de modèle que vous avez configuré), il vous est demandé séparément lorsque vous utilisez la fonction concernée.</p>
+</section>
+<section id="s7">
+  <h2>7. Pas un service professionnel</h2>
+  <p><strong>L’Application est un outil de consignation personnelle. Rien de ce qu’elle fournit ne constitue un conseil professionnel ou un service professionnel.</strong></p>
+  <h3>7.1 Messages de soutien en cas de crise</h3>
+  <p><strong>Lorsque certaines expressions d’une crise grave apparaissent dans vos entrées, l’Application peut afficher des ressources d’aide. Il s’agit d’un message offert dans la mesure du possible, qui fonctionne uniquement sur votre appareil par détection de mots clés : il peut ne pas repérer une véritable crise, et il peut s’afficher alors qu’il n’y en a aucune. Ce n’est pas un service d’urgence, médical, de consultation psychologique ou d’intervention de crise; nous ne surveillons pas votre contenu et ne pouvons pas le voir, et nous ne communiquerons avec personne. Les lignes d’écoute et les organismes indiqués proviennent de sources publiques et peuvent changer ou être temporairement injoignables. Si vous ou une autre personne êtes en danger immédiat, composez immédiatement le 911 (ou appelez le 9-8-8 ou envoyez-y un texto pour joindre la Ligne d’aide en cas de crise de suicide).</strong></p>
+  <h3>7.2 Comptabilité et finances</h3>
+  <p><strong>Les comptes, les budgets, les calculs de prêts et d’intérêts, les conversions de devises, le patrimoine net, le partage des dépenses, les règlements et les autres fonctions et chiffres financiers de l’Application servent uniquement à votre consignation personnelle et à titre de référence. Ils ne constituent pas des conseils financiers, de placement, fiscaux, comptables, juridiques ou en matière de crédit, et nous ne promettons pas qu’ils soient exacts, complets ou à jour.</strong></p>
+  <p>Les taux de change sont des taux de référence (tirés des données publiques de la Banque centrale européenne, ou saisis par vous), et non des cours auxquels vous pouvez effectuer des opérations de change. Avant de prendre une décision financière, fiez-vous aux relevés officiels de votre banque ou de l’autre partie et consultez un professionnel au besoin. L’indication « qui doit combien à qui » dans un registre partagé n’est qu’un calcul fondé sur ce que les membres ont saisi; elle ne constitue pas une reconnaissance de dette juridiquement contraignante.</p>
+  <h3>7.3 Données de santé</h3>
+  <p><strong>Le sommeil, les entraînements, les pas, le suivi du cycle, l’humeur et les autres renseignements semblables affichés dans l’Application proviennent de vos propres entrées ou de l’app Santé d’Apple et ne servent qu’à votre consultation personnelle. L’Application n’est pas un instrument médical. Elle ne sert pas à diagnostiquer, à traiter ou à prévenir une maladie ou un trouble, et elle ne doit pas être utilisée à des fins de contraception ni pour évaluer votre état de santé.</strong> Pour toute question de santé, veuillez consulter un médecin.</p>
+  <h3>7.4 Résultats de l’IA</h3>
+  <p><strong>Le contenu généré par l’IA (par exemple les entrées de journal mises en forme, les opérations reconnues, les résumés et les réponses) peut être inexact, incomplet ou faux. Vous devez le vérifier vous-même et décider de l’utiliser ou non; il ne constitue pas un conseil professionnel.</strong> Un fournisseur de modèle que vous configurez vous-même fournit son service selon ses propres conditions et sa propre politique de confidentialité, et peut vous facturer des frais; cela ne concerne que vous et ce fournisseur, et vous êtes responsable du contenu que vous choisissez de lui envoyer. Les fonctions d’IA générative ne sont pas offertes dans les situations décrites à l’article 2.3.</p>
+  <h3>7.5 Météo, lieux, reconnaissance et rappels</h3>
+  <ul>
+    <li>la météo et les alertes météorologiques proviennent de l’app Météo d’Apple, et les lieux proviennent de l’app Plans d’Apple et de la localisation de votre appareil; ces renseignements peuvent être inexacts ou en retard et ne doivent pas servir de fondement à des décisions liées à la sécurité;</li>
+    <li>la reconnaissance de texte, la transcription de la parole, la reconnaissance des opérations et la catégorisation automatique peuvent comporter des erreurs; veuillez vérifier le résultat avant de l’enregistrer;</li>
+    <li><strong>les rappels, les alarmes et les notifications (y compris les rappels de remboursement, les alertes de budget et les rappels de renouvellement) dépendent des mécanismes de notification et d’exécution en arrière-plan du système et peuvent être retardés ou ne pas s’afficher. Ne les considérez pas comme votre seule protection pour des questions importantes comme le remboursement d’une dette, la prise de médicaments ou les déplacements. Lorsqu’un rappel est retardé ou ne s’affiche pas pour des raisons qui échappent à notre contrôle (par exemple vos réglages de notifications ou des limites du système), nous ne sommes pas responsables des frais de retard ni des autres pertes qui en résultent; lorsqu’il ne fonctionne pas en raison d’un défaut de l’Application elle-même, l’article 11 s’applique.</strong></li>
+  </ul>
+</section>
+<section id="s8">
+  <h2>8. Registres partagés</h2>
+  <ul>
+    <li>un registre partagé se synchronise au moyen d’iCloud d’Apple entre les membres que vous invitez; son contenu est chiffré de bout en bout et nous ne pouvons pas le voir;</li>
+    <li><strong>chaque membre est responsable du contenu qu’il partage.</strong> Le créateur décide qui inviter et quelles autorisations accorder; n’invitez que des personnes en qui vous avez confiance;</li>
+    <li><strong>après le départ ou le retrait d’un membre, le contenu déjà téléchargé sur l’appareil de ce membre ne peut pas être repris.</strong> Les membres peuvent ajouter, modifier et supprimer du contenu partagé dans les limites de leurs autorisations, et ces modifications sont synchronisées chez les autres membres;</li>
+    <li>les différends entre membres au sujet des comptes, du partage des dépenses, des règlements ou des biens communs doivent être réglés entre les membres eux-mêmes. Nous n’y sommes pas partie et ne pouvons fournir aucune donnée ni aucune preuve;</li>
+    <li>un registre partagé ne peut être utilisé que par des membres dont les comptes Apple appartiennent à la même région (un compte Apple de Chine continentale ne peut partager qu’avec d’autres comptes Apple de Chine continentale), et chaque membre doit disposer de son propre Abonnement Yesterbook;</li>
+    <li>vous ne devez pas utiliser les invitations, les noms affichés, les avatars ou les entrées pour harceler autrui ou usurper son identité, ni pour diffuser du contenu illicite.</li>
+  </ul>
+</section>
+<section id="s9">
+  <h2>9. Services tiers</h2>
+  <p>Certaines fonctions de l’Application reposent sur des services fournis par Apple, notamment l’App Store et les achats intégrés, iCloud (iCloud Drive, Trousseau et CloudKit), le Partage familial, Santé, Météo, Plans, les notifications, Siri et Raccourcis, ainsi qu’Apple Intelligence là où elle est offerte. Les taux de change de référence proviennent des données publiques de la Banque centrale européenne. Là où des fonctions d’IA sont offertes, vous pouvez aussi configurer vous-même un fournisseur de modèle tiers.</p>
+  <p>Ces services sont fournis par leurs propres fournisseurs selon leurs propres conditions et politiques de confidentialité, que vous devez aussi respecter lorsque vous les utilisez (par exemple, il vous revient de vous assurer de disposer d’un espace de stockage iCloud suffisant). <strong>Nous ne contrôlons pas ces services et ne sommes pas responsables de leur disponibilité, de leur exactitude, de leur sécurité ou de leurs frais, ni de leur interruption, de leur modification, de leur cessation ou du traitement qu’ils font des données.</strong> Si un tel service rend une fonction de l’Application indisponible, nous ferons des efforts raisonnables pour nous adapter, mais nous ne pouvons pas promettre que la fonction sera rétablie.</p>
+</section>
+<section id="s10">
+  <h2>10. À propos de la qualité (« telle quelle »)</h2>
+  <p>Nous développons et maintenons l’Application avec un soin raisonnable et nous nous efforcerons de corriger les problèmes connus.</p>
+  <p><strong>Hormis ce que prévoient expressément les présentes conditions, et hormis toute garantie ou condition que la loi ne nous permet pas d’exclure, l’Application est fournie « telle quelle » et « selon sa disponibilité ». Nous ne promettons pas que l’Application fonctionnera sans interruption ni erreur, ou qu’elle sera compatible avec tous les appareils et toutes les versions de système; que chaque défaut pourra être corrigé, ou corrigé dans un délai donné; que les résultats des calculs, de la reconnaissance, des statistiques ou des rappels seront exacts; ni que l’Application répondra à vos besoins particuliers.</strong></p>
+  <p>La version gratuite et les fonctions gratuites sont fournies sans frais.</p>
+  <p><strong>Si vous résidez au Québec, le présent article ne s’applique pas à vous dans la mesure où il est incompatible avec la Loi sur la protection du consommateur, notamment avec les garanties légales selon lesquelles les biens et les services doivent pouvoir servir à l’usage auquel ils sont normalement destinés et servir à un usage normal pendant une durée raisonnable.</strong> Dans les autres provinces et territoires, les conditions et garanties implicites qui ne peuvent être exclues en vertu de votre législation sur la protection du consommateur ou sur la vente d’objets (par exemple, en vertu de la Loi de 2002 sur la protection du consommateur de l’Ontario, la garantie que les services sont d’une qualité raisonnablement acceptable) continuent de s’appliquer.</p>
+</section>
+<section id="s11">
+  <h2>11. Limites de notre responsabilité</h2>
+  <h3>11.1 Responsabilité qui n’est pas limitée</h3>
+  <p>Rien dans les présentes conditions n’exclut ni ne limite :</p>
+  <ul>
+    <li>notre responsabilité en cas de décès ou de préjudice corporel que nous avons causé;</li>
+    <li>notre responsabilité pour le préjudice causé par notre faute intentionnelle ou notre faute lourde;</li>
+    <li>notre responsabilité en cas de fraude;</li>
+    <li>toute autre responsabilité, ou l’un ou l’autre de vos droits légaux, qui ne peut être exclu ou limité en vertu de la loi qui vous est applicable.</li>
+  </ul>
+  <h3>11.2 Pertes dont nous ne sommes pas responsables</h3>
+  <p><strong>Hors des cas visés à l’article 11.1, et dans la mesure permise par la loi, nous ne sommes pas responsables :</strong></p>
+  <ul>
+    <li><strong>des pertes indirectes ou consécutives, du manque à gagner, de la perte d’achalandage ou d’occasions, ni des pertes qui ne pouvaient raisonnablement être prévues au moment où vous avez accepté les présentes conditions;</strong></li>
+    <li><strong>de la perte ou de l’altération de données visée au paragraphe a) de l’article 5.6;</strong></li>
+    <li><strong>des pertes découlant de décisions que vous prenez ou de gestes que vous posez en vous fiant au contenu de l’Application, y compris le contenu décrit à l’article 7;</strong></li>
+    <li><strong>des pertes causées par des services tiers, notamment Apple, iCloud et tout fournisseur de modèle que vous configurez vous-même;</strong></li>
+    <li><strong>des événements qui échappent à notre contrôle raisonnable (force majeure), ni des pertes causées par votre appareil, votre système ou votre réseau, ou par votre violation des présentes conditions.</strong></li>
+  </ul>
+  <h3>11.3 Plafond</h3>
+  <p><strong>Hors des cas visés à l’article 11.1, notre responsabilité totale envers vous découlant de l’Application ou des présentes conditions ne dépassera pas le plus élevé des montants suivants : a) le montant que vous avez effectivement payé pour l’Abonnement Yesterbook au cours des 12 mois précédant l’événement à l’origine de la réclamation (si vous détenez l’achat unique, le prix que vous avez payé pour celui-ci est pris en compte, quelle que soit la date de l’achat); b) 75 $ CA.</strong></p>
+  <h3>11.4 Pourquoi ces limites sont raisonnables</h3>
+  <p>L’Application est fournie gratuitement ou à bas prix. Nous n’exploitons aucun serveur et ne détenons aucune de vos données; vos données et vos sauvegardes sont toujours entre vos mains. Les limites prévues au présent article constituent, sur cette base, une répartition raisonnable des risques.</p>
+  <h3>11.5 Votre responsabilité</h3>
+  <p>Si vous contrevenez aux présentes conditions ou à la loi et que nous subissons une perte en conséquence, vous êtes responsable de cette perte conformément à la loi.</p>
+  <h3>11.6 Québec et autres provinces</h3>
+  <p><strong>Si vous résidez au Québec, les articles 5.6, 7.5, 9, 10, 11.2 et 11.3 ne s’appliquent pas à vous dans la mesure où ils auraient pour effet d’exclure ou de limiter notre responsabilité pour les conséquences de notre fait ou du fait de nos représentants, ou notre responsabilité pour un préjudice corporel ou moral, contrairement à la Loi sur la protection du consommateur ou au Code civil du Québec.</strong> Dans les autres provinces et territoires, les exclusions et limitations prévues aux présentes conditions ne s’appliquent que dans la mesure permise par votre législation sur la protection du consommateur.</p>
+</section>
+<section id="s12">
+  <h2>12. Modifications de l’Application et des présentes conditions</h2>
+  <h3>12.1 Mises à jour et cessation</h3>
+  <p>Nous pouvons publier des mises à jour par l’intermédiaire de l’App Store, et ces mises à jour peuvent ajouter, modifier ou retirer des fonctions. Nous apportons de telles modifications pour des motifs valables, comme la sécurité, la compatibilité avec de nouveaux systèmes et appareils, des exigences légales, des changements aux services fournis par Apple ou l’amélioration de l’Application; nous ne retirerons pas une fonction de l’Abonnement Yesterbook dans le seul but de vous la faire payer de nouveau. Pour des raisons de sécurité et de compatibilité, les anciennes versions peuvent cesser de fonctionner correctement.</p>
+  <p>Nous ne sommes pas tenus de fournir, de maintenir ou de mettre à jour l’Application indéfiniment. <strong>Si nous décidons de cesser d’offrir l’Application ou une fonction de l’Abonnement Yesterbook, nous nous efforcerons de l’annoncer dans l’Application ou sur la page de l’App Store au moins 30 jours à l’avance. Par la suite, une copie de l’Application déjà installée pourra encore être utilisée sur votre appareil dans la mesure où le système le permet, et vos données resteront sur votre appareil et pourront être exportées; les fonctions qui reposent sur des services d’Apple pourraient cesser de fonctionner.</strong> Si nous cessons d’offrir l’Application, nous mettrons fin au renouvellement des abonnements encore en cours. Si nous cessons d’offrir l’Application, ou retirons une fonction de l’Abonnement Yesterbook, pendant une période que vous avez payée, vous pouvez demander un remboursement à Apple conformément à ses politiques; lorsque la loi vous accorde un droit à un remboursement ou à une réduction du prix, la loi sera respectée.</p>
+  <h3>12.2 Modifications des présentes conditions</h3>
+  <p>Les présentes conditions portent un numéro de version. <strong>Toute modification importante touchant vos droits ou vos obligations vous sera présentée dans l’Application avant son entrée en vigueur, et il vous sera demandé de cocher de nouveau la case; la modification ne s’applique à vous qu’une fois que vous l’avez acceptée.</strong> Si vous ne l’acceptez pas, vous pouvez cesser d’utiliser l’Application et annuler votre abonnement, et vous pouvez tout de même exporter vos données à partir de l’écran qui vous demande de confirmer.</p>
+  <p>Pour les modifications qui ne portent que sur la formulation, la mise en page ou les coordonnées, ou pour les précisions qui ne réduisent pas vos droits, nous mettons à jour la date et le numéro de version mineure figurant en tête du document, sans vous demander de cocher de nouveau la case.</p>
+  <p><strong>Une modification des présentes conditions ne raccourcira pas une période d’Abonnement Yesterbook que vous avez déjà payée et ne retirera pas les fonctions de l’Abonnement Yesterbook déjà incluses dans l’achat unique, sauf si les lois, les règlements ou les règles d’Apple l’exigent.</strong></p>
+  <p>Vous pouvez nous demander les versions antérieures.</p>
+  <p>Si vous résidez au Québec, nous ne modifions pas les présentes conditions unilatéralement : une modification qui augmente vos obligations ou réduit les nôtres ne vous lie qu’une fois que vous l’avez acceptée.</p>
+</section>
+<section id="s13">
+  <h2>13. Durée et fin</h2>
+  <p>Les présentes conditions prennent effet lorsque vous les acceptez et demeurent en vigueur jusqu’à ce que vous cessiez d’utiliser l’Application et la supprimiez, ou jusqu’à ce qu’elles prennent fin conformément au présent article.</p>
+  <p>Vous pouvez cesser d’utiliser l’Application et la supprimer en tout temps. Veuillez d’abord exporter vos données ou en faire une sauvegarde; un abonnement doit être annulé séparément (article 4.3).</p>
+  <p>Si vous contrevenez gravement à l’article 3, la licence que vous accordent les présentes conditions prend fin automatiquement et vous devez cesser d’utiliser l’Application. Comme nous n’avons aucun système de comptes, nous ne pouvons pas supprimer vos données à distance et ne le ferons pas.</p>
+  <p>La fin des présentes conditions n’a pas d’incidence sur les droits et obligations nés auparavant. Les articles 5, 7, 10, 11, 14, 15 et 16 continuent de s’appliquer après la fin des présentes conditions.</p>
+</section>
+<section id="s14">
+  <h2>14. Apple</h2>
+  <ul>
+    <li>les présentes conditions sont conclues uniquement entre vous et nous. Apple n’y est pas partie et n’est pas responsable de l’Application ni de son contenu;</li>
+    <li>nous sommes responsables de la maintenance et du soutien de l’Application; Apple n’a aucune obligation de fournir des services de maintenance ou de soutien à l’égard de l’Application;</li>
+    <li>si l’Application n’est pas conforme à une garantie applicable, vous pouvez en aviser Apple, et Apple vous remboursera le prix d’achat conformément à ses politiques; dans toute la mesure permise par la loi, Apple n’a aucune autre obligation de garantie à l’égard de l’Application;</li>
+    <li>c’est nous, et non Apple, qui sommes responsables de traiter les réclamations relatives à l’Application (y compris les réclamations en responsabilité du fait des produits, les réclamations selon lesquelles l’Application n’est pas conforme à une exigence légale ou réglementaire, et les réclamations fondées sur les lois sur la protection du consommateur ou sur la protection de la vie privée) ainsi que les réclamations de tiers selon lesquelles l’Application porte atteinte à des droits de propriété intellectuelle;</li>
+    <li>lorsque vous utilisez l’Application, vous devez respecter les conditions applicables des contrats conclus avec des tiers (par exemple, votre contrat de service réseau);</li>
+    <li>Apple et ses filiales sont des tiers bénéficiaires des présentes conditions. Dès que vous acceptez les présentes conditions, Apple a le droit de les faire valoir contre vous à titre de tiers bénéficiaire;</li>
+    <li>les dispositions du CLUF standard d’Apple relatives au contrôle des exportations et au respect de la loi continuent de s’appliquer.</li>
+  </ul>
+</section>
+<section id="s15">
+  <h2>15. Loi applicable et différends</h2>
+  <p>Les présentes conditions sont régies par les lois de la province ou du territoire où vous résidez et par les lois fédérales du Canada qui s’y appliquent.</p>
+  <p>En cas de différend, veuillez d’abord communiquer avec nous (article 17). Nous vous répondrons dans un délai de 15 jours ouvrables et ferons de notre mieux pour régler la question avec vous. Vous pouvez aussi vous adresser à l’organisme de protection du consommateur de votre province ou territoire (au Québec, l’Office de la protection du consommateur).</p>
+  <p>Vous pouvez intenter une poursuite devant les tribunaux de la province ou du territoire où vous résidez. Rien dans les présentes conditions ne vous oblige à recourir à l’arbitrage, ne vous empêche d’intenter une action collective (recours collectif) ou d’y participer, ni ne limite un recours dont vous disposez en vertu de la législation sur la protection du consommateur.</p>
+</section>
+<section id="s16">
+  <h2>16. Dispositions générales</h2>
+  <ul>
+    <li>si une disposition des présentes conditions est jugée invalide ou inapplicable, les autres dispositions continuent de s’appliquer;</li>
+    <li>le fait que nous n’exercions pas un droit, ou que nous tardions à l’exercer, ne signifie pas que nous y avons renoncé;</li>
+    <li>les titres ne sont fournis que pour faciliter la lecture et n’ont aucune incidence sur le sens des présentes conditions;</li>
+    <li>si nous confions l’exploitation de l’Application à une autre personne, nous vous en informerons à l’avance dans l’Application; lorsque les droits et obligations prévus aux présentes conditions sont transférés en même temps, il vous sera demandé de confirmer de nouveau votre acceptation de la façon décrite à l’article 12.2;</li>
+    <li>nous vous transmettons les avis au moyen d’écrans ou de messages dans l’Application (nous n’avons pas vos coordonnées); veuillez nous transmettre vos avis à l’adresse courriel indiquée à l’article 17.</li>
+  </ul>
+  <p>Hormis Apple et ses filiales, comme le prévoit l’article 14, personne d’autre que vous et nous n’a le droit de faire valoir les présentes conditions.</p>
+  <p>Les présentes conditions sont offertes en français et en anglais, et les deux versions font également foi. Si vous résidez au Québec, la version française est mise à votre disposition en premier; vous n’êtes lié par la version anglaise que si, après que la version française a été mise à votre disposition, vous avez expressément choisi la version anglaise. En cas de divergence entre les deux versions, celles-ci s’interprètent dans le sens le plus favorable pour vous.</p>
+</section>
+<section id="s17">
+  <h2>17. Nous joindre</h2>
+  <ul>
+    <li>Développeur : Chao Meng</li>
+    <li>Courriel : <a href="mailto:yesterbook.2000@gmail.com">yesterbook.2000@gmail.com</a></li>
+  </ul>
+  <p>Nous vous répondrons dans un délai de 15 jours ouvrables suivant la réception de votre courriel.</p>
+</section>
+<section id="s18">
+  <h2>18. Version</h2>
+  <p>Version 1.0 (version majeure 1), en vigueur à compter du 15 décembre 2026.</p>
+</section>
+
+<footer>
+  <p><a href="../../">Conditions d’utilisation (toutes les régions)</a> · <a href="../../../privacy/fr/">Politique de confidentialité</a></p>
+  <p>© 2026 Yesterbook</p>
+</footer>
+
+</div>
+</body>
+</html>

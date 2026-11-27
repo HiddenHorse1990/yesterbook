@@ -1,6 +1,6 @@
-# Yesterbook / 昨日书 · 隐私政策网站
+# Yesterbook / 昨日书 · 隐私政策与使用条款网站
 
-iOS App「昨日书」（Yesterbook）的隐私政策网页，纯静态、零外联（不引用任何外部字体、脚本或统计），七种语言：
+iOS App「昨日书」（Yesterbook）的隐私政策与使用条款网页，纯静态、零外联（不引用任何外部字体、脚本或统计），七种语言：
 
 | 语言 | 路径 |
 | :--- | :--- |
@@ -12,7 +12,26 @@ iOS App「昨日书」（Yesterbook）的隐私政策网页，纯静态、零外
 | Deutsch | `privacy/de/` |
 | Français | `privacy/fr/` |
 
-根目录 `index.html` 按浏览器语言跳到对应页面。
+根目录 `index.html` 按浏览器语言跳到对应的隐私政策页面。
+
+## 使用条款（terms/）
+
+使用条款与免责声明按 App Store 地区分版本，共 12 个地区、19 份文本（版本 1.0，生效日期 2026-12-15）。**条款原文的唯一事实源在主仓库 `doc/功能/使用条款/`**（`条款原文/<REGION>.<lang>.md`；版本矩阵与哪份有约束力见该目录 `index.md` §二）。**改条款先改那里，再重新生成；不要直接改 `terms/` 下的 HTML。**
+
+| 路径 | 内容 |
+| :--- | :--- |
+| `terms/` | 地区选择页（多语言标题；按浏览器语言给每个地区里最合适的语言加高亮，不自动跳转） |
+| `terms/<region小写>/<lang>/` | 单份条款，如 `terms/cn/zh-Hans/`、`terms/ca/fr/`、`terms/intl/en/`；页顶写明地区、版本、生效日期，以及本页是有约束力版本还是参考译文（并链到以哪份为准） |
+
+地区：cn、hk、mo、tw、jp、kr、us、gb、ca、au、sg、intl；语言：zh-Hans、zh-Hant、en、ja、ko、fr（每个地区只有矩阵里列出的语言）。
+
+重新生成（无第三方依赖，只需 Python 3；脚本不认识的 Markdown 写法或多出 / 缺少文件会直接报错）：
+
+```bash
+python3 tools/build_terms.py ../PersonalAssistant/doc/功能/使用条款/条款原文
+```
+
+版本号 / 生效日期写在 `tools/build_terms.py` 顶部的 `VERSION`、`EFFECTIVE` 与 `UI` 里各语言的 `date`；新增地区或语言时同步改 `REGIONS`、`BINDING`、`REGION_NAMES`。生成的 HTML 与隐私政策页一样单文件、零外联；隐私政策七页页脚有「使用条款」链接指向 `terms/`。
 
 ## 两处部署
 
@@ -42,8 +61,8 @@ iOS App「昨日书」（Yesterbook）的隐私政策网页，纯静态、零外
 ./deploy-bt.sh             # 同步到服务器
 ```
 
-脚本用 rsync 只传 `index.html` 与 `privacy/`，不删服务器上的其它文件（宝塔的 `.user.ini`、SSL 验证目录等），传完把属主改为 `www`。
+脚本用 rsync 只传 `index.html`、`privacy/` 与 `terms/`，不删服务器上的其它文件（宝塔的 `.user.ini`、SSL 验证目录等），传完把属主改为 `www`。
 
 ### 更新流程
 
-改简体中文原文 → 同步改其余六种语言 → 改页首「最近更新」日期 → `git push`（GitHub Pages）+ `./deploy-bt.sh`（宝塔）→ 两处各打开一次确认。
+改简体中文原文 → 同步改其余六种语言 → 改页首「最近更新」日期（条款则先改主仓库原文再 `tools/build_terms.py` 重新生成）→ `git push`（GitHub Pages）+ `./deploy-bt.sh`（宝塔）→ 两处各打开一次确认。

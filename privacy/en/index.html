@@ -223,6 +223,8 @@
     <li>You can turn off sync for this device at any time in Me &amp; Settings › Data › Multi-device sync, or delete all data in iCloud in Me &amp; Settings › Data.</li>
   </ul>
 
+  <p><b>Records from Health are not backed up or synced</b>: sleep, workouts, daily health snapshots, menstrual cycle and mood imported from Health, and the check-ins that workouts record automatically, stay on this device only as long as you haven’t edited them in the App—they are not included in iCloud backups, multi-device sync, or the backup file you save with “save a backup file”. After you switch devices or restore a backup, they are read back from Health. Records you have edited in the App, and ones you added by hand, are backed up and synced as usual; exports to JSON / CSV / Markdown still include all of them. Decisions you make about such a record (marking it private, deleting it) are backed up and synced as usual as small records that contain no health values.</p>
+
   <h3>2. Shared ledgers (only when you create or join one)</h3>
   <p>A shared ledger syncs between the members you invite through Apple iCloud (CloudKit sharing). Every record—bills, settlements, shared savings jars and checklists, shared assets, and each member’s name and avatar in that ledger—is stored whole in CloudKit encrypted fields, <b>end-to-end encrypted so Apple cannot read it</b>; the key is distributed to members by the system along with the share. Bill photos, voice receipts and savings-jar photos also sync encrypted. Only the record type and a randomly generated record ID are in plain text. Your journal, personal ledgers and private content never enter a shared ledger.</p>
   <p>Shared assets (shared accounts and their transactions, shared loans and so on) are kept in a separate encrypted area and sent only to the members you allow to see them. When a member uses a photo as an avatar, the photo is first scaled down on the device and stripped of location and all other metadata. After a member leaves or is removed, data already downloaded to their device cannot be taken back.</p>
@@ -279,7 +281,7 @@
       <tr><td>Photos (limited access preferred)</td><td>Choosing photos to save to a journal or as receipts</td><td>Only the photos you select are read</td></tr>
       <tr><td>Face ID / Touch ID</td><td>Unlocking private content</td><td>Verification is done by the system; the App cannot get your biometric data</td></tr>
       <tr><td>Location (While Using the App)</td><td>Attaching weather and place when logging, showing weather, checking in at your current location and finding nearby places</td><td>See section 4, item 3</td></tr>
-      <tr><td>Health (read-only)</td><td>Syncing sleep, workouts, steps (and menstrual cycle and mood, if you turn them on separately) into your journal</td><td>Authorized by category; stored only on the device and in your encrypted backups; <b>never written to Health</b>; not sent to cloud AI by default</td></tr>
+      <tr><td>Health (read-only)</td><td>Syncing sleep, workouts, steps (and menstrual cycle and mood, if you turn them on separately) into your journal</td><td>Authorized by category; records imported from Health that you haven’t edited stay on this device only—not in iCloud backups, multi-device sync, or backup files—and are read back from Health after you switch devices or restore a backup (see section 4, item 1); <b>never written to Health</b>; not sent to cloud AI by default</td></tr>
       <tr><td>Notifications, Alarms</td><td>Repayment reminders, budget alerts, note reminders, check-in reminders</td><td>Scheduled on the device; reminders for private items do not show names</td></tr>
       <tr><td>iCloud</td><td>Encrypted backup and sync, shared ledgers</td><td>See section 4, items 1 and 2</td></tr>
       <tr><td>Files</td><td>Importing bills (CSV / Excel)</td><td>Only the one file you select is read, parsed in memory only, and the original file is not saved</td></tr>
@@ -353,6 +355,7 @@
 
 <footer>
   <p>© 2026 Yesterbook</p>
+  <p><a href="../../terms/">Terms of Use</a></p>
   <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
 </footer>
 
