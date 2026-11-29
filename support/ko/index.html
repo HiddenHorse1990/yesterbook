@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Yesterbook · Support page (ko)
+  Contact emails = same per-language mapping as the app's Report a Problem (FeedbackMail.swift): zh-Hans / zh-Hant -> yesterbook@163.com, others -> yesterbook.2000@gmail.com; keep in sync with privacy pages section 12.
+  FAQ facts follow doc/隐私与合规.md and doc/功能/会员与收费/index.md in the main repo. Zero external requests (single-file page).
+-->
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>어제의 책 지원</title>
+<meta name="description" content="어제의 책 지원: 문의 방법과 자주 묻는 질문—데이터 저장 위치, 백업과 내보내기, 개인정보 보호 암호를 잊었을 때, 구독과 환불, AI 기능, 모든 데이터 삭제.">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+  .mail { font-size: 18px; font-weight: 600; word-break: break-all; }
+  details.faq { background: var(--sunken); border-radius: 12px; padding: 4px 14px; margin: 0 0 10px; }
+  details.faq summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details.faq[open] summary { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="언어">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="./" lang="ko" hreflang="ko" aria-current="page">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">어제의 책</p>
+  <h1>지원</h1>
+  <p class="meta">최종 업데이트: 2026년 11월 29일</p>
+</header>
+
+<div class="lead">
+  <p>문제가 생겼거나 제안이 있거나 기능 사용법을 확인하고 싶다면 이메일로 문의해 주세요. 아래 자주 묻는 질문에서 바로 답을 찾으실 수도 있어요.</p>
+</div>
+
+<section id="contact">
+  <h2>문의하기</h2>
+  <p>아래 주소로 이메일을 보내 주세요:</p>
+  <p class="mail"><a href="mailto:yesterbook.2000@gmail.com">yesterbook.2000@gmail.com</a></p>
+  <p>문제를 더 빨리 파악할 수 있도록 이메일에 다음을 적어 주세요.</p>
+  <ul>
+    <li>기기 모델(예: iPhone 15)과 iOS 버전</li>
+    <li>어제의 책 버전(「나와 설정 › 정보」에서 확인할 수 있어요)</li>
+    <li>어떤 일이 있었는지, 어떻게 되길 기대했는지(재현 방법이 있으면 더 좋아요)</li>
+  </ul>
+  <p><b>일기 본문 같은 개인적인 내용은 이메일에 적지 마시고, 암호도 절대 보내지 마세요. 저희는 암호가 필요하지 않으며 요청하지도 않아요.</b></p>
+  <p class="note">앱 안의 「나와 설정 › 정보 › 개선에 참여 › 문제 신고」에서 바로 이메일을 작성할 수도 있어요. 버전, 기기 모델 같은 진단 요약(기록 내용은 포함되지 않아요)이 첨부되며, 보내기 전에 모든 내용을 확인하고 수정할 수 있어요. 최대한 빨리 답변드릴게요.</p>
+</section>
+
+<section id="faq">
+  <h2>자주 묻는 질문</h2>
+  <details class="faq"><summary>내 데이터는 어디에 저장되나요?</summary>
+  <p>기록은 암호화되어 내 기기에만 저장돼요. 저희는 서버가 없고, 계정 가입도 필요 없으며, 내용을 볼 수 없어요. 어제의 책 멤버십을 이용하면 기록이 기본적으로 암호화되어 내 iCloud에 백업되고, 여러 기기 동기화도 암호화되어 같은 Apple 계정으로 로그인한 기기 사이에서만 이루어져요. 무료 버전에서는 기록이 이 기기에만 저장돼요. 자세한 내용은 <a href="../../privacy/ko/">개인정보 처리방침</a>을 참고해 주세요.</p></details>
+  <details class="faq"><summary>백업과 내보내기는 어떻게 하나요?</summary>
+  <p>「나와 설정 › 데이터」에서 백업 파일을 저장해 두면 기기를 바꾸거나 다시 설치한 뒤 그 파일로 복원할 수 있어요. 「나와 설정 › 데이터 › 내보내기」에서는 결제 상태와 관계없이 언제든 JSON / CSV / Markdown으로 내보낼 수 있어요. 무료 버전에는 iCloud 백업이 없으니 사본을 남기려면 직접 백업 파일을 저장해 주세요. 앱을 삭제하면 기기의 데이터가 삭제되니, 삭제하기 전에 먼저 백업해 주세요.</p></details>
+  <details class="faq"><summary>개인정보 보호 암호를 잊었어요. 어떻게 하나요?</summary>
+  <p>직접 정한 개인정보 보호 암호를 잊으면 비공개 내용을 <b>복구할 수 없고</b> 저희도 도와드릴 수 없어요. 암호 없이는 누구도 열 수 없다는 점의 대가이기도 해요. 잠금 해제 화면에서 「개인정보 보호 암호를 잊으셨나요?」를 눌러 새 암호를 설정할 수 있어요. 이전 비공개 내용은 삭제되지 않고 이전 암호로 암호화된 채 남아 있으며, 나중에 기억나면 「나와 설정 › 개인정보 보호」에서 되찾을 수 있어요.</p></details>
+  <details class="faq"><summary>구매 복원과 구독 관리·해지는 어떻게 하나요?</summary>
+  <p>앱 안의 멤버십 화면에서 「구입 항목 복원」을 누르면 내 Apple 계정으로 구매한 내역을 복원할 수 있어요. 구독은 Apple에서 관리해요. iOS 「설정 › Apple 계정 › 구독」에서 확인, 변경, 해지할 수 있어요. 해지한 뒤에도 현재 구독 기간이 끝날 때까지는 계속 쓸 수 있고, 기록은 삭제되지 않아요.</p></details>
+  <details class="faq"><summary>환불받을 수 있나요?</summary>
+  <p>앱 내 구입의 결제와 환불은 Apple에서 처리하며, 저희가 직접 환불해 드릴 수는 없어요. Apple의 「<a href="https://reportaproblem.apple.com/" rel="noopener">문제 신고</a>」 페이지에서 요청하거나 Apple 지원에 문의해 주세요.</p></details>
+  <details class="faq"><summary>AI 기능은 어떤 모델을 사용하나요?</summary>
+  <p>Apple Intelligence를 지원하는 기기에서는 기기 안의 모델을 먼저 사용하며, 내용이 기기 밖으로 나가지 않아요. 「나와 설정 › AI › 모델 서비스」에 직접 마련한 모델 서비스의 API 키를 입력한 경우에만, 기능에 필요한 내용이 내가 고른 서비스로 바로 전송돼요. 비공개 내용은 어떤 모델 서비스에도 전송되지 않아요. 중국 본토에서는 생성형 AI 기능을 제공하지 않아요. AI 기능은 완전히 끌 수 있어요.</p></details>
+  <details class="faq"><summary>계정을 만들어야 하나요?</summary>
+  <p>아니요. 어제의 책에는 계정이 없어서 바로 사용하실 수 있어요.</p></details>
+  <details class="faq"><summary>모든 데이터를 삭제하려면 어떻게 하나요?</summary>
+  <p>「나와 설정 › 데이터 › 데이터 지우기」에서 기간별 또는 전체를 지울 수 있어요. 기록 한 건을 삭제하면 30일 동안 「나와 설정 › 데이터 › 최근 삭제된 항목」에서 되살릴 수 있고, 바로 완전히 삭제할 수도 있어요. 앱을 삭제하면 기기의 데이터가 삭제돼요. iCloud 백업을 켠 적이 있다면 클라우드의 암호화된 백업은 「파일」 앱이나 iOS 「설정 › Apple 계정 › iCloud」에서 삭제할 수 있어요.</p></details>
+</section>
+
+<section id="links">
+  <h2>관련 문서</h2>
+  <ul>
+    <li><a href="../../privacy/ko/">개인정보 처리방침</a></li>
+    <li><a href="../../terms/">이용약관</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2026 어제의 책</p>
+  <p><a href="../../privacy/ko/">개인정보 처리방침</a> · <a href="../../terms/">이용약관</a></p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
+</footer>
+
+</div>
+</body>
+</html>

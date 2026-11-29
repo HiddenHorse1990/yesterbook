@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Yesterbook · Support page (en)
+  Contact emails = same per-language mapping as the app's Report a Problem (FeedbackMail.swift): zh-Hans / zh-Hant -> yesterbook@163.com, others -> yesterbook.2000@gmail.com; keep in sync with privacy pages section 12.
+  FAQ facts follow doc/隐私与合规.md and doc/功能/会员与收费/index.md in the main repo. Zero external requests (single-file page).
+-->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Yesterbook Support</title>
+<meta name="description" content="Yesterbook support: how to contact us and answers to common questions—where your data lives, backup and export, a forgotten privacy passcode, subscriptions and refunds, AI features, and deleting all data.">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+  .mail { font-size: 18px; font-weight: 600; word-break: break-all; }
+  details.faq { background: var(--sunken); border-radius: 12px; padding: 4px 14px; margin: 0 0 10px; }
+  details.faq summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details.faq[open] summary { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="Language">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="./" lang="en" hreflang="en" aria-current="page">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="../fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Yesterbook</p>
+  <h1>Support</h1>
+  <p class="meta">Last updated: November 29, 2026</p>
+</header>
+
+<div class="lead">
+  <p>Having trouble, have a suggestion, or want to check how something works? Email us. The answers below may also save you the wait.</p>
+</div>
+
+<section id="contact">
+  <h2>Contact us</h2>
+  <p>Email us at:</p>
+  <p class="mail"><a href="mailto:yesterbook.2000@gmail.com">yesterbook.2000@gmail.com</a></p>
+  <p>To help us find the problem faster, please include:</p>
+  <ul>
+    <li>Your device model (for example iPhone 15) and iOS version;</li>
+    <li>The Yesterbook version (see Me &amp; Settings › About);</li>
+    <li>What happened and what you expected, ideally with the steps to reproduce it.</li>
+  </ul>
+  <p><b>Please don’t put private content such as journal text in your email, and never send any passwords—we don’t need them and will never ask for them.</b></p>
+  <p class="note">You can also tap “Report a Problem” in Me &amp; Settings › About › Help Improve to start an email from the app. It adds a diagnostic summary (versions, device model—no record content), and you can see and edit everything before sending. We’ll reply as soon as we can.</p>
+</section>
+
+<section id="faq">
+  <h2>Frequently asked questions</h2>
+  <details class="faq"><summary>Where is my data stored?</summary>
+  <p>Your records are stored encrypted on your own device. We have no servers, no accounts, and can’t see any of your content. With Yesterbook Membership, your records are backed up, encrypted, to your own iCloud by default, and multi-device sync is encrypted too and works only between devices signed in to the same Apple Account. On the free version your records live only on this device. See the <a href="../../privacy/en/">Privacy Policy</a> for details.</p></details>
+  <details class="faq"><summary>How do I back up or export my data?</summary>
+  <p>In Me &amp; Settings › Data you can save a backup file and restore from it on a new device or after reinstalling. You can also export to JSON / CSV / Markdown any time in Me &amp; Settings › Data › Export, regardless of payment status. The free version has no iCloud backup, so save a backup file yourself if you want a copy; deleting the app destroys the data on the device, so back up first.</p></details>
+  <details class="faq"><summary>I forgot my privacy passcode. What can I do?</summary>
+  <p>If you chose a custom privacy passcode, forgetting it means your private content <b>cannot be recovered</b>, and we can’t help—that is the price of content nobody can open without the passcode. You can tap “Forgot privacy passcode?” on the unlock panel to set a new one. Your old private content isn’t deleted; it stays encrypted under the old passcode, and if you remember it later you can bring it back in Me &amp; Settings › Privacy.</p></details>
+  <details class="faq"><summary>How do I restore purchases, or manage or cancel my subscription?</summary>
+  <p>On the membership screen in the app, tap “Restore Purchases” to restore purchases tied to your Apple Account. Subscriptions are managed by Apple: open iOS Settings › Apple Account › Subscriptions to view, change or cancel. After you cancel, you can keep using membership until the current period ends, and your records are not deleted.</p></details>
+  <details class="faq"><summary>Can I get a refund?</summary>
+  <p>Payments and refunds for in-app purchases are handled by Apple, and we can’t issue refunds ourselves. Please request one through Apple’s <a href="https://reportaproblem.apple.com/" rel="noopener">Report a Problem</a> page or contact Apple Support.</p></details>
+  <details class="faq"><summary>What do the AI features use?</summary>
+  <p>On devices that support Apple Intelligence, the on-device model is used first and your content doesn’t leave the device. You can also enter your own model provider’s API key in Me &amp; Settings › AI › Model Provider; only then is the content a feature needs sent directly to the provider you chose. Private content is never sent to any model provider. Generative AI features are not offered in mainland China. AI features can be turned off entirely.</p></details>
+  <details class="faq"><summary>Do I need to create an account?</summary>
+  <p>No. Yesterbook has no accounts; just open it and start.</p></details>
+  <details class="faq"><summary>How do I delete all my data?</summary>
+  <p>Use Me &amp; Settings › Data › Erase data to erase by time range or everything. A single deleted record can be recovered for 30 days in Me &amp; Settings › Data › Recently Deleted, or erased for good right away. Deleting the app destroys the data on the device; if you ever turned on iCloud backup, you can delete the encrypted cloud backup in the Files app or in iOS Settings › Apple Account › iCloud.</p></details>
+</section>
+
+<section id="links">
+  <h2>Related documents</h2>
+  <ul>
+    <li><a href="../../privacy/en/">Privacy Policy</a></li>
+    <li><a href="../../terms/">Terms of Use</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2026 Yesterbook</p>
+  <p><a href="../../privacy/en/">Privacy Policy</a> · <a href="../../terms/">Terms of Use</a></p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
+</footer>
+
+</div>
+</body>
+</html>

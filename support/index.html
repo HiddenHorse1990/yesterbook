@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Yesterbook · Support page (zh-Hans)
+  Contact emails = same per-language mapping as the app's Report a Problem (FeedbackMail.swift): zh-Hans / zh-Hant -> yesterbook@163.com, others -> yesterbook.2000@gmail.com; keep in sync with privacy pages section 12.
+  FAQ facts follow doc/隐私与合规.md and doc/功能/会员与收费/index.md in the main repo. Zero external requests (single-file page).
+-->
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>昨日书 · 技术支持</title>
+<meta name="description" content="昨日书技术支持：联系方式与常见问题——数据存在哪里、备份与导出、忘记隐私密码、订阅与退款、AI 功能、删除全部数据。">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+  .mail { font-size: 18px; font-weight: 600; word-break: break-all; }
+  details.faq { background: var(--sunken); border-radius: 12px; padding: 4px 14px; margin: 0 0 10px; }
+  details.faq summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details.faq[open] summary { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="语言">
+  <a href="./" lang="zh-Hans" hreflang="zh-Hans" aria-current="page">简体中文</a>
+  <a href="zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="en/" lang="en" hreflang="en">English</a>
+  <a href="ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="fr/" lang="fr" hreflang="fr">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">昨日书</p>
+  <h1>技术支持</h1>
+  <p class="meta">最近更新：2026 年 11 月 29 日</p>
+</header>
+
+<div class="lead">
+  <p>遇到问题、有建议，或想确认某项功能怎么用，都可以写邮件给我们。下面也整理了一些常见问题，可能当场就能解决。</p>
+</div>
+
+<section id="contact">
+  <h2>联系我们</h2>
+  <p>请发邮件到：</p>
+  <p class="mail"><a href="mailto:yesterbook@163.com">yesterbook@163.com</a></p>
+  <p>为了更快定位问题，邮件里请写明：</p>
+  <ul>
+    <li>设备型号（例如 iPhone 15）与 iOS 版本；</li>
+    <li>昨日书的版本号（在「我与设置 › 关于」里能看到）；</li>
+    <li>发生了什么、你原本期待什么，最好附上复现步骤。</li>
+  </ul>
+  <p><b>请不要在邮件里写日记正文等私人内容，也不要发送任何密码——我们不需要，也不会向你索要。</b></p>
+  <p class="note">也可以在 App 内「我与设置 › 关于 › 参与改进 › 反馈问题」一键写邮件，App 会带上版本、机型等诊断摘要（不含任何记录内容），发送前你可以查看和修改全部内容。我们会尽快回复。</p>
+</section>
+
+<section id="faq">
+  <h2>常见问题</h2>
+  <details class="faq"><summary>我的数据存在哪里？</summary>
+  <p>你的记录加密保存在你自己的设备上。我们没有服务器、不需要注册账号，也看不到你的任何内容。开通昨日书会员后，记录默认加密备份到你自己的 iCloud，多设备同步同样加密，只在登录同一 Apple 账户的设备之间进行；免费版的记录只存在这台设备上。详见<a href="../privacy/">隐私政策</a>。</p></details>
+  <details class="faq"><summary>怎样备份和导出数据？</summary>
+  <p>在「我与设置 › 数据」里可以存一份备份文件，换设备或重装后用它恢复；也可以在「我与设置 › 数据 › 导出」随时导出为 JSON / CSV / Markdown，导出不受付费状态限制。免费版没有 iCloud 备份，想留一份请自己存备份文件；卸载 App 会销毁本机数据，卸载前请先备份。</p></details>
+  <details class="faq"><summary>忘记了隐私密码怎么办？</summary>
+  <p>如果你设置的是自定义隐私密码，忘记它就意味着私密内容<b>无法恢复</b>，我们也无法帮你找回——这正是它「没有密码谁都打不开」的代价。你可以在解锁面板点「忘记隐私密码？」重设一个新密码，但旧的私密内容不会被删除，仍用旧密码加密保存，想起旧密码后可以在「我与设置 › 隐私」里找回。</p></details>
+  <details class="faq"><summary>怎样恢复购买、管理或取消订阅？</summary>
+  <p>在 App 内的会员页面点「恢复购买」，即可恢复你的 Apple 账户已有的购买。订阅由 Apple 管理：打开 iOS「设置 › Apple 账户 › 订阅」即可查看、更改或取消。取消后，当期到期前仍可使用；你的记录不会被删除。</p></details>
+  <details class="faq"><summary>可以退款吗？</summary>
+  <p>App 内购买的付款与退款由 Apple 处理，我们无法直接退款。请通过 Apple 的「<a href="https://reportaproblem.apple.com/" rel="noopener">报告问题</a>」页面申请退款，或联系 Apple 支持。</p></details>
+  <details class="faq"><summary>AI 功能用的是什么模型？</summary>
+  <p>在支持 Apple Intelligence 的设备上，优先使用设备端模型，内容不会离开你的设备。你也可以在「我与设置 › AI › 模型服务」中填入自己的模型服务密钥，之后才会把对应功能所需的内容直接发给你选择的服务商。私密内容永远不会发给任何模型服务。目前中国大陆地区不提供生成式 AI 功能。AI 功能可以完全关闭。</p></details>
+  <details class="faq"><summary>需要注册账号吗？</summary>
+  <p>不需要。昨日书没有账号体系，直接使用即可。</p></details>
+  <details class="faq"><summary>怎样删除我的全部数据？</summary>
+  <p>在「我与设置 › 数据 › 清除数据」可以按时间范围或全部清除。删除单条记录后，30 天内可在「我与设置 › 数据 › 最近删除」找回，也可以立即彻底删除。卸载 App 会销毁本机数据；如果开启过 iCloud 备份，云端的加密备份可在「文件」App 或 iOS「设置 › Apple 账户 › iCloud」中删除。</p></details>
+</section>
+
+<section id="links">
+  <h2>相关文档</h2>
+  <ul>
+    <li><a href="../privacy/">隐私政策</a></li>
+    <li><a href="../terms/">使用条款</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2026 昨日书</p>
+  <p><a href="../privacy/">隐私政策</a> · <a href="../terms/">使用条款</a></p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
+</footer>
+
+</div>
+</body>
+</html>

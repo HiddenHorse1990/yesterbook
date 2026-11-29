@@ -33,6 +33,10 @@ python3 tools/build_terms.py ../PersonalAssistant/doc/功能/使用条款/条款
 
 版本号 / 生效日期写在 `tools/build_terms.py` 顶部的 `VERSION`、`EFFECTIVE` 与 `UI` 里各语言的 `date`；新增地区或语言时同步改 `REGIONS`、`BINDING`、`REGION_NAMES`。生成的 HTML 与隐私政策页一样单文件、零外联；隐私政策七页页脚有「使用条款」链接指向 `terms/`。
 
+## 技术支持（support/）
+
+App Store Connect 要求的 Support URL。七种语言，路径与隐私政策对应：`support/`（简体中文）、`support/zh-Hant/`、`support/en/`、`support/ja/`、`support/ko/`、`support/de/`、`support/fr/`。内容：联系方式（邮箱与隐私政策页一致、与 App「反馈问题」按界面语言取的收件地址一致：简体 / 繁体 → `yesterbook@163.com`，其余 → `yesterbook.2000@gmail.com`；来源主仓库 `FeedbackMail.swift`）、常见问题、隐私政策与使用条款链接。FAQ 口径来自主仓库 `doc/隐私与合规.md` 与 `doc/功能/会员与收费/index.md`；改联系邮箱时隐私政策 §12、App 与本页同改。
+
 ## 两处部署
 
 同一份文件部署到两个地方：
@@ -61,7 +65,7 @@ python3 tools/build_terms.py ../PersonalAssistant/doc/功能/使用条款/条款
 ./deploy-bt.sh             # 同步到服务器
 ```
 
-脚本用 rsync 只传 `index.html`、`privacy/` 与 `terms/`，不删服务器上的其它文件（宝塔的 `.user.ini`、SSL 验证目录等），传完把属主改为 `www`。
+脚本用 rsync 只传 `index.html`、`privacy/`、`terms/` 与 `support/`，不删服务器上的其它文件（宝塔的 `.user.ini`、SSL 验证目录等），传完把属主改为 `www`。
 
 ### 更新流程
 

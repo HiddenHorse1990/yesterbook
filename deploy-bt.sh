@@ -17,7 +17,7 @@ source .deploy.env
 : "${BT_PATH:?.deploy.env 里要填 BT_PATH（网站根目录，如 /www/wwwroot/example.com）}"
 : "${BT_PORT:=22}"
 
-if grep -rq '{{' index.html privacy terms; then
+if grep -rq '{{' index.html privacy terms support; then
   echo "页面里还有未替换的 {{…}} 占位，先填好再部署" >&2
   exit 1
 fi
@@ -28,10 +28,10 @@ DRY=()
 # 只同步页面文件；不加 --delete，避免误删宝塔生成的 .user.ini / .well-known（SSL 验证）等。
 rsync -avz ${DRY[@]+"${DRY[@]}"} -e "ssh -p ${BT_PORT}" \
   --exclude '.*' \
-  index.html privacy terms \
+  index.html privacy terms support \
   "${BT_USER}@${BT_HOST}:${BT_PATH}/"
 
 if [[ ${#DRY[@]} -eq 0 ]]; then
-  ssh -p "${BT_PORT}" "${BT_USER}@${BT_HOST}" "chown -R www:www '${BT_PATH}/privacy' '${BT_PATH}/terms' '${BT_PATH}/index.html' && find '${BT_PATH}/privacy' '${BT_PATH}/terms' -type d -exec chmod 755 {} + && find '${BT_PATH}/privacy' '${BT_PATH}/terms' '${BT_PATH}/index.html' -type f -exec chmod 644 {} +"
+  ssh -p "${BT_PORT}" "${BT_USER}@${BT_HOST}" "chown -R www:www '${BT_PATH}/privacy' '${BT_PATH}/terms' '${BT_PATH}/support' '${BT_PATH}/index.html' && find '${BT_PATH}/privacy' '${BT_PATH}/terms' '${BT_PATH}/support' -type d -exec chmod 755 {} + && find '${BT_PATH}/privacy' '${BT_PATH}/terms' '${BT_PATH}/support' '${BT_PATH}/index.html' -type f -exec chmod 644 {} +"
   echo "已同步到 ${BT_HOST}:${BT_PATH}"
 fi

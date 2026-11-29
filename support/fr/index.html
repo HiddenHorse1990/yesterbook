@@ -1,0 +1,205 @@
+<!doctype html>
+<!--
+  Yesterbook · Support page (fr)
+  Contact emails = same per-language mapping as the app's Report a Problem (FeedbackMail.swift): zh-Hans / zh-Hant -> yesterbook@163.com, others -> yesterbook.2000@gmail.com; keep in sync with privacy pages section 12.
+  FAQ facts follow doc/隐私与合规.md and doc/功能/会员与收费/index.md in the main repo. Zero external requests (single-file page).
+-->
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta name="robots" content="index, follow">
+<title>Assistance Yesterbook</title>
+<meta name="description" content="Assistance Yesterbook : nous contacter et réponses aux questions fréquentes — où sont vos données, sauvegarde et export, code de confidentialité oublié, abonnements et remboursements, fonctions d’IA, suppression de toutes les données.">
+<style>
+  :root {
+    --accent: #3D52C4;
+    --on-accent: #FFFFFF;
+    --brand-soft: #E9ECFB;
+    --canvas: #F2F3F7;
+    --surface: #FFFFFF;
+    --sunken: #E9EBF1;
+    --text: #15171F;
+    --text-2: #555A6B;
+    --line: #DCDFE8;
+    --income: #0F7560;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --accent: #9AA6FF;
+      --on-accent: #0E1233;
+      --brand-soft: #1E2340;
+      --canvas: #0C0D11;
+      --surface: #16181E;
+      --sunken: #20232B;
+      --text: #ECEDF2;
+      --text-2: #A3A7B5;
+      --line: #2A2D36;
+      --income: #45C9A0;
+    }
+  }
+  :root[data-theme="dark"] {
+    --accent: #9AA6FF;
+    --on-accent: #0E1233;
+    --brand-soft: #1E2340;
+    --canvas: #0C0D11;
+    --surface: #16181E;
+    --sunken: #20232B;
+    --text: #ECEDF2;
+    --text-2: #A3A7B5;
+    --line: #2A2D36;
+    --income: #45C9A0;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--canvas);
+    color: var(--text);
+    font: 16px/1.75 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", "Noto Sans CJK SC", sans-serif;
+  }
+  a { color: var(--accent); text-underline-offset: 3px; }
+  .wrap { max-width: 760px; margin: 0 auto; padding: 40px 16px 64px; }
+  header.top { margin-bottom: 28px; }
+  nav.lang { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 20px; font-size: 14px; }
+  nav.lang a { display: inline-block; padding: 6px 12px; border-radius: 999px; background: var(--surface); border: 1px solid var(--line); color: var(--text); text-decoration: none; min-height: 32px; }
+  nav.lang a[aria-current="page"] { background: var(--accent); border-color: var(--accent); color: var(--on-accent); font-weight: 600; }
+  .eyebrow { color: var(--accent); font-weight: 600; font-size: 14px; letter-spacing: .08em; margin: 0 0 6px; }
+  h1 { font-size: 32px; line-height: 1.3; margin: 0 0 10px; letter-spacing: -.01em; }
+  .meta { color: var(--text-2); font-size: 14px; margin: 0; }
+  .lead {
+    background: var(--brand-soft);
+    border-radius: 16px;
+    padding: 20px 22px;
+    margin: 0 0 28px;
+    font-size: 17px;
+  }
+  .lead p { margin: 0; }
+  .lead p + p { margin-top: 8px; }
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 22px;
+    margin-bottom: 28px;
+  }
+  nav.toc h2 { font-size: 15px; margin: 0 0 6px; color: var(--text-2); font-weight: 600; }
+  nav.toc ol { margin: 0; padding-left: 1.4em; columns: 2; column-gap: 28px; }
+  nav.toc li { break-inside: avoid; font-size: 15px; }
+  section {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 22px 22px 12px;
+    margin-bottom: 16px;
+    scroll-margin-top: 16px;
+  }
+  h2 { font-size: 21px; line-height: 1.4; margin: 0 0 12px; }
+  h3 { font-size: 17px; margin: 18px 0 6px; }
+  p, ul, ol { margin: 0 0 12px; }
+  ul, ol { padding-left: 1.3em; }
+  li + li { margin-top: 4px; }
+  .promises { list-style: none; padding: 0; display: grid; gap: 10px; }
+  .promises li { background: var(--sunken); border-radius: 12px; padding: 12px 14px; margin: 0; }
+  .promises b { display: block; }
+  .promises span { color: var(--text-2); font-size: 15px; }
+  .table-wrap { overflow-x: auto; margin: 0 0 12px; }
+  table { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+  th, td { text-align: left; vertical-align: top; padding: 9px 10px; border-bottom: 1px solid var(--line); }
+  th { color: var(--text-2); font-weight: 600; font-size: 14px; white-space: nowrap; }
+  .note { color: var(--text-2); font-size: 14px; }
+  .ok { color: var(--income); font-weight: 600; }
+  footer { color: var(--text-2); font-size: 14px; text-align: center; margin-top: 32px; }
+  footer p { margin: 4px 0; }
+  footer a { color: var(--text-2); }
+  @media (max-width: 560px) {
+    .wrap { padding-top: 28px; }
+    h1 { font-size: 27px; }
+    nav.toc ol { columns: 1; }
+    section, .lead, nav.toc { padding-left: 16px; padding-right: 16px; }
+  }
+  @media print {
+    body { background: #fff; color: #000; }
+    section, nav.toc, .lead { border: none; background: none; }
+  }
+  .mail { font-size: 18px; font-weight: 600; word-break: break-all; }
+  details.faq { background: var(--sunken); border-radius: 12px; padding: 4px 14px; margin: 0 0 10px; }
+  details.faq summary { cursor: pointer; font-weight: 600; padding: 8px 0; }
+  details.faq[open] summary { margin-bottom: 4px; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<nav class="lang" aria-label="Langue">
+  <a href="../" lang="zh-Hans" hreflang="zh-Hans">简体中文</a>
+  <a href="../zh-Hant/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+  <a href="../en/" lang="en" hreflang="en">English</a>
+  <a href="../ja/" lang="ja" hreflang="ja">日本語</a>
+  <a href="../ko/" lang="ko" hreflang="ko">한국어</a>
+  <a href="../de/" lang="de" hreflang="de">Deutsch</a>
+  <a href="./" lang="fr" hreflang="fr" aria-current="page">Français</a>
+</nav>
+
+<header class="top">
+  <p class="eyebrow">Yesterbook</p>
+  <h1>Assistance</h1>
+  <p class="meta">Dernière mise à jour : 29 novembre 2026</p>
+</header>
+
+<div class="lead">
+  <p>Un problème, une suggestion, une question sur le fonctionnement d’une fonction ? Écrivez-nous. Les réponses ci-dessous vous éviteront peut-être même d’attendre.</p>
+</div>
+
+<section id="contact">
+  <h2>Nous contacter</h2>
+  <p>Écrivez-nous à :</p>
+  <p class="mail"><a href="mailto:yesterbook.2000@gmail.com">yesterbook.2000@gmail.com</a></p>
+  <p>Pour nous aider à cerner le problème plus vite, indiquez dans votre e-mail :</p>
+  <ul>
+    <li>le modèle de votre appareil (par ex. iPhone 15) et la version d’iOS ;</li>
+    <li>la version de Yesterbook (visible dans « Moi et réglages › À propos ») ;</li>
+    <li>ce qui s’est passé et ce que vous attendiez, idéalement avec les étapes pour reproduire le problème.</li>
+  </ul>
+  <p><b>N’écrivez pas de contenu privé, comme le texte de votre journal, dans l’e-mail, et n’envoyez jamais de mot de passe : nous n’en avons pas besoin et n’en demanderons jamais.</b></p>
+  <p class="note">Vous pouvez aussi écrire depuis l’app via « Moi et réglages › À propos › Contribuer › Signaler un problème ». L’app joint un résumé de diagnostic (versions, modèle de l’appareil — aucun contenu de vos entrées), et vous pouvez tout consulter et modifier avant l’envoi. Nous répondons dès que possible.</p>
+</section>
+
+<section id="faq">
+  <h2>Questions fréquentes</h2>
+  <details class="faq"><summary>Où sont stockées mes données ?</summary>
+  <p>Vos entrées sont stockées chiffrées sur votre propre appareil. Nous n’avons pas de serveurs, aucun compte n’est nécessaire et nous ne voyons aucun de vos contenus. Avec l’abonnement Yesterbook, vos entrées sont par défaut sauvegardées chiffrées dans votre propre iCloud, et la synchronisation multi-appareil est elle aussi chiffrée et ne fonctionne qu’entre les appareils connectés au même compte Apple. Avec la version gratuite, vos entrées ne sont stockées que sur cet appareil. Voir la <a href="../../privacy/fr/">politique de confidentialité</a>.</p></details>
+  <details class="faq"><summary>Comment sauvegarder ou exporter mes données ?</summary>
+  <p>Dans « Moi et réglages › Données », vous pouvez enregistrer un fichier de sauvegarde et le restaurer sur un nouvel appareil ou après une réinstallation. Vous pouvez aussi exporter à tout moment en JSON / CSV / Markdown via « Moi et réglages › Données › Exporter », quel que soit votre statut de paiement. La version gratuite n’a pas de sauvegarde iCloud : pour garder une copie, enregistrez vous-même un fichier de sauvegarde. Supprimer l’app détruit les données de l’appareil, pensez donc à sauvegarder avant.</p></details>
+  <details class="faq"><summary>J’ai oublié mon code de confidentialité. Que faire ?</summary>
+  <p>Si vous avez choisi un code personnalisé, l’oublier signifie que le contenu privé est <b>irrécupérable</b>, et nous ne pouvons pas vous aider : c’est le prix d’un contenu que personne ne peut ouvrir sans le code. Sur le panneau de déverrouillage, « Code de confidentialité oublié ? » permet d’en définir un nouveau. L’ancien contenu privé n’est pas supprimé : il reste chiffré avec l’ancien code, et si vous vous en souvenez plus tard, vous pouvez le récupérer dans « Moi et réglages › Confidentialité ».</p></details>
+  <details class="faq"><summary>Comment restaurer mes achats, gérer ou résilier mon abonnement ?</summary>
+  <p>Sur l’écran d’abonnement de l’app, touchez « Restaurer les achats » pour retrouver les achats liés à votre compte Apple. Les abonnements sont gérés par Apple : ouvrez Réglages › Compte Apple › Abonnements sur iOS pour les consulter, les modifier ou les résilier. Après résiliation, vous gardez l’accès jusqu’à la fin de la période en cours, et vos entrées ne sont pas supprimées.</p></details>
+  <details class="faq"><summary>Puis-je être remboursé(e) ?</summary>
+  <p>Les paiements et remboursements des achats intégrés sont gérés par Apple ; nous ne pouvons pas rembourser nous-mêmes. Faites votre demande via la page <a href="https://reportaproblem.apple.com/" rel="noopener">« Signaler un problème »</a> d’Apple ou contactez l’assistance Apple.</p></details>
+  <details class="faq"><summary>Quels modèles utilisent les fonctions d’IA ?</summary>
+  <p>Sur les appareils compatibles Apple Intelligence, le modèle sur l’appareil est utilisé en priorité et votre contenu ne quitte pas l’appareil. Vous pouvez aussi saisir la clé d’API de votre propre fournisseur de modèle dans « Moi et réglages › IA › Fournisseur de modèle » ; c’est seulement alors que le contenu nécessaire à une fonction est envoyé directement au fournisseur choisi. Le contenu privé n’est jamais envoyé à un fournisseur de modèle. Les fonctions d’IA générative ne sont pas proposées en Chine continentale. Les fonctions d’IA peuvent être entièrement désactivées.</p></details>
+  <details class="faq"><summary>Dois-je créer un compte ?</summary>
+  <p>Non. Yesterbook n’a pas de comptes : ouvrez l’app et commencez.</p></details>
+  <details class="faq"><summary>Comment supprimer toutes mes données ?</summary>
+  <p>Via « Moi et réglages › Données › Effacer les données », vous pouvez effacer par période ou en totalité. Une entrée supprimée est récupérable pendant 30 jours dans « Moi et réglages › Données › Récemment supprimés », ou peut être effacée définitivement tout de suite. Supprimer l’app détruit les données de l’appareil ; si vous avez déjà activé la sauvegarde iCloud, vous pouvez supprimer la sauvegarde chiffrée dans l’app Fichiers ou dans Réglages › Compte Apple › iCloud.</p></details>
+</section>
+
+<section id="links">
+  <h2>Documents associés</h2>
+  <ul>
+    <li><a href="../../privacy/fr/">Politique de confidentialité</a></li>
+    <li><a href="../../terms/">Conditions d’utilisation</a></li>
+  </ul>
+</section>
+
+<footer>
+  <p>© 2026 Yesterbook</p>
+  <p><a href="../../privacy/fr/">Politique de confidentialité</a> · <a href="../../terms/">Conditions d’utilisation</a></p>
+  <p><a href="https://beian.miit.gov.cn/" rel="noopener">鲁ICP备2026064275号-1</a></p>
+</footer>
+
+</div>
+</body>
+</html>
