@@ -143,7 +143,7 @@
 <header class="top">
   <p class="eyebrow">Yesterbook</p>
   <h1>Privacy Policy</h1>
-  <p class="meta">Effective date: October 26, 2026　·　Last updated: November 30, 2026</p>
+  <p class="meta">Effective date: October 26, 2026　·　Last updated: December 1, 2026</p>
 </header>
 
 <div class="lead">
@@ -231,6 +231,8 @@
   <p>Shared assets (shared accounts and their transactions, shared loans and so on) are kept in a separate encrypted area and sent only to the members you allow to see them. When a member uses a photo as an avatar, the photo is first scaled down on the device and stripped of location and all other metadata. After a member leaves or is removed, data already downloaded to their device cannot be taken back.</p>
   <p><b>Same region only</b>: members’ Apple Accounts need to be in the same region as yours (what counts is the country or region of the Apple Account signed in to iCloud, not where anyone is). iCloud in mainland China is operated by GCBD (Guizhou-Cloud Big Data), so an Apple Account in mainland China can use a shared ledger only with other Apple Accounts in mainland China.</p>
   <p><b>Invitations and join requests</b>: inviting members, their requests to join, and your approval or decline pass through the App’s public database in Apple iCloud (still Apple iCloud, not our servers). It holds only three kinds of short-lived records—invitations (ledger name, creator’s name, share link, expiry time), requests (the name the person joining enters) and replies (approve or decline)—all encrypted with the invitation key, which exists only in the QR code or invitation text and is never uploaded. Only the record type, identifiers derived from the key, timestamps, and an opaque user ID assigned by iCloud (not an Apple Account, email address or phone number) are in plain text; there are no bills, amounts, member lists or journal entries. <b>As the developer, all we can see in the iCloud console is this encrypted data and these identifiers</b>; we can’t read ledger names or member names. These records are deleted once someone joins, withdraws or is declined; an invitation expires after 7 days, and you can reset it at any time. Someone who gets an invitation can only send a request; they join only after you approve each person.</p>
+  <p><b>Join notifications</b>: when someone asks to join a shared ledger you created, you get “Someone wants to join your group ledger”; when your own request to join has been handled, you get “There’s an answer to your request to join”. iCloud sends these two system notifications when a new request or reply appears in the public database, and they reach your device through the Apple Push Notification service (APNs). A push carries only a subscription ID and a randomly generated record name; your device shows the text in its own language, and it <b>contains no names, ledger names or record content</b>, so nothing is revealed even on the Lock Screen. The App asks for notification permission only the first time you send an invitation or a request; without it, these two notifications are simply not shown and joining works as usual.</p>
+  <p><b>What we declare under “App Privacy” on the App Store</b>: because the opaque user ID above is visible in the developer’s iCloud console for up to about 7 days, we take the strict view and declare it as “User ID”—used only for app functionality, not linked to your identity, and not used for tracking. All other data types are declared as not collected.</p>
 
   <h3>3. Weather and places (can be turned off in Me &amp; Settings › Logging Preferences)</h3>
   <ul>
@@ -278,12 +280,13 @@
     <thead><tr><th>Permission</th><th>Purpose</th><th>Where the data goes</th></tr></thead>
     <tbody>
       <tr><td>Microphone, Speech Recognition</td><td>Voice bookkeeping, voice journaling</td><td>Recognition is done on the device and does not use Apple’s servers; audio and text are stored only on the device</td></tr>
-      <tr><td>Camera</td><td>Photographing bill receipts and journal photos, scanning shared-ledger invitation QR codes</td><td>Images are stored only on the device; scanning is done on the device, and the viewfinder image is not saved</td></tr>
-      <tr><td>Photos (limited access preferred)</td><td>Choosing photos to save to a journal or as receipts</td><td>Only the photos you select are read</td></tr>
+      <tr><td>Camera</td><td>Photographing receipts and journal photos, scanning shared-ledger invitation QR codes</td><td>Photos are stored on the device; scanning is done on the device, and the viewfinder image is not saved; a photo you take is sent to the model provider you set up only if you allow “Send photos for recognition” and this device can’t read images itself (see section 5)</td></tr>
+      <tr><td>Photos (limited access preferred)</td><td>Choosing photos to save to a journal or to read entries from</td><td>Only the photos you select are read, and they stay on the device; recognition works the same way as with the camera</td></tr>
+      <tr><td>Photos (add only)</td><td>Saving share cards and report images to your photo library</td><td>Only writes the image you choose to save; never reads your library</td></tr>
       <tr><td>Face ID / Touch ID</td><td>Unlocking private content</td><td>Verification is done by the system; the App cannot get your biometric data</td></tr>
       <tr><td>Location (While Using the App)</td><td>Attaching weather and place when logging, showing weather, checking in at your current location and finding nearby places</td><td>See section 4, item 3</td></tr>
       <tr><td>Health (read-only)</td><td>Syncing sleep, workouts, steps (and menstrual cycle and mood, if you turn them on separately) into your journal</td><td>Authorized by category; stored only on your devices, not in iCloud backups, backup files, or multi-device sync (read again from Health on a new device or after restoring); <b>never written to Health</b>; not sent to cloud AI by default</td></tr>
-      <tr><td>Notifications, Alarms</td><td>Repayment reminders, budget alerts, note reminders, check-in reminders</td><td>Scheduled on the device; reminders for private items do not show names</td></tr>
+      <tr><td>Notifications, Alarms</td><td>Repayment reminders, budget alerts, note reminders, check-in reminders; shared-ledger join notifications</td><td>Reminders are scheduled on the device, and reminders for private items do not show names; join notifications arrive through Apple’s push service and contain no names, ledger names or record content (see section 4, item 2)</td></tr>
       <tr><td>iCloud</td><td>Encrypted backup and sync, shared ledgers</td><td>See section 4, items 1 and 2</td></tr>
       <tr><td>Files</td><td>Importing bills (CSV / Excel)</td><td>Only the one file you select is read, parsed in memory only, and the original file is not saved</td></tr>
     </tbody>
@@ -298,7 +301,8 @@
   <table>
     <thead><tr><th>Service</th><th>When used</th><th>Information it may receive</th><th>Privacy policy</th></tr></thead>
     <tbody>
-      <tr><td>Apple iCloud (iCloud Drive, Keychain, CloudKit)</td><td>iCloud backup and sync, shared ledgers (including invitations and join requests)</td><td>Encrypted backup packages and sync records (excluding data from Health); encrypted shared-ledger records; encrypted invitations and join requests with opaque identifiers</td><td rowspan="4"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
+      <tr><td>Apple iCloud (iCloud Drive, Keychain, CloudKit)</td><td>iCloud backup and sync, shared ledgers (including invitations and join requests)</td><td>Encrypted backup packages and sync records (excluding data from Health); encrypted shared-ledger records; encrypted invitations and join requests with opaque identifiers</td><td rowspan="5"><a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple Privacy Policy</a></td></tr>
+      <tr><td>Apple Push Notification service (APNs)</td><td>When someone asks to join your shared ledger, or your request to join has an answer (sent by iCloud)</td><td>A subscription ID and a random record name (no names, ledger names or record content); the device push token needed for delivery is managed by the system</td></tr>
       <tr><td>Apple Weather (WeatherKit)</td><td>Looking up weather</td><td>Location at about 1 km precision</td></tr>
       <tr><td>Apple Maps (MapKit)</td><td>Place lookup, map display, map search</td><td>Location, visible map area, the search text you enter</td></tr>
       <tr><td>App Store (StoreKit)</td><td>Ratings, tips, membership</td><td>Purchase information handled by Apple</td></tr>
@@ -307,7 +311,7 @@
     </tbody>
   </table>
   </div>
-  <p class="note">We do not sell, rent or share your personal information with any third party—in fact, we don’t hold it.</p>
+  <p class="note">We do not sell, rent or share your personal information with any third party—apart from the encrypted invitation records and opaque user IDs briefly visible in iCloud, described in section 4, item 2, we don’t hold it.</p>
 </section>
 
 <section id="security">
@@ -336,7 +340,8 @@
 
 <section id="minors">
   <h2>10. Minors</h2>
-  <p>The App is designed for adults and is <b>not directed at children under 14</b>. The App has no community or comments, and we do not collect anyone’s personal information. If you are a minor, please use the App with the company and consent of your guardian.</p>
+  <p>The App is designed for adults and is <b>not directed at children under 14</b>. The App has no community or comments, and apart from the app store age assurance below, it does not ask for or record your age. If you are a minor, please use the App with the company and consent of your guardian.</p>
+  <p><b>App store age assurance</b>: in places where the law requires app stores to verify users’ ages (for example, Texas in the United States), after you first see the privacy notice and accept the Terms of Use, the system may show Apple’s age range sharing request, asking whether to share your age range with the App. The App uses it only for the check the law requires and <b>discards it as soon as it is received</b>—it is not stored, synced, included in backups or exports, written to logs, or uploaded; the App only records on the device that the check has been done (no age information) and won’t ask again. If you decline, you can keep using the App as usual. This step does not appear in other regions.</p>
 </section>
 
 <section id="changes">

@@ -144,7 +144,7 @@
 <header class="top">
   <p class="eyebrow">Yesterbook</p>
   <h1>Datenschutzerklärung</h1>
-  <p class="meta">Gültig ab: 26. Oktober 2026　·　Zuletzt aktualisiert: 30. November 2026</p>
+  <p class="meta">Gültig ab: 26. Oktober 2026　·　Zuletzt aktualisiert: 1. Dezember 2026</p>
 </header>
 
 <div class="lead">
@@ -232,6 +232,8 @@
   <p>Gemeinsames Vermögen (gemeinsame Konten mit ihren Buchungen, gemeinsame Darlehen usw.) liegt in einem eigenen verschlüsselten Bereich und geht nur an die Mitglieder, denen du das Ansehen erlaubst. Nutzt ein Mitglied ein Foto als Profilbild, wird es zuerst auf dem Gerät verkleinert und von Standort- und allen anderen Metadaten befreit. Verlässt ein Mitglied das Kassenbuch oder wird es entfernt, lassen sich Daten, die bereits auf sein Gerät geladen wurden, nicht zurückholen.</p>
   <p><b>Nur innerhalb derselben Region</b>: Die Apple Accounts der Mitglieder müssen in derselben Region sein wie deiner (maßgeblich ist das Land bzw. die Region des Apple Accounts, der bei iCloud angemeldet ist, nicht der Aufenthaltsort). iCloud in Festlandchina wird von GCBD (Guizhou-Cloud Big Data) betrieben; ein Apple Account aus Festlandchina kann ein geteiltes Kassenbuch daher nur mit anderen Apple Accounts aus Festlandchina nutzen.</p>
   <p><b>Einladungen und Beitrittsanfragen</b>: Das Einladen von Mitgliedern, ihre Beitrittsanfragen und deine Zustimmung oder Ablehnung laufen über die öffentliche Datenbank dieser App in Apple iCloud (weiterhin Apple iCloud, nicht unsere Server). Dort liegen nur drei Arten kurzlebiger Einträge – Einladungen (Name des Kassenbuchs, Name des Erstellers, Freigabelink, Ablaufzeitpunkt), Anfragen (der Name, den die beitretende Person eingibt) und Antworten (Zustimmung oder Ablehnung) –, alle mit dem Einladungsschlüssel verschlüsselt; dieser Schlüssel steckt nur im QR-Code oder Einladungstext und wird nie hochgeladen. Im Klartext stehen nur der Eintragstyp, aus dem Schlüssel abgeleitete Kennungen, Zeitstempel und eine undurchsichtige Nutzer-ID, die iCloud vergibt (kein Apple Account, keine E-Mail-Adresse, keine Telefonnummer); Buchungen, Beträge, Mitgliederlisten oder Tagebucheinträge sind nicht enthalten. <b>Als Entwickler sehen wir in der iCloud-Konsole nur diese verschlüsselten Daten und Kennungen</b>; Namen von Kassenbüchern oder Mitgliedern können wir nicht lesen. Nach dem Beitritt, einem Rückzug oder einer Ablehnung werden diese Einträge gelöscht; eine Einladung läuft nach 7 Tagen ab, und du kannst sie jederzeit zurücksetzen. Wer eine Einladung erhält, kann nur eine Anfrage senden – beitreten kann die Person erst, wenn du jede einzeln bestätigst.</p>
+  <p><b>Beitrittsmitteilungen</b>: Möchte jemand einem geteilten Kassenbuch beitreten, das du erstellt hast, erhältst du „Jemand möchte deinem Gruppen-Kassenbuch beitreten“; wurde deine eigene Beitrittsanfrage bearbeitet, erhältst du „Deine Beitrittsanfrage wurde beantwortet“. Diese beiden Systemmitteilungen sendet iCloud, sobald in der öffentlichen Datenbank eine neue Anfrage oder Antwort erscheint; sie erreichen dein Gerät über den Apple Push Notification Service (APNs). Ein Push enthält nur eine Abonnement-Kennung und einen zufällig erzeugten Eintragsnamen; den Text zeigt dein Gerät in seiner eigenen Sprache an. Er <b>enthält keine Namen, keine Kassenbuchnamen und keine Inhalte von Einträgen</b>, sodass auch auf dem Sperrbildschirm nichts preisgegeben wird. Die App fragt nur beim ersten Senden einer Einladung oder Anfrage nach der Mitteilungsberechtigung; ohne sie werden diese beiden Mitteilungen einfach nicht angezeigt, und der Beitritt funktioniert wie gewohnt.</p>
+  <p><b>Angabe unter „App-Datenschutz“ im App Store</b>: Weil die oben genannte undurchsichtige Nutzer-ID bis zu etwa 7 Tage in der iCloud-Konsole des Entwicklers sichtbar ist, geben wir sie streng als „Benutzer-ID“ an – nur für App-Funktionen verwendet, nicht mit deiner Identität verknüpft und nicht für Tracking genutzt. Alle anderen Datentypen sind als „nicht erfasst“ angegeben.</p>
 
   <h3>3. Wetter und Standort (unter „Ich &amp; Einstellungen › Erfassungseinstellungen“ abschaltbar)</h3>
   <ul>
@@ -279,12 +281,13 @@
     <thead><tr><th>Berechtigung</th><th>Zweck</th><th>Verbleib der Daten</th></tr></thead>
     <tbody>
       <tr><td>Mikrofon, Spracherkennung</td><td>Ausgaben per Sprache buchen, Sprachtagebuch</td><td>Die Erkennung erfolgt auf dem Gerät, ohne Apple-Server; Audio und Text liegen nur auf dem Gerät</td></tr>
-      <tr><td>Kamera</td><td>Belege und Tagebuchfotos aufnehmen, QR-Code zur Einladung in ein geteiltes Kassenbuch scannen</td><td>Bilder liegen nur auf dem Gerät; das Scannen erfolgt auf dem Gerät, das Sucherbild wird nicht gespeichert</td></tr>
-      <tr><td>Fotos (vorzugsweise eingeschränkter Zugriff)</td><td>Fotos auswählen, die im Tagebuch oder bei Belegen gespeichert werden sollen</td><td>Es werden nur die von dir ausgewählten Fotos gelesen</td></tr>
+      <tr><td>Kamera</td><td>Belege und Tagebuchfotos aufnehmen, QR-Code zur Einladung in ein geteiltes Kassenbuch scannen</td><td>Fotos bleiben auf dem Gerät; das Scannen erfolgt auf dem Gerät, das Sucherbild wird nicht gespeichert; nur wenn du „Fotos zur Erkennung senden“ erlaubst und das Gerät Bilder nicht selbst lesen kann, wird das eine aufgenommene Foto an deinen eingerichteten Modellanbieter gesendet (siehe Abschnitt 5)</td></tr>
+      <tr><td>Fotos (vorzugsweise eingeschränkter Zugriff)</td><td>Fotos für dein Tagebuch oder zum Erkennen von Buchungen auswählen</td><td>Es werden nur die von dir ausgewählten Fotos gelesen, und sie bleiben auf dem Gerät; die Erkennung funktioniert wie bei der Kamera</td></tr>
+      <tr><td>Fotos (nur hinzufügen)</td><td>Teilen-Karten und Berichtsbilder in der Fotomediathek sichern</td><td>Schreibt nur das Bild, das du sichern möchtest; deine Mediathek wird nicht gelesen</td></tr>
       <tr><td>Face ID / Touch ID</td><td>Private Inhalte entsperren</td><td>Die Prüfung erfolgt durch das System, diese App erhält keine biometrischen Daten</td></tr>
       <tr><td>Standort (nur während der Nutzung der App)</td><td>Beim Erfassen Wetter und Ort anhängen, Wetter anzeigen, am aktuellen Standort einchecken und Orte in der Nähe finden</td><td>Siehe Abschnitt 4, Punkt 3</td></tr>
       <tr><td>Health (nur Lesen)</td><td>Schlaf, Training, Schritte (sowie Zyklus und Stimmung, die du gesondert einschaltest) ins Tagebuch übernehmen</td><td>Kategorieweise erlaubt; nur auf deinen Geräten, nicht im iCloud-Backup, in Backup-Dateien oder in der Geräte-Synchronisierung (auf einem neuen Gerät oder nach dem Wiederherstellen erneut aus „Health“ gelesen); <b>es wird nie in „Health“ geschrieben</b>; standardmäßig nicht an Cloud-KI gesendet</td></tr>
-      <tr><td>Mitteilungen, Wecker</td><td>Rückzahlungserinnerungen, Budgetwarnungen, Notiz-Erinnerungen, Check-in-Erinnerungen</td><td>Auf dem Gerät geplant; Erinnerungen zu privaten Elementen zeigen keinen Namen an</td></tr>
+      <tr><td>Mitteilungen, Wecker</td><td>Rückzahlungserinnerungen, Budgetwarnungen, Notiz-Erinnerungen, Check-in-Erinnerungen; Beitrittsmitteilungen für geteilte Kassenbücher</td><td>Erinnerungen werden auf dem Gerät geplant, Erinnerungen zu privaten Elementen zeigen keinen Namen an; Beitrittsmitteilungen kommen über den Push-Dienst von Apple und enthalten keine Namen, keine Kassenbuchnamen und keine Inhalte von Einträgen (siehe Abschnitt 4, Punkt 2)</td></tr>
       <tr><td>iCloud</td><td>Verschlüsselte Sicherung und Synchronisierung, geteilte Kassenbücher</td><td>Siehe Abschnitt 4, Punkte 1 und 2</td></tr>
       <tr><td>Dateien</td><td>Rechnungen importieren (CSV / Excel)</td><td>Es wird nur die eine von dir ausgewählte Datei gelesen und nur im Arbeitsspeicher verarbeitet; die Originaldatei wird nicht gespeichert</td></tr>
     </tbody>
@@ -299,7 +302,8 @@
   <table>
     <thead><tr><th>Dienst</th><th>Wann genutzt</th><th>Möglicherweise empfangene Informationen</th><th>Datenschutzerklärung</th></tr></thead>
     <tbody>
-      <tr><td>Apple iCloud (iCloud Drive, Schlüsselbund, CloudKit)</td><td>iCloud-Backup und -Synchronisierung, geteilte Kassenbücher (einschließlich Einladungen und Beitrittsanfragen)</td><td>Verschlüsselte Backup-Pakete und Sync-Einträge (ohne Daten aus Health); verschlüsselte Einträge geteilter Kassenbücher; verschlüsselte Einladungen und Beitrittsanfragen mit undurchsichtigen Kennungen</td><td rowspan="4"><a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a></td></tr>
+      <tr><td>Apple iCloud (iCloud Drive, Schlüsselbund, CloudKit)</td><td>iCloud-Backup und -Synchronisierung, geteilte Kassenbücher (einschließlich Einladungen und Beitrittsanfragen)</td><td>Verschlüsselte Backup-Pakete und Sync-Einträge (ohne Daten aus Health); verschlüsselte Einträge geteilter Kassenbücher; verschlüsselte Einladungen und Beitrittsanfragen mit undurchsichtigen Kennungen</td><td rowspan="5"><a href="https://www.apple.com/de/legal/privacy/" rel="noopener">Datenschutzerklärung von Apple</a></td></tr>
+      <tr><td>Apple Push Notification Service (APNs)</td><td>Wenn jemand deinem geteilten Kassenbuch beitreten möchte oder deine Beitrittsanfrage beantwortet wurde (von iCloud gesendet)</td><td>Eine Abonnement-Kennung und ein zufälliger Eintragsname (keine Namen, keine Kassenbuchnamen, keine Inhalte von Einträgen); das für die Zustellung nötige Push-Token des Geräts verwaltet das System</td></tr>
       <tr><td>Apple Wetter (WeatherKit)</td><td>Wetterabfrage</td><td>Auf etwa 1 km genauer Standort</td></tr>
       <tr><td>Apple Karten (MapKit)</td><td>Ortsabfrage, Kartenanzeige, Kartensuche</td><td>Standort, Kartenausschnitt, von dir eingegebene Suchbegriffe</td></tr>
       <tr><td>App Store (StoreKit)</td><td>Bewertung, Spende, Mitgliedschaft</td><td>Von Apple verarbeitete Kaufinformationen</td></tr>
@@ -308,7 +312,7 @@
     </tbody>
   </table>
   </div>
-  <p class="note">Wir verkaufen, vermieten oder teilen deine personenbezogenen Daten nicht mit Dritten – tatsächlich besitzen wir sie auch gar nicht.</p>
+  <p class="note">Wir verkaufen, vermieten oder teilen deine personenbezogenen Daten nicht mit Dritten – abgesehen von den in Abschnitt 4, Punkt 2 beschriebenen verschlüsselten Einladungseinträgen und undurchsichtigen Nutzer-IDs, die kurzzeitig in iCloud sichtbar sind, besitzen wir sie auch gar nicht.</p>
 </section>
 
 <section id="security">
@@ -337,7 +341,8 @@
 
 <section id="minors">
   <h2>10. Minderjährige</h2>
-  <p>Diese App ist für Erwachsene gedacht und <b>richtet sich nicht an Kinder unter 14 Jahren</b>. Diese App hat keine Community und keine Kommentare, und wir erfassen keinerlei personenbezogene Daten von irgendjemandem. Bist du minderjährig, nutze sie bitte nur in Begleitung und mit Zustimmung deiner Erziehungsberechtigten.</p>
+  <p>Diese App ist für Erwachsene gedacht und <b>richtet sich nicht an Kinder unter 14 Jahren</b>. Diese App hat keine Community und keine Kommentare und fragt – abgesehen von der unten beschriebenen Altersprüfung des App Stores – weder nach deinem Alter noch speichert sie es. Bist du minderjährig, nutze sie bitte nur in Begleitung und mit Zustimmung deiner Erziehungsberechtigten.</p>
+  <p><b>Altersprüfung des App Stores</b>: Wo das Gesetz von App Stores verlangt, das Alter der Nutzer zu prüfen (zum Beispiel in Texas, USA), kann das System nach dem ersten Start – nachdem du den Datenschutzhinweis gesehen und den Nutzungsbedingungen zugestimmt hast – Apples Anfrage zum Teilen der Altersgruppe anzeigen und fragen, ob du deine Altersgruppe mit der App teilen möchtest. Die App verwendet sie nur für die gesetzlich vorgeschriebene Prüfung und <b>verwirft sie sofort nach dem Empfang</b> – sie wird weder gespeichert noch synchronisiert, nicht in Backups oder Exporte übernommen, nicht protokolliert und nicht hochgeladen; auf dem Gerät wird nur vermerkt, dass die Prüfung erfolgt ist (ohne Altersangabe), danach fragt die App nicht mehr. Lehnst du ab, kannst du die App wie gewohnt nutzen. In anderen Regionen erscheint dieser Schritt nicht.</p>
 </section>
 
 <section id="changes">
