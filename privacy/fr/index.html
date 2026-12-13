@@ -144,7 +144,7 @@
 <header class="top">
   <p class="eyebrow">Yesterbook</p>
   <h1>Politique de confidentialité</h1>
-  <p class="meta">Date d'entrée en vigueur : 26 octobre 2026　·　Dernière mise à jour : 10 décembre 2026</p>
+  <p class="meta">Date d'entrée en vigueur : 26 octobre 2026　·　Dernière mise à jour : 13 décembre 2026</p>
 </header>
 
 <div class="lead">
@@ -219,6 +219,7 @@
   <ul>
     <li>Chaque enregistrement est chiffré sur votre appareil avec une clé de synchronisation avant d’être stocké dans votre propre iCloud (base de données privée CloudKit). Nous n’avons aucun serveur et Apple ne peut pas lire le contenu ; seuls le nombre d’enregistrements, leur taille et leur date de modification sont visibles ;</li>
     <li>La clé de synchronisation est conservée dans votre trousseau iCloud. Une fois la synchronisation activée sur un appareil, vos autres appareils connectés au même compte Apple la rejoignent automatiquement à l’ouverture de Yesterbook ; si vous la désactivez vous-même sur un appareil, celui-ci ne la rejoindra plus automatiquement ;</li>
+    <li>Pour permettre ce rattachement automatique, sur un appareil où la synchronisation entre appareils n’est pas activée et n’a jamais été désactivée, Yesterbook vérifie votre iCloud à chaque lancement, puis au plus une fois toutes les 30 minutes pendant l’utilisation (une vérification qui n’aboutit pas n’est pas comptée et sera refaite plus tard). Seuls l’état de votre compte iCloud et la présence de la zone de synchronisation de Yesterbook dans votre iCloud sont vérifiés — <b>aucun enregistrement n’est lu ni écrit</b> ; si elle existe, l’appareil la rejoint automatiquement et vous le signale une fois. Rien n’est vérifié avant que vous touchiez « Commencer » au premier lancement, ni en version gratuite, en « Maîtrise totale », sur un appareil où la synchronisation a déjà été désactivée (y compris au premier lancement), où toutes les données dans iCloud ont été supprimées, ou dont les données de synchronisation dans iCloud ont été supprimées ou réinitialisées depuis un autre appareil ;</li>
     <li>Le contenu privé reste chiffré pendant toute la synchronisation. Avec la protection « Face ID uniquement », la clé de l’espace privé est chiffrée avec la clé de synchronisation et synchronisée aussi, pour que vos autres appareils puissent le déverrouiller ; avec « Face ID + code de confidentialité », cette clé n’est pas synchronisée et vous saisissez le code de confidentialité sur l’autre appareil ;</li>
     <li>Les pièces jointes comme les photos et les notes vocales sont synchronisées chiffrées ; la synchronisation entre appareils n’est pas disponible en « Contrôle total » ;</li>
     <li>Le sommeil, le sport, les pas, les règles et les humeurs issus de Santé ne passent pas par la synchronisation multi-appareil : chaque appareil les lit dans sa propre app Santé ; il n’y a pas de Santé sur Mac, donc pas non plus ces catégories.</li>
